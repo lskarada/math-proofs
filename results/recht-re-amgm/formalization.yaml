@@ -15,6 +15,8 @@ project:
     native_decide across six independent kernels using only standard axioms.
   authors:
     - "Lance Skarada"
+  responsible_maintainers:
+    - "Lance Skarada"
   license: "MIT"
 classification:
   arxiv:
@@ -31,21 +33,33 @@ sources:
     authors:
       - "Lance Skarada"
     type: "original-proof"
+    relationship: "other"
     id: "https://github.com/lskarada/math-proofs/blob/main/results/recht-re-amgm/PROOF.md"
   - title: "Toward a Noncommutative Arithmetic-Geometric Mean Inequality: Conjectures, Case-Studies, and Consequences"
     authors:
       - "Benjamin Recht"
       - "Christopher Re"
     type: "article"
+    relationship: "background"
     id: "PMLR:23:11.1-11.24"
   - title: "Recht-Re Noncommutative Arithmetic-Geometric Mean Conjecture is False"
     authors:
       - "Zehua Lai"
       - "Lek-Heng Lim"
     type: "article"
+    relationship: "background"
     id: "arXiv:2006.01510"
   - title: "When the noncommutative AM-GM inequality holds"
     authors:
       - "Yimin Zhong"
     type: "article"
+    relationship: "background"
     id: "arXiv:2610.04874"
+automation:
+  methods:
+    - method: "agent"
+      framework: "Google Antigravity"
+      models:
+        - "Gemini"
+review:
+  status: "Self-reviewed by author; verified locally across six independent Lean 4 kernels (Lean paranoid, lean4lean, nanoda, con-leche, con-ron, Lean default) with zero sorry and zero native_decide."
