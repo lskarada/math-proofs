@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Sharp Degree Thresholds and Counterexamples for the Recht-Re Noncommutative AM-GM Conjecture"
+  description: >-
+    Pure-kernel Lean 4 formalization resolving the exact small-degree validity thresholds of the
+    Recht-Re (COLT 2012) noncommutative AM-GM inequality over real symmetric and complex Hermitian
+    positive semidefinite matrices of arbitrary dimension d. Proves: (1) complete two-sided degree-4
+    bound for all n >= 4 (closing n in {4,5,6,7} below Zhong arXiv:2610.04874); (2) complete
+    two-sided degree-5 bound for all n >= 6 (lowering Zhong's n >= 18 threshold to 6); (3) complete
+    upper degree-5 bound S_{n,5} <= I for all n >= 5 including (5,5); (4) self-contained 3x3 real
+    symmetric (5,5) lower counterexample establishing exact n*(5) = 6; (5) 6x6 real symmetric (7,6)
+    lower counterexample proving n*(6) >= 8; and (6) 6x6 real symmetric (6,6) upper counterexample
+    proving m = 6 is unconditionally the first degree where S_{n,m} <= I fails. Verified without
+    native_decide across six independent kernels using only standard axioms.
+  authors:
+    - "Lance Skarada"
+  license: "MIT"
+classification:
+  arxiv:
+    - "math.FA"
+    - "math.OC"
+    - "cs.LG"
+    - "math.LO"
+  msc2020:
+    - "15A45"
+    - "47A63"
+    - "90C22"
+sources:
+  - title: "Sharp Degree Thresholds and Machine-Checked Certificates for the Recht-Re Noncommutative AM-GM Conjecture"
+    authors:
+      - "Lance Skarada"
+    type: "original-proof"
+    id: "https://github.com/lskarada/math-proofs/blob/main/results/recht-re-amgm/PROOF.md"
+  - title: "Toward a Noncommutative Arithmetic-Geometric Mean Inequality: Conjectures, Case-Studies, and Consequences"
+    authors:
+      - "Benjamin Recht"
+      - "Christopher Re"
+    type: "article"
+    id: "PMLR:23:11.1-11.24"
+  - title: "Recht-Re Noncommutative Arithmetic-Geometric Mean Conjecture is False"
+    authors:
+      - "Zehua Lai"
+      - "Lek-Heng Lim"
+    type: "article"
+    id: "arXiv:2006.01510"
+  - title: "When the noncommutative AM-GM inequality holds"
+    authors:
+      - "Yimin Zhong"
+    type: "article"
+    id: "arXiv:2610.04874"

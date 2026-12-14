@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "RechtReAMGM.recht_re_deg4_all_n",
+    "RechtReAMGM.recht_re_deg5_all_n_ge_6",
+    "RechtReAMGM.recht_re_deg5_all_n_upper",
+    "RechtReAMGM.recht_re_deg5_n5_counterexample",
+    "RechtReAMGM.recht_re_deg6_n7_counterexample",
+    "RechtReAMGM.recht_re_deg6_n6_upper_counterexample"
+  ],
+  "definition_names": [
+    "RechtReAMGM.distinctWordSum",
+    "RechtReAMGM.qForm"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
