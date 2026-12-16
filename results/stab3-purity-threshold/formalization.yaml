@@ -1,0 +1,65 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Sharp 2/15 Purity Threshold for Three-Qubit Stabilizer States"
+  description: >-
+    Complete pure-kernel Lean 4 formalization resolving Open Quantum Problem E29 (Conjecture 1 for
+    n = 3 of Liu, Haug, Ye, Liu, and Roth, PRX Quantum 7, 033016, 2026): every three-qubit density
+    matrix rho in M_8(C) with purity Tr(rho^2) <= 2/15 lies in the convex hull of the 1,080 pure
+    three-qubit stabilizer states (STAB_3), and the threshold 2/15 is sharp (for every eps > 0 there
+    exists a three-qubit state rho with Tr(rho^2) <= 2/15 + eps outside STAB_3). The upper bound is
+    proved by Hahn-Banach separation on the Bloch sphere S^62, an explicit degree-8 polynomial
+    P_8(u) = (1 - u)(u + 7)(u + 1)^2(u + 3)^4, full 3-qubit Clifford group symmetrization into 251
+    canonical orbits, and a zero-float rational sum-of-squares certificate decomposed into two
+    Wedderburn blocks (B0 of size 3,340 x 3,340 on 49 covering vertices and B1 of size 2,300 x 2,300
+    with multiplicity 63 on 176 covering vertices) plus 37 sphere-ideal multipliers, certified
+    positive semidefinite via exact Jordan-projector and Frobenius-norm bounds. Solution.lean and
+    Stab3Purity/*.lean use zero sorry and zero native_decide with standard axioms only (Challenge.lean
+    contains only the two intentional specification proof holes).
+  authors:
+    - "Lance Skarada"
+  responsible_maintainers:
+    - "Lance Skarada"
+  license: "MIT"
+classification:
+  arxiv:
+    - "quant-ph"
+    - "math.OC"
+    - "math.CO"
+    - "math.LO"
+  msc2020:
+    - "81P40"
+    - "90C22"
+    - "52B12"
+sources:
+  - title: "Sharp 2/15 Purity Threshold for Three-Qubit Stabilizer States: Exact Clifford-Symmetric Sum-of-Squares Proof and Pure-Kernel Lean 4 Formalization"
+    authors:
+      - "Lance Skarada"
+    type: "original-proof"
+    relationship: "other"
+    id: "https://github.com/lskarada/math-proofs"
+  - title: "Triangle Criterion: a mixed-state magic criterion with applications in distillation and detection"
+    authors:
+      - "Zhenhuan Liu"
+      - "Tobias Haug"
+      - "Qi Ye"
+      - "Zi-Wen Liu"
+      - "Ingo Roth"
+    type: "article"
+    relationship: "background"
+    id: "arXiv:2512.16777"
+  - title: "On the geometry, typicality, and detectability of quantum magic"
+    authors:
+      - "Zhenhuan Liu"
+      - "Zi-Wen Liu"
+    type: "article"
+    relationship: "background"
+    id: "arXiv:2609.03944"
+automation:
+  methods:
+    - method: "agent"
+      framework: "Google Antigravity"
+      models:
+        - "Gemini"
+review:
+  status: "Self-reviewed by author; blind-audited Challenge.lean; built on Lean v4.36.0 (0 sorry, 0 native_decide, 0 warnings in Solution.lean and Stab3Purity/*.lean); locally passed lake comparator --paranoid across 5 distinct Lean 4 kernels in 6 Linux bwrap checks (Lean paranoid/default, lean4lean, nanoda, con-leche, con-ron; exit 0, 15.04 GB peak) and standalone verify_exact.py."
