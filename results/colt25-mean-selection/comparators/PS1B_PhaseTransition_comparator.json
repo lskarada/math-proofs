@@ -1,0 +1,20 @@
+{
+  "challenge_module": "MathStudio.Specs.PS1B_PhaseTransition_Challenge",
+  "solution_module": "MathStudio.Solutions.PS1B_PhaseTransition_Solution",
+  "theorem_names": [
+    "MathStudio.PS1B_PhaseTransition.meanVec_minimizes_sqLoss",
+    "MathStudio.PS1B_PhaseTransition.mean_selection_d3_upper",
+    "MathStudio.PS1B_PhaseTransition.mean_selection_lower",
+    "MathStudio.PS1B_PhaseTransition.mean_selection_d4_breakdown"
+  ],
+  "definition_names": [
+    "MathStudio.PS1B_PhaseTransition.meanVec",
+    "MathStudio.PS1B_PhaseTransition.sqLoss",
+    "MathStudio.PS1B_PhaseTransition.tupleMean"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

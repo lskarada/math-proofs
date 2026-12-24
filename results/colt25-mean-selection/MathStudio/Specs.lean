@@ -1,0 +1,8 @@
+import MathStudio.Specs.PS1_COLT25_MeanSelection_Challenge
+import MathStudio.Specs.PS1_COLT25_MeanSelection_Sanity
+import MathStudio.Specs.PS1B_PhaseTransition_Challenge
+import MathStudio.Specs.PS1B_PhaseTransition_Sanity
+import MathStudio.Specs.PS1C_LargeD_Simplex_Challenge
+import MathStudio.Specs.PS1C_LargeD_Simplex_Sanity
+import MathStudio.Specs.PS1D_ColumnN3_Exact_Challenge
+import MathStudio.Specs.PS1D_ColumnN3_Exact_Sanity

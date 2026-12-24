@@ -1,0 +1,19 @@
+{
+  "challenge_module": "MathStudio.Specs.PS1C_LargeD_Simplex_Challenge",
+  "solution_module": "MathStudio.Solutions.PS1C_LargeD_Simplex_Solution",
+  "theorem_names": [
+    "MathStudio.PS1C_LargeD_Simplex.meanVec_minimizes_sqLoss",
+    "MathStudio.PS1C_LargeD_Simplex.mean_selection_largeD_upper",
+    "MathStudio.PS1C_LargeD_Simplex.mean_selection_regSimplex_lower"
+  ],
+  "definition_names": [
+    "MathStudio.PS1C_LargeD_Simplex.meanVec",
+    "MathStudio.PS1C_LargeD_Simplex.sqLoss",
+    "MathStudio.PS1C_LargeD_Simplex.tupleMean"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

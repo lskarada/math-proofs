@@ -1,0 +1,23 @@
+{
+  "challenge_module": "MathStudio.Specs.PS1D_ColumnN3_Exact_Challenge",
+  "solution_module": "MathStudio.Solutions.PS1D_ColumnN3_Exact_Solution",
+  "theorem_names": [
+    "MathStudio.PS1D_ColumnN3_Exact.meanVec_minimizes_sqLoss",
+    "MathStudio.PS1D_ColumnN3_Exact.mean_selection_d4_n3_upper",
+    "MathStudio.PS1D_ColumnN3_Exact.mean_selection_d4_n3_lower",
+    "MathStudio.PS1D_ColumnN3_Exact.mean_selection_d5_n3_upper",
+    "MathStudio.PS1D_ColumnN3_Exact.mean_selection_d5_n3_lower",
+    "MathStudio.PS1D_ColumnN3_Exact.mean_selection_dge6_n3_upper",
+    "MathStudio.PS1D_ColumnN3_Exact.mean_selection_dge6_n3_lower"
+  ],
+  "definition_names": [
+    "MathStudio.PS1D_ColumnN3_Exact.meanVec",
+    "MathStudio.PS1D_ColumnN3_Exact.sqLoss",
+    "MathStudio.PS1D_ColumnN3_Exact.tupleMean"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

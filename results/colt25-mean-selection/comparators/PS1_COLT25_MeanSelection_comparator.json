@@ -1,0 +1,19 @@
+{
+  "challenge_module": "MathStudio.Specs.PS1_COLT25_MeanSelection_Challenge",
+  "solution_module": "MathStudio.Solutions.PS1_COLT25_MeanSelection_Solution",
+  "theorem_names": [
+    "MathStudio.PS1_COLT25_MeanSelection.meanVec_minimizes_sqLoss",
+    "MathStudio.PS1_COLT25_MeanSelection.mean_selection_n2_upper",
+    "MathStudio.PS1_COLT25_MeanSelection.mean_selection_n2_lower",
+    "MathStudio.PS1_COLT25_MeanSelection.mean_selection_d4_n3_lower"
+  ],
+  "definition_names": [
+    "MathStudio.PS1_COLT25_MeanSelection.meanVec",
+    "MathStudio.PS1_COLT25_MeanSelection.sqLoss"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

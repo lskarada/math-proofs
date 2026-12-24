@@ -1,0 +1,4 @@
+import MathStudio.Solutions.PS1_COLT25_MeanSelection_Solution
+import MathStudio.Solutions.PS1B_PhaseTransition_Solution
+import MathStudio.Solutions.PS1C_LargeD_Simplex_Solution
+import MathStudio.Solutions.PS1D_ColumnN3_Exact_Solution
