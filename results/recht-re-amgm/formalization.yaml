@@ -12,7 +12,9 @@ project:
     symmetric (5,5) lower counterexample establishing exact n*(5) = 6; (5) 6x6 real symmetric (7,6)
     lower counterexample proving n*(6) >= 8; and (6) 6x6 real symmetric (6,6) upper counterexample
     proving m = 6 is unconditionally the first degree where S_{n,m} <= I fails. Verified without
-    native_decide across six independent kernels using only standard axioms.
+    native_decide across 5 distinct Lean 4 kernels in 6 checks using only standard axioms
+    (Solution.lean and RechtReAMGM/*.lean contain zero sorry; Challenge.lean holds only the six
+    intentional specification proof holes).
   authors:
     - "Lance Skarada"
   responsible_maintainers:
@@ -34,7 +36,7 @@ sources:
       - "Lance Skarada"
     type: "original-proof"
     relationship: "other"
-    id: "https://github.com/lskarada/math-proofs/blob/main/results/recht-re-amgm/PROOF.md"
+    id: "https://github.com/lskarada/math-proofs"
   - title: "Toward a Noncommutative Arithmetic-Geometric Mean Inequality: Conjectures, Case-Studies, and Consequences"
     authors:
       - "Benjamin Recht"
@@ -62,4 +64,4 @@ automation:
       models:
         - "Gemini"
 review:
-  status: "Self-reviewed by author; verified locally across six independent Lean 4 kernels (Lean paranoid, lean4lean, nanoda, con-leche, con-ron, Lean default) with zero sorry and zero native_decide."
+  status: "Self-reviewed by author; built on Lean v4.36.0 (zero sorry and zero native_decide in Solution.lean and RechtReAMGM/*.lean; Challenge.lean contains only the 6 intentional specification holes); locally passed lake comparator --paranoid across 5 distinct Lean 4 kernels in 6 Linux bwrap checks (Lean paranoid, lean4lean, nanoda, con-leche, con-ron, Lean default)."

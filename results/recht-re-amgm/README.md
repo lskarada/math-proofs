@@ -12,6 +12,7 @@ Pure-kernel Lean 4 (`v4.36.0`) formalization pinning down the exact small-degree
 
 Let $d, n, m \ge 1$ ($m \le n$), $\mathbb{k} \in \{\mathbb{R}, \mathbb{C}\}$, and let $A_1, \dots, A_n \in \mathbb{k}^{d \times d}$ be PSD matrices with $\sum_{i=1}^n A_i \preceq n I_d$. Define
 $$W_{n,m}(A) := \sum_{\sigma : \mathrm{Fin}\,m \hookrightarrow \mathrm{Fin}\,n} \prod_{k=0}^{m-1} A_{\sigma(k)}, \qquad S_{n,m}(A) := \frac{(n-m)!}{n!} W_{n,m}(A).$$
+In [`Challenge.lean`](Challenge.lean), `RechtReAMGM.distinctWordSum m A` formalizes $W_{n,m}(A)$, and `RechtReAMGM.qForm M v` formalizes $\operatorname{Re}(v^{\mathsf{H}} M v)$ (reducing to $v^\top M v$ over $\mathbb{R}$), so $\pm \frac{n!}{(n-m)!} \mathrm{qForm}\,1\,v$ encodes $\pm I_d \preceq S_{n,m}(A) \preceq I_d$ without division.
 
 | # | Lean Declaration | Scope | Result |
 | :--- | :--- | :--- | :--- |
@@ -26,9 +27,9 @@ $$W_{n,m}(A) := \sum_{\sigma : \mathrm{Fin}\,m \hookrightarrow \mathrm{Fin}\,n} 
 
 ## Verification
 
-![Six-kernel pure-kernel Lean 4 verification summary](assets/fig2_verification_card_x.png)
+![5-kernel (6-check) pure-kernel Lean 4 verification summary](assets/fig2_verification_card_x.png)
 
-No `sorry`, `native_decide`, `bv_decide`, or custom axioms appear anywhere. All six modules build with zero warnings and pass `lake comparator --config=comparator.json --paranoid` across six independent kernels inside Linux `bwrap` (`Lean paranoid`, `lean4lean`, `nanoda`, `con-leche --verified`, `con-ron --verified`, `Lean default`), using strictly `[propext, Quot.sound, Classical.choice]`.
+No `sorry`, `native_decide`, `bv_decide`, or custom axioms appear in `Solution.lean` or `RechtReAMGM/*.lean` (`Challenge.lean` holds only the 6 intentional specification proof holes matched by `comparator.json`). All six proof modules build with zero warnings and pass `lake comparator --config=comparator.json --paranoid` across 5 distinct Lean 4 kernels in 6 checks inside Linux `bwrap` (`Lean paranoid`, `lean4lean`, `nanoda`, `con-leche --verified`, `con-ron --verified`, `Lean default`), using strictly `[propext, Quot.sound, Classical.choice]`.
 
 ```bash
 # Build all targets locally (Lean v4.36.0)

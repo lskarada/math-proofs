@@ -1,7 +1,7 @@
 # Sharp Degree Thresholds and Machine-Checked Certificates for the Recht–Ré Noncommutative AM-GM Conjecture
 
 **Author:** Lance Skarada  
-**Lean 4 Spec:** [`Challenge.lean`](Challenge.lean) (79 lines) · **Verified Proofs:** [`Solution.lean`](Solution.lean) (`v4.36.0`, 6/6 independent kernels, 0 `sorry`, 0 `native_decide`)
+**Lean 4 Spec:** [`Challenge.lean`](Challenge.lean) (79 lines, 6 intentional specification holes) · **Verified Proofs:** [`Solution.lean`](Solution.lean) (`v4.36.0`, 5 distinct Lean 4 kernels in 6 checks, 0 `sorry` and 0 `native_decide` in `Solution.lean` and `RechtReAMGM/*.lean`)
 
 ---
 
@@ -146,4 +146,4 @@ X6 = [[ 1055,  2424,   3235], [ 2424, 18090,   5667], [  3235,   5667, 10199]]  
 
 - **Exact $n^*(6)$ and $n^*_+(6)$:** Combined with Zhong (`arXiv:2610.04874`), $n^*(6) \in [8, 18]$ and $n^*_+(6) \in [7, 18]$. Exploratory PyTorch search at $(8, 6)$ maxed out at `0.961587 < 1` on the lower side (and `1.000000` on the upper side at $(7, 6)$ and $(8, 6)$), suggesting $n^*(6) \in \{8, 9\}$ and $n^*_+(6) = 7$.
 - **Higher-$m$ scaling:** An exploratory PyTorch probe also found a lower-bound failure at $(10, 8)$ (`d = 3`, ratio `1.0150 > 1`), indicating $n^*(8) \ge 11$. Determining whether $n^*(m)$ grows linearly or quadratically in $m$ remains open.
-- **Provenance:** Problem selection, specification design, six-kernel zero-`native_decide` audit gates, and review were directed by Lance Skarada; AI assistants (Google Antigravity / Gemini) assisted with numerical SDP/PyTorch exploration, SymPy rational certificate extraction, and Lean 4 formalization. All six theorems are mechanically verified from [`Challenge.lean`](Challenge.lean) across six independent Lean kernels.
+- **Provenance:** Problem selection, specification design, 5-kernel (6-check) zero-`native_decide` audit gates, and review were directed by Lance Skarada; AI assistants (Google Antigravity / Gemini) assisted with numerical SDP/PyTorch exploration, SymPy rational certificate extraction, and Lean 4 formalization. All six theorems are mechanically verified from [`Challenge.lean`](Challenge.lean) across 5 distinct Lean 4 kernels in 6 checks (`Lean paranoid`, `lean4lean`, `nanoda`, `con-leche`, `con-ron`, `Lean default`).
