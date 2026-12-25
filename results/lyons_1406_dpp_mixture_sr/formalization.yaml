@@ -8,56 +8,67 @@ project:
   responsible_maintainers:
     - "Lance Skarada"
   license: "MIT"
+classification:
+  arxiv:
+    - "math.PR"
+    - "math.CO"
+    - "math.FA"
+    - "math.LO"
+  msc2020:
+    - "60G55"
+    - "30C15"
+    - "46C05"
 sources:
   - title: "Full Resolution of Lyons's ICM 2014 Question on Determinantal Mixtures of Projection DPPs"
     authors:
       - "Lance Skarada"
     type: "original-proof"
     relationship: "other"
+    id: "https://github.com/lskarada/math-proofs"
   - title: "Determinantal Probability: Basic Properties and Conjectures"
     authors:
       - "Russell Lyons"
-    id: "https://arxiv.org/abs/1406.2707"
-    type: "paper"
+    id: "arXiv:1406.2707"
+    type: "article"
     relationship: "background"
   - title: "The Lee-Yang and Pólya-Schur programs. I. Linear operators preserving stability"
     authors:
       - "Julius Borcea"
       - "Petter Brändén"
-    id: "https://arxiv.org/abs/0809.0401"
-    type: "paper"
+    id: "arXiv:0809.0401"
+    type: "article"
     relationship: "background"
   - title: "Negative dependence and the geometry of polynomials"
     authors:
       - "Julius Borcea"
       - "Petter Brändén"
       - "Thomas M. Liggett"
-    id: "https://arxiv.org/abs/0707.2340"
-    type: "paper"
+    id: "arXiv:0707.2340"
+    type: "article"
     relationship: "background"
   - title: "Polynomials with the half-plane property and matroid theory"
     authors:
       - "Petter Brändén"
-    id: "https://arxiv.org/abs/math/0605678"
-    type: "paper"
+    id: "arXiv:math/0605678"
+    type: "article"
     relationship: "background"
   - title: "Determinantal probability measures"
     authors:
       - "Russell Lyons"
-    id: "https://arxiv.org/abs/math/0204325"
-    type: "paper"
+    id: "arXiv:math/0204325"
+    type: "article"
     relationship: "background"
   - title: "Determinantal random point fields"
     authors:
       - "Alexander Soshnikov"
-    id: "https://arxiv.org/abs/math/0002099"
-    type: "paper"
+    id: "arXiv:math/0002099"
+    type: "article"
     relationship: "background"
   - title: "The coincidence approach to stochastic point processes"
     authors:
       - "Odile Macchi"
-    id: "https://doi.org/10.2307/1425855"
-    type: "paper"
+    id: "doi:10.2307/1425855"
+    type: "article"
     relationship: "background"
 automation:
   methods:
@@ -66,4 +77,4 @@ automation:
       models:
         - "Gemini"
 review:
-  status: "Self-reviewed; Lean v4.36.0 (-DwarningAsError=true, 0 sorry/native_decide/bv_decide in Solution & Lyons1406DppMixture/*, leanchecker pass, axioms [propext, Classical.choice, Quot.sound]). Resolves Lyons ICM 2014 §2.5 Parts 1 & 2 (finite + countable). Helpers exists_isDetProb/Meas overlapped in Lean 4 by openai/math Family 231."
+  status: "Self-reviewed by author; Lean v4.36.0 (0 sorry, 0 native_decide, 0 warnings in Solution.lean and Lyons1406DppMixture/*); locally passed 5-kernel 6-check Linux bwrap lake comparator --paranoid (6m 20s, 4.22 GB peak, axioms [propext, Classical.choice, Quot.sound]). Helpers exists_isDetProb/Meas overlapped in Lean 4 by openai/math Family 231."

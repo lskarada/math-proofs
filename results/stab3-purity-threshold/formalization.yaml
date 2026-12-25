@@ -62,4 +62,4 @@ automation:
       models:
         - "Gemini"
 review:
-  status: "Self-reviewed by author; blind-audited Challenge.lean; built on Lean v4.36.0 (0 sorry, 0 native_decide, 0 warnings in Solution.lean and Stab3Purity/*.lean); locally passed lake comparator --paranoid across 5 distinct Lean 4 kernels in 6 Linux bwrap checks (Lean paranoid/default, lean4lean, nanoda, con-leche, con-ron; exit 0, 15.04 GB peak) and standalone verify_exact.py."
+  status: "Self-reviewed by author; built on Lean v4.36.0 (0 sorry, 0 native_decide, 0 warnings in Solution.lean and Stab3Purity/*.lean); locally passed lake comparator --paranoid across 5 distinct Lean 4 kernels in 6 Linux bwrap checks (Lean paranoid/default, lean4lean, nanoda, con-leche, con-ron; exit 0, 15.04 GB peak) and standalone verify_exact.py."

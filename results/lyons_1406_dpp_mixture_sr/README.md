@@ -45,7 +45,7 @@ Pure-kernel Lean 4 (`v4.36.0`, Mathlib4) formalization resolving **both linked q
 
 ## Local Verification
 
-No `sorry`, `admit`, `native_decide`, `bv_decide`, `polyrith`, or custom axioms appear in `Solution.lean` or `Lyons1406DppMixture/*.lean` (`Challenge.lean` holds only the eight intentional specification holes matched by `comparator.json`). All eight theorems compile cleanly on Lean `v4.36.0` with `-DwarningAsError=true`, pass `leanchecker Solution`, and depend strictly on the standard axioms `propext`, `Classical.choice`, and `Quot.sound`. Configured for 5-kernel 6-check Linux `bwrap` verification via [`comparator.json`](comparator.json) (`lake comparator --config=comparator.json --paranoid`).
+No `sorry`, `admit`, `native_decide`, `bv_decide`, `polyrith`, or custom axioms appear in `Solution.lean` or `Lyons1406DppMixture/*.lean` (`Challenge.lean` holds only the eight intentional specification holes matched by `comparator.json`). All eight theorems compile cleanly on Lean `v4.36.0` with `-DwarningAsError=true`, pass `leanchecker Solution`, depend strictly on `propext`, `Classical.choice`, and `Quot.sound`, and passed our local 5-kernel (6-check) Linux `bwrap` audit via `lake comparator --config=comparator.json --paranoid` (`Lean paranoid`, `lean4lean`, `nanoda`, `con-leche --verified`, `con-ron --verified`, `Lean default`; total cold wall time `6m 20s`, peak cgroup RAM `4.22 GB`).
 
 ## Provenance & Related Work
 
