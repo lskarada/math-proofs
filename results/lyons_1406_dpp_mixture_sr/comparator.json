@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Lyons1406DppMixture.exists_isDetProb",
+    "Lyons1406DppMixture.exists_isDetProbMeas",
+    "Lyons1406DppMixture.lyons_1406_dpp_mixture_not_determinantal",
+    "Lyons1406DppMixture.lyons_1406_dpp_mixture_countable_not_determinantal",
+    "Lyons1406DppMixture.lyons_1406_dpp_mixture_strongly_rayleigh",
+    "Lyons1406DppMixture.lyons_1406_sr_mixture_strongly_rayleigh",
+    "Lyons1406DppMixture.lyons_1406_dpp_mixture_countable_strongly_rayleigh",
+    "Lyons1406DppMixture.lyons_1406_sr_mixture_countable_strongly_rayleigh"
+  ],
+  "definition_names": [
+    "Lyons1406DppMixture.IsDetProb",
+    "Lyons1406DppMixture.genPoly",
+    "Lyons1406DppMixture.IsStronglyRayleigh",
+    "Lyons1406DppMixture.IsDetProbMeas"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

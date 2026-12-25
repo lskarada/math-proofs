@@ -1,0 +1,69 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Full Resolution of Lyons's ICM 2014 Question on Determinantal Mixtures of Projection DPPs"
+  description: "Pure-kernel Lean 4 formalization resolving both linked questions of Russell Lyons's ICM 2014 Section 2.5 (arXiv:1406.2707, p. 8) on finite and countably infinite ground sets E and orthonormal systems iota: (Part 1) explicit rational Fin 4 and HilbertBasis-on-N counterexamples proving determinantal mixtures of projection DPPs need not be determinantal for any complex kernel Q (Hermitian or not); (Part 2) determinantal (and arbitrary Strongly Rayleigh) mixtures of projection DPPs exist on 2^E, have Strongly Rayleigh finite-window marginals satisfying Branden's differential inequality, and have negative correlations for all finite disjoint A, B (plus local classical existence helpers exists_isDetProb and exists_isDetProbMeas)."
+  authors:
+    - "Lance Skarada"
+  responsible_maintainers:
+    - "Lance Skarada"
+  license: "MIT"
+sources:
+  - title: "Full Resolution of Lyons's ICM 2014 Question on Determinantal Mixtures of Projection DPPs"
+    authors:
+      - "Lance Skarada"
+    type: "original-proof"
+    relationship: "other"
+  - title: "Determinantal Probability: Basic Properties and Conjectures"
+    authors:
+      - "Russell Lyons"
+    id: "https://arxiv.org/abs/1406.2707"
+    type: "paper"
+    relationship: "background"
+  - title: "The Lee-Yang and Pólya-Schur programs. I. Linear operators preserving stability"
+    authors:
+      - "Julius Borcea"
+      - "Petter Brändén"
+    id: "https://arxiv.org/abs/0809.0401"
+    type: "paper"
+    relationship: "background"
+  - title: "Negative dependence and the geometry of polynomials"
+    authors:
+      - "Julius Borcea"
+      - "Petter Brändén"
+      - "Thomas M. Liggett"
+    id: "https://arxiv.org/abs/0707.2340"
+    type: "paper"
+    relationship: "background"
+  - title: "Polynomials with the half-plane property and matroid theory"
+    authors:
+      - "Petter Brändén"
+    id: "https://arxiv.org/abs/math/0605678"
+    type: "paper"
+    relationship: "background"
+  - title: "Determinantal probability measures"
+    authors:
+      - "Russell Lyons"
+    id: "https://arxiv.org/abs/math/0204325"
+    type: "paper"
+    relationship: "background"
+  - title: "Determinantal random point fields"
+    authors:
+      - "Alexander Soshnikov"
+    id: "https://arxiv.org/abs/math/0002099"
+    type: "paper"
+    relationship: "background"
+  - title: "The coincidence approach to stochastic point processes"
+    authors:
+      - "Odile Macchi"
+    id: "https://doi.org/10.2307/1425855"
+    type: "paper"
+    relationship: "background"
+automation:
+  methods:
+    - method: "agent"
+      framework: "Google Antigravity"
+      models:
+        - "Gemini"
+review:
+  status: "Self-reviewed; Lean v4.36.0 (-DwarningAsError=true, 0 sorry/native_decide/bv_decide in Solution & Lyons1406DppMixture/*, leanchecker pass, axioms [propext, Classical.choice, Quot.sound]). Resolves Lyons ICM 2014 §2.5 Parts 1 & 2 (finite + countable). Helpers exists_isDetProb/Meas overlapped in Lean 4 by openai/math Family 231."

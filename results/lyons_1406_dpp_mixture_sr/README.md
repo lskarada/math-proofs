@@ -1,0 +1,55 @@
+# Full Resolution of Lyons's ICM 2014 Question on Determinantal Mixtures of Projection DPPs
+
+Pure-kernel Lean 4 (`v4.36.0`, Mathlib4) formalization resolving **both linked questions of Russell Lyons's ICM 2014 Section 2.5 (`arXiv:1406.2707`, p. 8)** for all finite and countably infinite ground sets $E$ and orthonormal systems $(v_k)_{k \in \iota}$ in $\ell^2(E)$:
+
+- **Part 1 (Negative):** A determinantal mixture $\mu = \mathbb{E}_{I \sim P^D}[P^{H_I}]$ of projection DPPs along an orthonormal basis need **not** be determinantal. An explicit rational witness $(U_{\mathrm{ce}}, D_{\mathrm{ce}})$ on `E = Fin 4` (and its padded lift to a complete orthonormal basis of $\ell^2(\mathbb{N})$) refutes **every** complex kernel $Q$ (Hermitian or non-Hermitian).
+- **Part 2 (Affirmative, Generalized):** For any finite or countably infinite $E, \iota$, any orthonormal system $(v_k)_{k \in \iota}$ in $\ell^2(E)$, and any determinantal law $\nu = P^D$ ($0 \preceq D \preceq I$)—or more generally any probability measure $\nu$ on $2^\iota$ with Strongly Rayleigh finite-window marginals—the mixture probability measure $\mu = \mathbb{E}_{\omega \sim \nu}[P^{H_\omega}]$ on $2^E$ exists, has **Strongly Rayleigh** finite-window marginals satisfying Brändén's differential inequality on every finite $F \subseteq E$, and has **negative correlations** $\mu(A \cup B \subseteq \sigma) \le \mu(A \subseteq \sigma)\mu(B \subseteq \sigma)$ for all finite disjoint $A, B \subseteq E$.
+
+- **Statement:** [`Challenge.lean`](Challenge.lean) (204 lines)
+- **Writeup:** [`PROOF.md`](PROOF.md)
+- **Proof:** [`Solution.lean`](Solution.lean) (148 lines)
+
+## Formal ↔ Informal Statement Bridge (`Challenge.lean`)
+
+| Lean Declaration (`Challenge.lean`) | Informal Mathematical Statement |
+| :--- | :--- |
+| `Lyons1406DppMixture.IsDetProb` | `p : Finset E → ℝ` is the finite determinantal probability measure $P^K$ with kernel matrix $K \in \mathbb{C}^{E \times E}$: $p(S) \ge 0$ for all $S \subseteq E$ and $\sum_{S \supseteq R} p(S) = \det(K_{R,R})$ for every $R \subseteq E$. |
+| `Lyons1406DppMixture.genPoly` | Multiaffine generating polynomial $g_\mu(X) = \sum_{S \subseteq E} \mu(S) \prod_{e \in S} X_e \in \mathbb{R}[X_e : e \in E]$. |
+| `Lyons1406DppMixture.IsStronglyRayleigh` | Probability measure $\mu$ on $2^E$ ($\mu \ge 0$, $\sum_S \mu(S) = 1$) whose generating polynomial $g_\mu$ is real stable: $g_\mu(z) \neq 0$ for all $z \in \mathbb{C}^E$ with $\operatorname{Im}(z_e) > 0$. |
+| `Lyons1406DppMixture.IsDetProbMeas` | `ν : Measure (E → Bool)` is the determinantal probability measure $P^K$ on $2^E$ with kernel $K : E \to E \to \mathbb{C}$: `IsProbabilityMeasure ν` and $\nu(\{\sigma : R \subseteq \sigma\}) = \det(K_{R,R})$ for every finite $R \subseteq E$. |
+| `Lyons1406DppMixture.exists_isDetProb` | **Classical local existence helper (finite $E$, Macchi 1975 / Soshnikov 2000 / Lyons 2003):** Every Hermitian positive contraction $0 \preceq K \preceq I_E$ on finite $E$ admits `IsDetProb K p`. (Overlapped in Lean 4 by `openai/math` Result Family 231, 2026-10-06.) |
+| `Lyons1406DppMixture.exists_isDetProbMeas` | **Classical local existence helper (arbitrary $E$, Macchi–Soshnikov–Lyons via Kolmogorov extension):** Every Hermitian positive contraction $0 \preceq K \preceq I$ on $\ell^2(E)$ (all finite principal submatrices $0 \preceq K|_F \preceq I$) admits `IsDetProbMeas K ν` on `E → Bool`. (Overlapped in Lean 4 by `openai/math` Result Family 231, 2026-10-06.) |
+| `Lyons1406DppMixture.lyons_1406_dpp_mixture_not_determinantal` | **Part 1 (Finite `Fin 4`, Lyons ICM 2014 §2.5):** Explicit rational witness $(U, D)$ ($U^* U = I_4$, $0 \preceq D \preceq I_4$) whose determinantal mixture $\mu = \mathbb{E}_{K \sim P^D}[P^{H_K}]$ fails `IsDetProb Q μ` for **every** matrix $Q \in M_4(\mathbb{C})$ (Hermitian or non-Hermitian). |
+| `Lyons1406DppMixture.lyons_1406_dpp_mixture_countable_not_determinantal` | **Part 1 (Countably Infinite `E = ℕ`, Lyons ICM 2014 §2.5):** Complete orthonormal basis `b : HilbertBasis ℕ ℂ (lp (fun _ : ℕ => ℂ) 2)` and positive contraction $0 \preceq D \preceq I$ whose determinantal mixture $\mu = \mathbb{E}_{\omega \sim P^D}[P^{H_\omega}]$ on `ℕ → Bool` fails `IsDetProbMeas Q μ` for **every** kernel $Q : \mathbb{N} \to \mathbb{N} \to \mathbb{C}$. |
+| `Lyons1406DppMixture.lyons_1406_dpp_mixture_strongly_rayleigh` | **Part 2 (Finite `E, ι`, Lyons ICM 2014 §2.5):** For finite $E, \iota$, orthonormal columns $U^* U = I_\iota$, $0 \preceq D \preceq I_\iota$, $p_D = P^D$, and projection DPPs $p_H(K)$, the mixture $\mu$ is Strongly Rayleigh, satisfies Brändén's differential inequality for all $i \neq j$, $x \in \mathbb{R}^E$, and has disjoint negative correlations. |
+| `Lyons1406DppMixture.lyons_1406_sr_mixture_strongly_rayleigh` | **Part 2 Generalization (Finite `E, ι`):** Same three conclusions whenever the mixing law $p_I$ on $2^\iota$ is any Strongly Rayleigh probability measure. |
+| `Lyons1406DppMixture.lyons_1406_dpp_mixture_countable_strongly_rayleigh` | **Part 2 (Countable `E, ι`, Lyons ICM 2014 §2.5):** For countable $E, \iota$, orthonormal family $(v_k)_{k \in \iota}$ in $\ell^2(E)$, $0 \preceq D \preceq I$, $\nu = P^D$, and projection DPPs $p_H(\omega) = P^{H_\omega}$, the mixture $\mu = \mathbb{E}_{\omega \sim \nu}[P^{H_\omega}]$ on `E → Bool` exists, has Strongly Rayleigh finite-window marginals $\mu|_F$ satisfying Brändén's inequality for every finite $F \subseteq E$, and has negative correlations for all finite disjoint $A, B \subseteq E$. |
+| `Lyons1406DppMixture.lyons_1406_sr_mixture_countable_strongly_rayleigh` | **Part 2 Generalization (Countable `E, ι`):** Same conclusions whenever the mixing law $\nu$ on `ι → Bool` is any probability measure whose finite-window marginals are Strongly Rayleigh. |
+
+## Proof Architecture
+
+| Module | Lines | Role |
+| :--- | ---: | :--- |
+| [`Challenge.lean`](Challenge.lean) | 204 | Locked specification module (4 public defs, 8 theorems covering Parts 1 & 2, finite & countable) |
+| [`Lyons1406DppMixture/Defs.lean`](Lyons1406DppMixture/Defs.lean) | 45 | 1-to-1 public definition mirror of `Challenge.lean` |
+| [`Lyons1406DppMixture/Contraction.lean`](Lyons1406DppMixture/Contraction.lean) | 742 | Elementary Contraction Lemma (quadratic formula + dominant-term complex-line limit) |
+| [`Lyons1406DppMixture/Determinant.lean`](Lyons1406DppMixture/Determinant.lean) | 612 | Multiaffine column expansion, Sylvester/PSD stability, and finite Macchi–Soshnikov existence helper |
+| [`Lyons1406DppMixture/Rayleigh.lean`](Lyons1406DppMixture/Rayleigh.lean) | 747 | Differentiation, real specialization, 2-variable Rayleigh lemma, Brändén's inequality, negative correlations |
+| [`Lyons1406DppMixture/Proof.lean`](Lyons1406DppMixture/Proof.lean) | 399 | Inductive pairwise contraction (`diagPoly_stable`) and finite Part 2 assembly |
+| [`Lyons1406DppMixture/Hurwitz.lean`](Lyons1406DppMixture/Hurwitz.lean) | 268 | Purely algebraic bounded-degree univariate Hurwitz theorem and multivariate `IsStronglyRayleigh` closure |
+| [`Lyons1406DppMixture/Part1Counterexample.lean`](Lyons1406DppMixture/Part1Counterexample.lean) | 590 | Finite `Fin 4` rational counterexample `(U_ce, D_ce)` and pure-ring refutation `3481 = 3936` for all `Q ∈ M_4(ℂ)` |
+| [`Lyons1406DppMixture/Kolmogorov.lean`](Lyons1406DppMixture/Kolmogorov.lean) | 360 | `MeasureTheory.projectiveLimit` marginals constructor and `exists_isDetProbMeas_impl` |
+| [`Lyons1406DppMixture/Countable.lean`](Lyons1406DppMixture/Countable.lean) | 1385 | Finite-window isometric dilation, Bessel-majorized uniform convergence, countable Part 2, and `ℕ` lift of Part 1 |
+| [`Lyons1406DppMixture/Sanity.lean`](Lyons1406DppMixture/Sanity.lean) | 504 | Gate 1 known-case witness, finite & countable `ℕ` non-vacuity witnesses, and `target_not_trivial` anti-tautology |
+| [`Solution.lean`](Solution.lean) | 148 | Thin private-import wrapper matching `Challenge.lean` 1-to-1 |
+
+## Local Verification
+
+No `sorry`, `admit`, `native_decide`, `bv_decide`, `polyrith`, or custom axioms appear in `Solution.lean` or `Lyons1406DppMixture/*.lean` (`Challenge.lean` holds only the eight intentional specification holes matched by `comparator.json`). All eight theorems compile cleanly on Lean `v4.36.0` with `-DwarningAsError=true`, pass `leanchecker Solution`, and depend strictly on the standard axioms `propext`, `Classical.choice`, and `Quot.sound`. Configured for 5-kernel 6-check Linux `bwrap` verification via [`comparator.json`](comparator.json) (`lake comparator --config=comparator.json --paranoid`).
+
+## Provenance & Related Work
+
+- **Problem statement:** Russell Lyons, *Determinantal Probability: Basic Properties and Conjectures*, Proceedings of the ICM 2014 (Seoul), Vol. IV, pp. 137–161, `arXiv:1406.2707`, Section 2.5 (p. 8).
+- **Relation to Borcea–Brändén & classical DPP theory:** On finite $E, \iota$, once the bilinear polynomial $G_U(y, z) = \det(Y + U^* Z U)$ is identified as the Borcea–Brändén algebraic symbol of the linear operator $T_U : p_I \mapsto \mu$, real stability of $T_U(g_{p_I})$ follows from J. Borcea and P. Brändén (*The Lee–Yang and Pólya–Schur programs. I. Linear operators preserving stability*, Invent. Math. 177 (2009), 541–569, `arXiv:0809.0401`, Theorem 1.2) together with determinantal stability of positive semidefinite pencils in J. Borcea, P. Brändén, and T. M. Liggett (*Negative dependence and the geometry of polynomials*, J. Amer. Math. Soc. 22 (2009), 521–567, `arXiv:0707.2340`, Proposition 3.2), while Brändén's differential inequality and negative correlations follow from P. Brändén (*Polynomials with the half-plane property and matroid theory*, Adv. Math. 216 (2007), no. 1, 302–320, `arXiv:math/0605678`, Theorem 5.6) and Borcea–Brändén–Liggett (2009). Neither those papers nor subsequent inspected literature (2009–2026) resolved Lyons Section 2.5 Part 1 or Part 2.
+- **Classical existence helpers (`exists_isDetProb`, `exists_isDetProbMeas`) & prior Lean 4 work:** Existence of determinantal probability measures for $0 \preceq K \preceq I$ is classical (O. Macchi, Adv. Appl. Probab. 7 (1975), 83–122, `doi:10.2307/1425855`; A. Soshnikov, Russian Math. Surveys 55 (2000), 923–975, `arXiv:math/0002099`; R. Lyons, Publ. Math. IHÉS 98 (2003), 167–212, `arXiv:math/0204325`, §8) and was formalized in Lean 4 in `openai/math` Result Family 231 (`StronglyRayleighDPP.lean`, released 2026-10-06, `countable_positive_contraction_dpp_exists_unique` and `finite_positive_contraction_dpp_is_strongly_rayleigh`), which overlaps our local supporting existence helpers but does not cover projection-DPP mixtures or Lyons Section 2.5.
+- **Contribution & formalization:** Explicit rational counterexample (finite `Fin 4` and countably infinite `ℕ`) settling Part 1 for all complex kernels $Q$, finite-window isometric dilation + Bessel-majorized uniform convergence + algebraic Hurwitz closure + Kolmogorov extension settling Part 2 for all finite and countable $E, \iota$ (and arbitrary Strongly Rayleigh mixing laws), and end-to-end pure-kernel Lean 4 formalization by Lance Skarada.
