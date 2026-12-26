@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Exact Post-Gelation Monotonicity Phase Diagram for Multidimensional Lambert-Euler Inversion"
+  description: >-
+    Pure-kernel Lean 4 formalization resolving the Section 3 post-gelation monotonicity remark of
+    Aravinda, Kovchegov, Otto, and Sarkar (arXiv:2409.06910v4, Oct 2025): proves universal strict
+    decrease and decay to 0 of multi-type Poisson branching extinction probabilities and non-gel
+    masses for any nonnegative irreducible nonzero matrix V (Theorem 1), and establishes the exact
+    three-regime post-gelation phase diagram for bipartite V = [[0,1],[1,0]], alpha = (gamma, 1)
+    with sharp thresholds gamma_c in (32/5, 75/11) and gamma = 9 (Theorem 2). Solution.lean and
+    CoalescentLambert/*.lean contain zero sorry and zero native_decide (Challenge.lean holds only
+    the 12 intentional specification proof holes).
+  authors:
+    - "Lance Skarada"
+  responsible_maintainers:
+    - "Lance Skarada"
+  license: "MIT"
+classification:
+  arxiv:
+    - "math.PR"
+    - "math.CA"
+    - "math.DS"
+    - "math.LO"
+  msc2020:
+    - "60J80"
+    - "60C05"
+    - "26A48"
+sources:
+  - title: "Exact Post-Gelation Monotonicity Phase Diagram for Multidimensional Lambert-Euler Inversion"
+    authors:
+      - "Lance Skarada"
+    type: "original-proof"
+    relationship: "other"
+    id: "https://github.com/lskarada/math-proofs"
+  - title: "Gelation in Vector Multiplicative Coalescence and Extinction in Multi-Type Poisson Branching Processes"
+    authors:
+      - "Heshan Aravinda"
+      - "Yevgeniy Kovchegov"
+      - "Peter T. Otto"
+      - "Amites Sarkar"
+    type: "article"
+    relationship: "background"
+    id: "arXiv:2409.06910"
+  - title: "Cross-multiplicative coalescent processes and applications"
+    authors:
+      - "Yevgeniy Kovchegov"
+      - "Peter T. Otto"
+      - "Anatoli Yambartsev"
+    type: "article"
+    relationship: "background"
+    id: "arXiv:1702.07764"
+automation:
+  methods:
+    - method: "agent"
+      framework: "Google Antigravity"
+      models:
+        - "Gemini"
+review:
+  status: "Self-reviewed by author; passed cold 5-kernel (6-check) Linux bwrap comparator audit on Lean v4.36.0 (Lean paranoid, lean4lean [26,764 decls], nanoda, con-leche --verified [26,763 decls], con-ron --verified [26,763 decls], Lean default; cold wall 1m 48s, peak cgroup RAM 2.67 GB, consumer check PASS; 0 sorry, 0 native_decide, 0 warnings in Solution.lean and CoalescentLambert/*.lean; Challenge.lean holds only the 12 intentional specification holes)."

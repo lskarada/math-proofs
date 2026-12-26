@@ -1,0 +1,64 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Pairwise Negative Correlation and Skewed-Imbalance Coalescent Identities for the Random MST of K_{n,n}"
+  description: >-
+    Pure-kernel Lean 4 formalization of the cross-multiplicative coalescent core for Open Problem
+    7.4 of Gupta (arXiv:2608.06816v1, Aug 2026): proves the exact finite-(m,n) skewed-imbalance
+    master identity for K_{m,n}, exact closed-form strict p-NC on K_{2,n}, percolation positivity
+    and integral bounds, all-n >= 2 adjacent strict p-NC on K_{n,n}, and n = 2 plus all-n >= 17
+    disjoint strict p-NC on K_{n,n} via a sharpened Hilbert-Gupta inequality and two-term rational
+    Lyapunov potential (3 <= n <= 16 disjoint p-NC and the Kruskal-to-coalescent bridge are proved
+    outside Lean in PROOF.md and an accompanying 128-bit integer interval DP). Solution.lean and
+    BipartiteMstPnc/*.lean contain zero sorry and zero native_decide (Challenge.lean holds only
+    the 9 intentional specification proof holes).
+  authors:
+    - "Lance Skarada"
+  responsible_maintainers:
+    - "Lance Skarada"
+  license: "MIT"
+classification:
+  arxiv:
+    - "math.PR"
+    - "math.CO"
+    - "math.LO"
+  msc2020:
+    - "60C05"
+    - "05C80"
+    - "60J27"
+sources:
+  - title: "All-n Pairwise Negative Correlation for the Random Minimum Spanning Tree of K_{n,n}"
+    authors:
+      - "Lance Skarada"
+    type: "original-proof"
+    relationship: "other"
+    id: "https://github.com/lskarada/math-proofs"
+  - title: "Pairwise edge correlations in random minimum spanning trees: a universal bound and complete-graph negative correlation"
+    authors:
+      - "Anish Gupta"
+    type: "article"
+    relationship: "background"
+    id: "arXiv:2608.06816"
+  - title: "From second moments to pairwise negative correlation: applications to minimal and uniform spanning trees"
+    authors:
+      - "Pengfei Tang"
+      - "Zibo Zhang"
+    type: "article"
+    relationship: "background"
+    id: "arXiv:2605.01444"
+  - title: "Cross-multiplicative coalescent processes and applications"
+    authors:
+      - "Yevgeniy Kovchegov"
+      - "Peter T. Otto"
+      - "Anatoli Yambartsev"
+    type: "article"
+    relationship: "background"
+    id: "arXiv:1702.07764"
+automation:
+  methods:
+    - method: "agent"
+      framework: "Google Antigravity"
+      models:
+        - "Gemini"
+review:
+  status: "Self-reviewed by author; passed cold 5-kernel (6-check) Linux bwrap comparator audit on Lean v4.36.0 (Lean paranoid, lean4lean [40,636 decls], nanoda, con-leche --verified [40,635 decls], con-ron --verified [40,635 decls], Lean default; cold wall 3m 32s, peak cgroup RAM 4.29 GB, consumer check PASS; 0 sorry, 0 native_decide, 0 warnings in Solution.lean and BipartiteMstPnc/*.lean; Challenge.lean holds only the 9 intentional specification holes)."
