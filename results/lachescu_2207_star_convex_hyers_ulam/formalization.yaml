@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Disproof of Hyers-Ulam Stability for delta-omega-m-Star-Convex Functions (Lachescu-Roventa Problem 1)"
+  description: >-
+    Pure-kernel Lean 4 formalization resolving Problem 1 of Lachescu and Roventa (Aequationes Math.
+    97(3), 2023, arXiv:2207.08058, Section 5) in the negative for every dimension N >= 1 via two
+    independent counterexample families: (1) an m -> 1^- constant-shift obstruction on any convex
+    set C containing 0 with quadratic modulus omega(t) = c*t^2 (using Toader's bound Psi(0) <= 0),
+    and (2) nonexistence of any omega-1-star-convex function on the closed unit ball for m = 1 and
+    linear modulus omega(t) = t (proved by discrete 4n-grid telescoping with zero regularity
+    assumptions). Solution.lean and Lachescu2207StarConvex/*.lean contain zero sorry and zero
+    native_decide (Challenge.lean holds only the 3 intentional specification proof holes).
+  authors:
+    - "Lance Skarada"
+  responsible_maintainers:
+    - "Lance Skarada"
+  license: "MIT"
+classification:
+  arxiv:
+    - "math.CA"
+    - "math.FA"
+    - "math.LO"
+  msc2020:
+    - "26B25"
+    - "39B82"
+    - "26A51"
+sources:
+  - title: "Disproof of Hyers-Ulam Stability for delta-omega-m-Star-Convex Functions (Lachescu-Roventa Problem 1)"
+    authors:
+      - "Lance Skarada"
+    type: "original-proof"
+    relationship: "other"
+    id: "https://github.com/lskarada/math-proofs"
+  - title: "The Hardy-Littlewood-Polya inequality of majorization in the context of omega-m-star-convex functions"
+    authors:
+      - "Geanina Maria Lachescu"
+      - "Ionel Roventa"
+    type: "article"
+    relationship: "background"
+    id: "arXiv:2207.08058"
+  - title: "On uniformly convex functions"
+    authors:
+      - "Constantin Zalinescu"
+    type: "article"
+    relationship: "background"
+    id: "doi:10.1016/0022-247X(83)90112-9"
+automation:
+  methods:
+    - method: "agent"
+      framework: "Google Antigravity"
+      models:
+        - "Gemini"
+review:
+  status: "Self-reviewed by author; built on Lean v4.36.0 (0 sorry, 0 native_decide, 0 warnings in Solution.lean and Lachescu2207StarConvex/*.lean; Challenge.lean holds only the 3 intentional specification holes); locally passed 5-kernel 6-check Linux bwrap lake comparator --paranoid (1m 33s, 2.53 GB peak, 17,982 decls, axioms [propext, Quot.sound, Classical.choice])."

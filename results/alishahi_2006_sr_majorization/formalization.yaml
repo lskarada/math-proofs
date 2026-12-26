@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Strongly Rayleigh Kernel-Root Product-Bernoulli Majorization (Alishahi-Barzegar Conjecture 4.15)"
+  description: >-
+    Pure-kernel Lean 4 formalization resolving Conjecture 4.15 of Alishahi and Barzegar (Bernoulli
+    28(2), 2022, arXiv:2006.13923, Section 4.3) for all Strongly Rayleigh distributions (extending
+    Remark 4.14 beyond determinantal point processes) via a strictly stronger level-wise
+    majorization theorem: for every cardinality k, the level-k product-Bernoulli weights determined
+    by the roots of the diagonal kernel polynomial majorize the level-k probabilities of X. Proved
+    by induction using real-stable conditioning, symmetric arrowhead matrix realization of the
+    bivariate diagonal kernel polynomial, Schur-complement compound-matrix pinching, and Weyl
+    continuity. Solution.lean and Alishahi2006SrMajorization/*.lean contain zero sorry and zero
+    native_decide (Challenge.lean holds only the 3 intentional specification proof holes).
+  authors:
+    - "Lance Skarada"
+  responsible_maintainers:
+    - "Lance Skarada"
+  license: "MIT"
+classification:
+  arxiv:
+    - "math.PR"
+    - "math.CO"
+    - "math.LO"
+  msc2020:
+    - "60C05"
+    - "30C15"
+    - "15A42"
+sources:
+  - title: "Strongly Rayleigh Kernel-Root Product-Bernoulli Majorization (Alishahi-Barzegar Conjecture 4.15)"
+    authors:
+      - "Lance Skarada"
+    type: "original-proof"
+    relationship: "other"
+    id: "https://github.com/lskarada/math-proofs"
+  - title: "Paving property for real stable polynomials and strongly Rayleigh processes"
+    authors:
+      - "Kasra Alishahi"
+      - "Milad Barzegar"
+    type: "article"
+    relationship: "background"
+    id: "arXiv:2006.13923"
+  - title: "Negative dependence and the geometry of polynomials"
+    authors:
+      - "Julius Borcea"
+      - "Petter Branden"
+      - "Thomas M. Liggett"
+    type: "article"
+    relationship: "background"
+    id: "arXiv:0707.2340"
+automation:
+  methods:
+    - method: "agent"
+      framework: "Google Antigravity"
+      models:
+        - "Gemini"
+review:
+  status: "Self-reviewed by author; built on Lean v4.36.0 (0 sorry, 0 native_decide, 0 warnings in Solution.lean and Alishahi2006SrMajorization/*.lean; Challenge.lean holds only the 3 intentional specification holes); locally passed 5-kernel 6-check Linux bwrap lake comparator --paranoid (3m 13s, 3.95 GB peak, 50,511 decls, axioms [propext, Quot.sound, Classical.choice])."

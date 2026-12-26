@@ -1,0 +1,66 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "DXZ Unitary Matrix Decomposition for n=6 with Three 2x2 Blocks"
+  description: >-
+    Pure-kernel Lean 4 formalization proving the n = 6, three 2x2-block case (r = 3 blocks of size
+    m = 2 in the notation n = r*m of De Vos-Idel-De Baerdemacker, Linear Algebra Appl. 652, 2022,
+    arXiv:2112.00226, Section 9): every U in U(6) factors as U = D * X * Z with D, Z in U(6) being
+    2x2 block-diagonal and X in U(6) being 2x2 block-bistochastic. Proved elementarily via
+    quaternionic Kramers-spectral reduction on the 4-torus, degenerate Hellmann-Feynman
+    optimization of the smooth middle eigenphase F_2, explicit C^infty Sp(3)/HP^2 charts covering
+    the degenerate locus from R^35 (density in 36-dimensional U(6)), and compactness. Solution.lean
+    and DxzUnitaryDecomp63/*.lean contain zero sorry and zero native_decide (Challenge.lean holds
+    only the 1 intentional specification proof hole).
+  authors:
+    - "Lance Skarada"
+  responsible_maintainers:
+    - "Lance Skarada"
+  license: "MIT"
+classification:
+  arxiv:
+    - "math.FA"
+    - "math.SG"
+    - "quant-ph"
+    - "math.LO"
+  msc2020:
+    - "15A23"
+    - "15B10"
+    - "58C25"
+sources:
+  - title: "DXZ Unitary Matrix Decomposition for n=6 with Three 2x2 Blocks"
+    authors:
+      - "Lance Skarada"
+    type: "original-proof"
+    relationship: "other"
+    id: "https://github.com/lskarada/math-proofs"
+  - title: "Conjectured DXZ decompositions of a unitary matrix"
+    authors:
+      - "Alexis De Vos"
+      - "Martin Idel"
+      - "Stijn De Baerdemacker"
+    type: "article"
+    relationship: "background"
+    id: "arXiv:2112.00226"
+  - title: "Sinkhorn normal form for unitary matrices"
+    authors:
+      - "Martin Idel"
+      - "Michael M. Wolf"
+    type: "article"
+    relationship: "background"
+    id: "arXiv:1408.5728"
+  - title: "A note on factoring unitary matrices"
+    authors:
+      - "Hartmut Fuhr"
+      - "Ziemowit Rzeszotnik"
+    type: "article"
+    relationship: "background"
+    id: "doi:10.1016/j.laa.2018.02.017"
+automation:
+  methods:
+    - method: "agent"
+      framework: "Google Antigravity"
+      models:
+        - "Gemini"
+review:
+  status: "Self-reviewed by author; built on Lean v4.36.0 (0 sorry, 0 native_decide, 0 warnings in Solution.lean and DxzUnitaryDecomp63/*.lean; Challenge.lean holds only the 1 intentional specification hole); locally passed 5-kernel 6-check Linux bwrap lake comparator --paranoid (4m 12s, 13.37 GB peak, 51,787 decls, axioms [propext, Quot.sound, Classical.choice])."

@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Alishahi2006SrMajorization.alishahi_2006_sr_exists_roots",
+    "Alishahi2006SrMajorization.alishahi_2006_sr_levelwise_majorization",
+    "Alishahi2006SrMajorization.alishahi_2006_sr_majorization"
+  ],
+  "definition_names": [
+    "Alishahi2006SrMajorization.IsStronglyRayleigh",
+    "Alishahi2006SrMajorization.diagKernelPoly",
+    "Alishahi2006SrMajorization.Majorizes"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

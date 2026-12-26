@@ -1,0 +1,17 @@
+name = "dxz_unitary_decomp_6_3"
+version = "0.1.0"
+defaultTargets = ["Solution"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "DxzUnitaryDecomp63"
+
+[[lean_lib]]
+name = "Solution"
