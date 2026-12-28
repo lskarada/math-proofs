@@ -1,7 +1,19 @@
 # Mathematical Proof: Sharp `2/15` Purity Threshold for Three-Qubit Stabilizer States
 
+The Lean results concern exactly three qubits. [Mahmud, 3 December 2026](https://github.com/jpbruneton/open_quantum_problems/issues/74) reports a general bound and sharpness for all qubit counts. The formula $1/(d-1/2)$ at $d=8$ gives $2/15$. The E29 report on Mahmud’s submission describes partial Lean support and a different proof via Pauli compression. [The E29 catalogue](https://openquantumproblems.com/p/E29) discusses the general result. [Issue 70](https://github.com/jpbruneton/open_quantum_problems/issues/70) was withdrawn. Here the upper bound uses a degree-eight Clifford-symmetric certificate. [MoistGavin’s Lean source](https://gist.github.com/MoistGavin/ecaf2ed74af7a8d21375385da448205b) of 12 December 2026 also states containment through $2/15$. Its theorem `OMA.S_three_qubit_magic_purity_threshold.main` uses weights on valid generating triples. It does not state the sharpness conclusion. The comparison concerns the posted declaration and does not attest to a rebuild of that code.
+
+[Yujie Zhang’s three-qubit proof](https://open-context.jan-bulling.com/contribution/5.10) of 19 November 2026 uses polynomial witness certificates, interpolation and a contact state for sharpness. [Yixuan Wang’s OpenContexts contribution 5.18](https://open-context.jan-bulling.com/contribution/5.18) formalizes [Rafael Wagner’s argument](https://open-context.jan-bulling.com/contribution/5.14). The [Lean development](https://github.com/Chaossssssssss/lean_magic_witness/blob/1c302e2e41b8a54ffc2d98ecd80dd164654a10d8/src/Main.lean#L21-L43) states both results for every positive qubit count. `OpenContext514.stabilizer_inball` assumes a Hermitian trace-one matrix and includes equality. `OpenContext514.stabilizer_inball_optimal` gives a positive semidefinite exterior state with purity strictly below any larger bound. Taking three qubits and $R=2/15+\varepsilon$ gives the stated endpoints under the corresponding stabilizer and basis conventions. Wang uses a Clifford orbit and this package uses commuting Pauli generators. We compared the declarations without rebuilding that project or formalizing a translation between the two representations.
+
+[Zhang and Wagner](https://github.com/yujie4phy/stabilizer-inradius/blob/da02c9ce3e03784517149d9377bc06f1ccec8cd1/README.md#the-opencontexts-collaboration) credit their OpenContexts contributions 5.13 and 5.14 of 19 November 2026. The inductive argument uses Aronszajn’s inequality. Their [moment argument](https://github.com/yujie4phy/stabilizer-inradius/blob/da02c9ce3e03784517149d9377bc06f1ccec8cd1/StabilizerInradius/Theorem2.lean#L27-L40) establishes a maximum witness purity of two in `StabilizerInradius.maximum_witness_purity` and the reciprocal parameter $1/2$ in `StabilizerInradius.theorem2_qubit_inradius`. The geometric threshold is a consequence of that dual result. The contribution here is an explicit degree-eight certificate for three qubits.
+
+[Mahmud and Saikot, Corollary 2](https://zenodo.org/records/25581341) give the general containment and sharpness claim in their December revision. They acknowledge concurrent work by Jinfu Gu. Gu’s [issue 70](https://github.com/jpbruneton/open_quantum_problems/issues/70) is marked withdrawn.
+
+Two other public Lean sources overlap this result. [PR 283011](https://github.com/lefttosolve2/open-math-agents/pull/283011) reports containment via a degree-six Clifford-invariant sum-of-squares argument. The certificate here uses degree eight. [PR 245595](https://github.com/lefttosolve2/open-math-agents/pull/245595) includes `Checks.F4_sharp`, which puts the exterior state's purity strictly between $2/15$ and $2/15+\varepsilon$. That implies the weak upper endpoint used here. The author reports a separate containment proof. The main declaration in the cited file still has a proof hole. These comparisons do not certify the other projects’ builds.
+
+Iris Ye supplied the [Prove2Me statement](https://prove2.me/theorems/dfdfbf9d-ba1d-5d79-8fa1-7b9ee2bb8c6a) of `TriangleMagic.theorem_5`. The separate [solution by @wurtle](https://github.com/prove2me/formalpedia/blob/919d330fa98a790175cff0dde487f3b2602b875f/envs/0df444a/Solutions/hex_df/hex_df/Sol_TriangleMagic_theorem_5.lean#L870) is marked [accepted](https://prove2.me/submissions/d53b5899-3cf6-401b-a3be-ca60e6958447) and dated 18 December 2026. For every positive qubit count it gives an exterior density matrix within any positive tolerance of the threshold. At three qubits this yields the sharpness bound used here under the respective stabilizer conventions. We inspected the published source without rebuilding that project.
+
 **Author:** Lance Skarada  
-**Formalization:** Pure-kernel Lean 4 (`v4.36.0`), [`Challenge.lean`](Challenge.lean) (63 lines) & [`Solution.lean`](Solution.lean)
+**Formalization:** Pure-kernel Lean 4 (`v4.36.0`), [`Challenge.lean`](Challenge.lean) (64 lines) & [`Solution.lean`](Solution.lean)
 
 ---
 
@@ -17,7 +29,7 @@ $$\operatorname{Tr}(\rho^2) \le \frac{2}{15}$$
 
 **Theorem 2 (`Stab3Purity.stab3_purity_threshold_sharp`).** *The constant $\frac{2}{15}$ is sharp: for every $\varepsilon > 0$, there exists a three-qubit density matrix $\rho \in M_8(\mathbb{C})$ with $\operatorname{Tr}(\rho^2) \le \frac{2}{15} + \varepsilon$ and $\rho \notin \mathrm{STAB}_3$.*
 
-*Provenance.* The $n$-qubit stabilizer purity threshold conjecture was posed in Liu, Haug, Ye, Liu, and Roth (*PRX Quantum* 7, 033016, 2026 / `arXiv:2512.16777`, Conjecture 1) and discussed further in Liu and Liu (`arXiv:2609.03944`, 2026), with the $n = 3$ case cataloged as Open Quantum Problem E29. The proof below—the degree-8 witness $P_8$, the exact rational Clifford-symmetric Wedderburn sum-of-squares certificate, the Jordan-projector + Frobenius PSD argument, the 15-Pauli sharpness proof, and the from-scratch pure-kernel Lean 4 formalization—is original to this repository.
+[Liu, Haug, Ye, Liu and Roth, Theorem 5 and Appendix C](https://arxiv.org/pdf/2512.16777v2#page=4) already give the exterior states required for sharpness. Conjecture 1 there asks for the matching containment bound. This package checks the three-qubit specialization and an explicit sharpness construction.
 
 ---
 
@@ -46,7 +58,7 @@ $$P_8(u) := (1 - u)(u + 7)(u + 1)^2(u + 3)^4.$$
 Expanding $-P_8(u)$ gives exact integer coefficients:
 $$-P_8(u) = u^8 + 20 u^7 + 156 u^6 + 604 u^5 + 1166 u^4 + 780 u^3 - 756 u^2 - 1404 u - 567.$$
 
-**Lemma 3.1 (`sum_P8_pos_of_lt_one` in `Stab3Purity/Stab1080.lean`).** *For any $x \in \mathbb{R}^{63}$ with $\|x\|_2^2 = 15$ and $\max_{k} u_k(x) < 1$, we have*
+**Lemma 3.1 (`sum_P8_pos_of_lt_one` in `Stab3Purity/PauliBloch.lean`).** *For any $x \in \mathbb{R}^{63}$ with $\|x\|_2^2 = 15$ and $\max_{k} u_k(x) < 1$, we have*
 $$\sum_{k=0}^{1079} P_8(u_k(x)) > 0.$$
 
 *Proof.* Partition $\{0, \dots, 1079\}$ into the `135` stabilizer bases $B_L$ ($|B_L| = 8$). Within each basis $B_L$, the 8 stabilizer states sum to $I_8$, so $\sum_{k \in B_L} v_k = 0$ and therefore $\sum_{k \in B_L} u_k = 0$. Across all `1,080` states, every nontrivial Pauli $P_a$ belongs to exactly `15` Lagrangian subspaces (`15 × 8 = 120` states with sign $\pm 1$), giving
@@ -61,13 +73,13 @@ Thus $u_k \in (-7, 1)$ for **every** $k \in \{0, \dots, 1079\}$, making every su
 
 ## 4. Three-Qubit Clifford Symmetrization and 251 Canonical Orbits
 
-The projective 3-qubit Clifford group $C_3$ acts transitively on the `1,080` pure stabilizer states by signed permutations of the 63 nontrivial Pauli operators (`Stab3Purity/CliffordGroup.lean`, generated by 12 explicit generators: single-qubit $H, S$ and controlled-$Z$ / CNOT gates, $|C_3| = 1{,}451{,}520$). Define the Clifford average of any function $f : \mathbb{R}^{63} \to \mathbb{R}$ by
+Let $C_3$ be the finite subgroup of signed permutations generated by the twelve Clifford actions in [CliffordGenerators.lean](Stab3Purity/CliffordGenerators.lean). The proof uses their transitive action on the 1,080 stabilizer vectors. It requires only the positivity of the group order. For any function $f$ on $\mathbb R^{63}$, the averaging operator is
 $$\operatorname{Av}_{C_3}[f](x) := \frac{1}{|C_3|} \sum_{g \in C_3} f(g \cdot x).$$
 By transitivity of $C_3$ on the `1,080` stabilizer states (`avg_P8_eq_AvC3`),
 $$\frac{1}{1080}\sum_{k=0}^{1079} P_8(\langle x, v_k \rangle) = \operatorname{Av}_{C_3}\big[P_8(\langle \cdot, v_0 \rangle)\big](x),$$
 where $v_0$ is the Bloch vector of $|000\rangle\langle 000|$ (supported on the 7 diagonal $Z$-type Paulis).
 
-Under $C_3$, the space of even/odd monomials of degree $\le 8$ on $\mathbb{R}^{63}$ that do not vanish identically under Clifford averaging collapses to exactly **`251` canonical $C_3$-orbits** (`canonRep : Fin 251 → List (Fin 63)` in `Stab3Purity/CliffordOrbits.lean`). Expanding $-\operatorname{Av}_{C_3}[P_8(\langle \cdot, v_0 \rangle)]$ into this 251-orbit basis is certified in pure-kernel Lean via radix-packed exact integer arithmetic (`negAvP8_eq_sum_orbits`).
+The certificate uses 251 representative monomials of degree at most eight. In [CliffordOrbits.lean](Stab3Purity/CliffordOrbits.lean), `canonRep` stores the representatives. The identity `negAvP8_eq_sum_orbits` expands $-\operatorname{Av}_{C_3}[P_8(\langle \cdot,v_0\rangle)]$ in their averages. This identity does not require a classification of all invariant polynomials.
 
 ---
 
@@ -105,7 +117,7 @@ where $(P v)^\top \Delta (P v) = v^\top P \Delta P v = v^\top \Delta v$ uses $P\
 
 ### 5.2 Equivariant Covering Reduction & Pure-Kernel Kronecker Checking
 
-Because $P, R, Q, \Delta$ and their products/sums are all symmetric and $G$-equivariant, two such matrices agree globally on all $N^2$ entries if and only if they agree on **one representative entry $(r_s, v_s)$ per symmetric pair orbit** $s \in \{0, \dots, M_{\text{sym}}-1\}$ (`eq_of_agree_on_cover`). Greedily sharing column vertices compresses all `147` entries of `B0` onto `49` covering vertices (`2` shards) and all `701` entries of `B1` onto `176` covering vertices (`4` shards). Each dot product $\sum_{j=0}^{N-1} A_{r,j} B_{v,j}$ is verified in exact integer arithmetic inside the Lean kernel without `native_decide` by bit-packing 128-term chunks via Kronecker shifting (`KronShift.lean`).
+The matrices $P,R,Q,\Delta$ are symmetric and $G$-equivariant. So are $P^2$, $R^2$ and $P\Delta+\Delta P$, since transposition reverses the two factors and hence exchanges the mixed terms. Two symmetric equivariant matrices agree globally on all $N^2$ entries if and only if they agree on **one representative entry $(r_s, v_s)$ per symmetric pair orbit** $s \in \{0, \dots, M_{\text{sym}}-1\}$ (`eq_of_agree_on_cover`). Greedily sharing column vertices compresses all `147` entries of `B0` onto `49` covering vertices (`2` shards) and all `701` entries of `B1` onto `176` covering vertices (`4` shards). Each dot product $\sum_{j=0}^{N-1} A_{r,j} B_{v,j}$ is verified in exact integer arithmetic inside the Lean kernel without `native_decide` by bit-packing 128-term chunks via Kronecker shifting (`KronShift.lean`).
 
 Combining `B0.AvC3_Q_nonneg`, `B1.AvC3_Q_nonneg`, and the exact 251-orbit identity gives $\operatorname{Av}_{C_3}[P_8(\langle \cdot, v_0 \rangle)](x) \le 0$ whenever $\|x\|_2^2 = 15$, contradicting Lemma 3.1 and completing the proof of Theorem 1. $\square$
 

@@ -460,10 +460,10 @@ def applyWordNodeCPS {α : Type} : List ℕ → ℕ → Bool → (ℕ → Bool �
   | r :: rs, i, neg, k =>
     forceNatCE i fun i' =>
     forceNatCE (((genStepBitsPage r (i' >>> 9)) >>> (13 * (i' &&& 511))) &&& 8191) fun v =>
-    forceNatCE (v >>> 1) fun j =>
+    -- The next step or terminal table lookup forces the shifted index.
     match xor neg ((v &&& 1) == 1) with
-    | true => applyWordNodeCPS rs j true k
-    | false => applyWordNodeCPS rs j false k
+    | true => applyWordNodeCPS rs (v >>> 1) true k
+    | false => applyWordNodeCPS rs (v >>> 1) false k
 
 lemma applyWordNodeCPS_eq {α : Type} :
     ∀ (w : List ℕ) (i : ℕ) (neg : Bool) (k : ℕ → Bool → α),
@@ -1490,7 +1490,7 @@ lemma checkCoverVert_eqs_aux (B1 B2 B3 q127_1 q127_2 q127_3 : ℕ) (pows : List 
     intro tbl M hlo; push_cast
     have ht : ∀ j ∈ Finset.Ico 0 N, ((vertEntryZ tbl ci j + (M : ℤ)).toNat : ℤ) = vertEntryZ tbl ci j + (M : ℤ) := by
       intro j hj; have hlt := (Finset.mem_Ico.mp hj).2; have h1 := hlo ⟨j, hlt⟩; dsimp only [Fin.val_mk] at h1; omega
-    rw [Finset.sum_congr rfl ht, Finset.sum_add_distrib, Finset.sum_const, Nat.card_Ico, Nat.sub_zero, nsmul_eq_mul]; rfl
+    rw [Finset.sum_congr rfl ht, Finset.sum_add_distrib, Finset.sum_const, Nat.card_Ico, Nat.sub_zero, nsmul_eq_mul]
   have hspZ : (ev.2.1 : ℤ) = (∑ j ∈ Finset.Ico 0 N, vertEntryZ P_Z_tree ci j) + (N : ℤ) * (M_P : ℤ) := by
     rw [hsp]; exact hshift_sum P_Z_tree M_P (fun j => (hbP.2 ci hci j).1)
   have hsrZ : (ev.2.2.1 : ℤ) = (∑ j ∈ Finset.Ico 0 N, vertEntryZ R_Z_tree ci j) + (N : ℤ) * (M_R : ℤ) := by

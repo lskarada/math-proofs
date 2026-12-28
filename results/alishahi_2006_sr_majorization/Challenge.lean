@@ -1,4 +1,4 @@
--- CLAIM_SCOPE: FULL_OPEN_PROBLEM
+-- CLAIM_SCOPE: PARTIAL_LEAF
 module
 
 public import Mathlib.Algebra.Polynomial.Basic

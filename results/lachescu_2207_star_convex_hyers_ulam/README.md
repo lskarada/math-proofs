@@ -1,6 +1,8 @@
 # Disproof of Hyers–Ulam Stability for $\delta$-$\omega$-$m$-Star-Convex Functions (Lăchescu–Rovența Problem 1)
 
-Pure-kernel Lean 4 (`v4.36.0`) formalization resolving Problem 1 of G. M. Lăchescu and I. Rovența (*Aequationes Mathematicae* 97(3), 2023, `arXiv:2207.08058`, §5) in the negative in every dimension $N \ge 1$ via two independent exact counterexample families.
+Two counterexample families in every positive dimension, with quadratic and linear moduli. [An earlier refutation](https://github.com/the-omega-institute/trureturing/issues/24616) uses a square-root modulus.
+
+[ElonSG’s Trureturing issue 24616](https://github.com/the-omega-institute/trureturing/issues/24616) records an earlier refutation using the square-root modulus on a segment with $m$ approaching one. The issue gives an argument and a plan for formalization. Its existence is evidence of a prior mathematical claim. The present Lean witnesses use different moduli. [DeepMind’s question formalization](https://github.com/google-deepmind/formal-papers-2022/blob/f1da17ed750fed9c44eb42691a62e7c37c955608/arxiv/2207.08058/Papers/arxiv_2207_08058/FurtherResults.lean) fixes the parameters before quantifying over the error constant. It records a different quantifier order. The quadratic family includes the zero-modulus case, related to the constant-function obstruction of [Matkowski and Wróbel](https://doi.org/10.1016/j.jmaa.2017.02.041). The linear witness gives nonexistence at fixed $m=1$. A constant depending only on dimension must cover even the restricted class used here, with $0\in C$, nonnegative modulus and $\omega(0)=0$. These are sufficient choices for the counterexamples.
 
 - **Statement specification (51 lines, zero local imports):** [`Challenge.lean`](Challenge.lean)
 - **Full mathematical writeup & proof details:** [`PROOF.md`](PROOF.md)
@@ -20,6 +22,8 @@ with $\delta = 0$ giving exact $\omega$-$m$-star-convexity.
 
 ## Local Verification
 
+The verification results in this section refer to the [earlier public snapshot](https://github.com/lskarada/math-proofs/tree/4a53e66212feefc057ff83d08800131592354c10/results/lachescu_2207_star_convex_hyers_ulam). Check the current files before relying on them.
+
 No `sorry`, `native_decide`, `bv_decide`, or custom axioms appear in `Solution.lean` or `Lachescu2207StarConvex/*.lean` (`Challenge.lean` holds only the 3 intentional specification holes matched by `comparator.json`). All modules build on Lean `v4.36.0` with zero warnings, include non-vacuity and anti-tautology checks in [`Lachescu2207StarConvex/Sanity.lean`](Lachescu2207StarConvex/Sanity.lean), and passed `lake comparator --config=comparator.json --paranoid` across **5 distinct Lean 4 kernels in 6 Linux `bwrap` checks** (`Lean paranoid`, `lean4lean` [`17,982` decls], `nanoda`, `con-leche --verified` [`17,981` decls], `con-ron --verified` [`17,981` decls], `Lean default`; cold wall `1m 33s`, peak cgroup RAM `2.53 GB`, consumer check `PASS`, axioms strictly `[propext, Quot.sound, Classical.choice]`).
 
 ## Module Map
@@ -35,6 +39,6 @@ No `sorry`, `native_decide`, `bv_decide`, or custom axioms appear in `Solution.l
 ## Provenance & Related Work
 
 - **Original open problem:** Geanina Maria Lăchescu and Ionel Rovența, *The Hardy–Littlewood–Pólya inequality of majorization in the context of $\omega$-$m$-star-convex functions*, `arXiv:2207.08058`, *Aequationes Mathematicae* 97(3), pp. 523–535 (2023), DOI `10.1007/s00010-023-00942-5`, Section 5, Problem 1.
-- **Classical foundations credited:** The sign constraint $\Psi(0) \le 0$ for $m \in (0, 1)$ in Counterexample 1 builds on G. Toader, *Some generalizations of the convexity*, Proc. Colloq. Approx. Optim., Cluj-Napoca (1984), pp. 329–338 (explicitly requiring $0 \in C$). The nonexistence of $\omega$-convex functions with linear modulus $\omega(t) = t$ on sets with nonempty interior in Counterexample 2 matches the classical modulus obstruction of C. Zălinescu, *On uniformly convex functions*, *J. Math. Anal. Appl.* 95(2), pp. 344–374 (1983), proved here via an elementary discrete $4n$-grid telescoping argument with zero continuity or measurability assumptions.
-- **Original contribution & scope:** Establishes the negative resolution of Problem 1 for every $N \ge 1$ via both explicit counterexample families, formalized end-to-end in pure-kernel Lean 4 (`v4.36.0`). Note that `lachescu_2207_problem1_disproof` and `lachescu_2207_counterexample_m_obstruction` explicitly include the standard hypothesis $0 \in C$ (matching the $m$-star-convexity requirement that $(1 - \lambda)x + \lambda m y \in C$ for all $x, y \in C$ and $m \in (0, 1]$).
-- **AI disclosure:** Problem triage, symbolic checking, and Lean 4 proof engineering were carried out by Lance Skarada with assistance from Google Antigravity / Gemini; every theorem is machine-checked directly from [`Challenge.lean`](Challenge.lean).
+- Evaluating at the origin gives the classical $m$-convex sign constraint. The linear-modulus witness is related to the bound in [Zălinescu, Definition 2.2 and (2.7)](https://doi.org/10.1016/0022-247X(83)90112-9), which credits Vladimirov, Nesterov and Chekanov. Here a discrete telescoping proof uses no regularity hypothesis.
+- **Formal scope.** The constant must work uniformly over the modulus and $m$. The Lean statement restricts to convex sets containing zero. This ensures the interpolation stays in the domain.
+- **AI disclosure:** Problem triage, symbolic checking, and Lean 4 proof engineering were carried out by Lance Skarada with assistance from Google Antigravity / Gemini. Comparator checks the proofs exported by [`Solution.lean`](Solution.lean) against the statements in [`Challenge.lean`](Challenge.lean).

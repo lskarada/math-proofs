@@ -1,14 +1,20 @@
 # All-$n$ Pairwise Negative Correlation for the Random Minimum Spanning Tree of $K_{n,n}$ and Exact Bipartite Coalescent Identities
 
 **Author:** Lance Skarada  
-**Lean 4 Spec:** [`Challenge.lean`](Challenge.lean) (333 lines, 9 intentional specification holes) · **Verified Proofs:** [`Solution.lean`](Solution.lean) (`v4.36.0`, 0 `sorry` and 0 `native_decide` in `Solution.lean` and `BipartiteMstPnc/*.lean`; passed 5 distinct Lean 4 kernels in 6 Linux `bwrap` checks via `lake comparator --paranoid`, `40,636`/`40,635` decls, `3m 32s`, `4.29 GB` peak, consumer check `PASS`; standard axioms `[propext, Quot.sound, Classical.choice]`)
+[Lean specification](Challenge.lean) (333 lines) · [Solution](Solution.lean) · Lean 4.36.0
+
+This is a partial Lean formalization of strict pairwise negative correlation for the random minimum spanning tree of $K_{n,n}$ with i.i.d. atomless weights. The paper treats all $n\ge 2$. The proof in Lean works in the finite coalescent model. It covers all adjacent pairs and disjoint pairs for $n=2$ and $n\ge 17$. The bridge from Kruskal’s process, the random graph conditioning, the $K_{2,n}$ sampling law and the disjoint cases $3\le n\le 16$ are outside Lean. The appendix includes the integer interval verifier for the finite cases.
+
+[Gupta, Problem 7.4](https://arxiv.org/pdf/2608.06816v1#page=18) asks several questions. This project addresses the balanced complete bipartite case of its opening question. [Tang and Zhang, Remark 1.2](https://arxiv.org/pdf/2605.01444v2#page=2) give the large-$n$ result for disjoint edges. [Scott Schubr, edition 4, §§9–10](https://research.luminaryoddities.org/LO-2026-0136/v/4) already states the all-$n$ balanced result in Theorem 9.1. Proposition 9.2 gives the balanced degree identity, the proof of Lemma 9.4 gives the conditional product formula used in (4) and Theorem 10.1(1) gives the $K_{2,n}$ covariances. Schubr credits the conditioning method of [van Hintum and Lammers](https://doi.org/10.1016/j.ejc.2018.10.002) in §9.3. In [edition 6, Proposition 10.4](https://research.luminaryoddities.org/LO-2026-0136/v/6), Schubr gives the row and column degree moments for $K_{m,n}$. Multiplying those formulas by $m^2$ and $n^2$, respectively, and adding them gives the rectangular skewed-imbalance identity used here. The large-$n$ disjoint argument uses a rational potential. No priority claim is made.
+
+This revision documents [Lance Skarada’s existing Lean development](https://github.com/lskarada/math-proofs/tree/4a53e66212feefc057ff83d08800131592354c10/results/mst_bipartite_knn_pnc).
 
 
 ## Setup and Notation
 
-Let $K_{m,n} = (L \sqcup R, E)$ be the complete bipartite graph with parts $|L| = m \ge 2$ and $|R| = n \ge 2$, and assign i.i.d. continuous atomless edge weights $(W_e)_{e \in E}$ (without loss of generality $W_e \stackrel{\text{i.i.d.}}{\sim} \mathrm{Exp}(1)$). Let $T_{\min}$ denote the unique minimum spanning tree (MST) of $K_{m,n}$, and let $p_0 := \mathbb{P}(e \in T_{\min}) = \frac{m + n - 1}{mn}$ be the common edge inclusion probability.
+Let $K_{m,n} = (L \sqcup R, E)$ be the complete bipartite graph with parts $|L| = m \ge 2$ and $|R| = n \ge 2$, and assign i.i.d. continuous atomless edge weights $(W_e)_{e \in E}$. The common rank ordering is uniform, so the spanning tree law is independent of the weight distribution. All process times and length identities below use rate-one exponential weights. Let $T_{\min}$ denote the unique minimum spanning tree (MST) of $K_{m,n}$, and let $p_0 := \mathbb{P}(e \in T_{\min}) = \frac{m + n - 1}{mn}$ be the common edge inclusion probability.
 
-Because $\operatorname{Aut}(K_{m,n})$ acts transitively on edges and has three edge-pair orbits — adjacent pairs meeting at an $L$-vertex (probability $p_L$), adjacent pairs meeting at an $R$-vertex (probability $p_R$), and vertex-disjoint pairs (probability $p_{\mathrm{disj}}$) — pairwise negative correlation (p-NC) for $T_{\min}$ is the statement that $p_L < p_0^2$, $p_R < p_0^2$, and $p_{\mathrm{disj}} < p_0^2$. When $m = n$, $p_L = p_R =: p_{\mathrm{adj}}$ by part symmetry.
+Because the part-preserving group $S_m\times S_n$ acts transitively on edges and has three edge-pair orbits — adjacent pairs meeting at an $L$-vertex (probability $p_L$), adjacent pairs meeting at an $R$-vertex (probability $p_R$), and vertex-disjoint pairs (probability $p_{\mathrm{disj}}$) — pairwise negative correlation (p-NC) for $T_{\min}$ is the statement that $p_L < p_0^2$, $p_R < p_0^2$, and $p_{\mathrm{disj}} < p_0^2$. When $m = n$, $p_L = p_R =: p_{\mathrm{adj}}$ by part symmetry.
 
 Define the factorial second degree moments
 $$\Phi_L := \sum_{u \in L} \deg_{T_{\min}}(u)\big(\deg_{T_{\min}}(u) - 1\big), \qquad \Phi_R := \sum_{v \in R} \deg_{T_{\min}}(v)\big(\deg_{T_{\min}}(v) - 1\big), \qquad \Phi := \Phi_L + \Phi_R.$$
@@ -43,7 +49,7 @@ $$\mathbb{E}[\mathrm{Imb}_{n,n}^{\mathrm{bal}}] \le 4 - \frac{2}{n} - \frac{n}{2
 ### Theorem 4 (All-$n$ Strict Pairwise Negative Correlation for the Random MST of $K_{n,n}$)
 For every integer $n \ge 2$, the random minimum spanning tree of $K_{n,n}$ satisfies strict pairwise negative correlation:
 $$p_{\mathrm{adj}} < p_0^2 \qquad \text{and} \qquad p_{\mathrm{disj}} < p_0^2.$$
-In particular, this settles Open Problem 7.4 of Gupta (`arXiv:2608.06816`) for every finite $n \ge 2$ (extending the large-$n$ disjoint-pair result of Tang–Zhang `arXiv:2605.01444v2`, Remark 1.2, to all $n \ge 2$ and establishing both adjacent and disjoint strict negative correlation).
+The isolated-vertex estimate in Theorem 3 retains the additional subtraction $n/(2n-1)$ in the integrated imbalance bound. In Lean the pointwise estimate and scalar integral calculation are separate from the probability argument. In Schubr’s notation $\Sigma_n=2\mathbb{E}[L_{n,n}]+\mathbb{E}[\mathrm{Imb}_{n,n}^{\mathrm{bal}}]/n$, giving the second identity in (3).
 
 ---
 
@@ -211,7 +217,7 @@ with $C_{3456}(S) := \sum_{j \in S_3} c(s_j, d_j)$, where $c(s, d) := \big(2 - \
 $$c(3, \pm 1) = \frac{39}{50}, \qquad c(4, \pm 2) = \frac{17}{10}, \qquad c(5, \pm 1) = \frac{3}{20}, \qquad c(5, \pm 3) = \frac{27}{20}, \qquad c(6, \pm 2) = \frac{3}{5}, \qquad c(6, \pm 4) = \frac{12}{5},$$
 and $0$ when $d = 0$.
 
-We now prove $\mathcal{A}(S) \ge 0$, $\mathcal{B}(S) \ge 0$, and $\mathcal{C}^*(S) + \mathcal{D}^*(S) \ge 0$ for all $n \ge 17$. (Every polynomial inequality below is certified by expanding in shifted nonnegative variables so that **all polynomial coefficients are strictly nonnegative**, proved inside Lean in `BipartiteMstPnc/Proof.lean` and cross-checked in the companion verification script `verify_stage2_master.py`.)
+We now prove $\mathcal{A}(S) \ge 0$, $\mathcal{B}(S) \ge 0$, and $\mathcal{C}^*(S) + \mathcal{D}^*(S) \ge 0$ for all $n \ge 17$. (Every polynomial inequality below is certified by expanding in shifted nonnegative variables so that the resulting coefficients are nonnegative. See the formal inequalities in [Proof.lean](BipartiteMstPnc/Proof.lean).)
 
 #### Lemma 2 ($\mathcal{A}(S) \ge 0$ for all $S$)
 Write $g(s) := \frac{16(s - 2)}{5s(2s + 1)}$ ($s \ge 3$), so $f(a, b) = g(s) d^2$. For every pair $(s_1, d_1), (s_2, d_2)$ of bipartite-valid components with $s_1, s_2 \ge 3$,
@@ -246,8 +252,8 @@ Then $\Psi_{++}(s, d, n) \ge 0$ for every $n \ge 17$ and every bipartite-valid $
 - For $s \ge 7$ (where $\theta(s) = 2 - \frac{3}{2s}$): we prove the stronger linear lower bound $\Psi_\infty(s, d) \ge \frac{47}{100} s - \frac{13}{5}$ (not even using $+\frac{d^2}{4n} + \gamma_B \frac{ab}{n^2} \ge 0$!). Clearing the positive denominator $D(s) := 10s(s + 1)(2s + 1)(2s + 3) > 0$,
   $$D(s)\Big(\Psi_\infty(s, d) - \big(\tfrac{47}{100} s - \tfrac{13}{5}\big)\Big) = c_3(s) d^3 + c_2(s) d^2 + c_1(s) d + c_0(s),$$
   where $c_3(s) = -32(s^2 - 3s - 3) < 0$ for all $s \ge 7$:
-  - If $d \ge 0$: using $d \le s - 2$ gives $c_3(s) d^3 + c_2(s) d^2 \ge \big(c_3(s)(s - 2) + c_2(s)\big) d^2$, and in $u = s - 7 \ge 0$ all three univariate polynomials $c_3(s)(s - 2) + c_2(s)$, $c_1(s)$, and $c_0(s)$ have strictly positive coefficients ($\min \ge 12$).
-  - If $d < 0$: $c_3(s) d^3 > 0$ can be dropped, leaving the quadratic $c_2(s) d^2 + c_1(s) d + c_0(s)$. In $u = s - 7 \ge 0$, both $c_2(s)$ ($\min \ge 96$) and the discriminant $4 c_2(s) c_0(s) - c_1(s)^2$ (degree $8$, $\min \ge 1024$) have strictly positive coefficients!
+  - If $d \ge 0$: using $d \le s - 2$ gives $c_3(s) d^3 + c_2(s) d^2 \ge \big(c_3(s)(s - 2) + c_2(s)\big) d^2$, and in $u = s - 7 \ge 0$ all three univariate polynomials $c_3(s)(s - 2) + c_2(s)$, $c_1(s)$, and $c_0(s)$ have strictly positive coefficients. The Lean calculation clears $10D(s)$ and writes $10c_0(s)$ as an integer polynomial whose leading coefficient in $u$ is $12$.
+  - If $d < 0$: $c_3(s) d^3 > 0$ can be dropped, leaving the quadratic $c_2(s) d^2 + c_1(s) d + c_0(s)$. In $u = s - 7 \ge 0$, both $c_2(s)$ ($\min \ge 96$) and the negative discriminant $4 c_2(s) c_0(s) - c_1(s)^2$ (degree $8$) have strictly positive coefficients. Lean checks ten times this latter polynomial, with leading coefficient $2048$.
   Hence $\Psi_\infty(s, d) \ge \frac{47}{100} s - \frac{13}{5}$ for all $s \ge 7$ and $|d| \le s - 2$. Finally, $Q_{47}(s, n) := \frac{47}{100} s - \frac{13}{5} - \frac{s(s - 1)}{4n}$ is concave in $s$, and at both endpoints $s = 7$ and $s = \frac{3}{2} n$ we have $Q_{47}(7, n) = \frac{69}{100} - \frac{21}{2n} > 0$ and $Q_{47}(\frac{3}{2} n, n) = \frac{57}{400} n - \frac{89}{40} > 0$ for all $n \ge 17$. Thus $\Psi_{++}(s, d, n) \ge Q_{47}(s, n) > 0$ throughout $7 \le s \le \frac{3}{2} n$. $\square$
 
 #### Lemma 5 ($\mathcal{C}^*(S) + \mathcal{D}^*(S) \ge 0$ for all $n \ge 17$)
@@ -302,9 +308,9 @@ Write $a_0 = n - u_s$, $b_0 = n - v_s$ with integers $u_s, v_s \ge 0$, $u_s + v_
 
 ### Step 5: Certified Pure-Integer Verification for $2 \le n \le 16$
 
-For the 15 remaining finite values $2 \le n \le 16$, we evaluate the exact Markov chain of the cross-multiplicative coalescent (via the companion C++ verifier `verify_small_n_certified.cpp` in the accompanying manuscript archive, cross-checked against exact rational `Fraction` arithmetic for $2 \le n \le 13$) using **pure-integer 128-bit outward-rounded interval arithmetic** (zero floating-point operations in probability propagation: every probability $p \in [0, 1]$ is bracketed by $L \cdot 2^{-100} \le p \le U \cdot 2^{-100}$ via exact `__uint128_t` floor/ceiling division, with $U \cdot w < 2^{110}$, $U \cdot N_\Phi < 2^{113}$, and $n^2 E_{\mathrm{hi}} < 2^{119} \ll 2^{128}$ guaranteeing zero overflow and verifying $L_{\mathrm{final}} \le 2^{100} \le U_{\mathrm{final}}$). At every $n \in \{2, \dots, 16\}$, the certified interval $[E_{\mathrm{lo}}, E_{\mathrm{hi}}]$ for $\mathbb{E}[\Phi]$ has width $\le 3.44 \times 10^{-22}$ and strictly satisfies both $n^2 E_{\mathrm{lo}} > (2n - 1)(n - 1)(3n - 1) 2^{100}$ (disjoint p-NC) and $n^2 E_{\mathrm{hi}} < 2(n - 1)(2n - 1)^2 2^{100}$ (adjacent p-NC):
+For $2\le n\le16$, the [integer verifier](#integer-verifier) evaluates the cross-multiplicative coalescent using **pure-integer 128-bit outward-rounded interval arithmetic** (zero floating-point operations in probability propagation: every probability $p \in [0, 1]$ is bracketed by $L \cdot 2^{-100} \le p \le U \cdot 2^{-100}$ via exact `__uint128_t` floor/ceiling division, with $U \cdot w < 2^{110}$, $U \cdot N_\Phi < 2^{113}$, and $n^2 E_{\mathrm{hi}} < 2^{119} \ll 2^{128}$ guaranteeing zero overflow and verifying $L_{\mathrm{final}} \le 2^{100} \le U_{\mathrm{final}}$). At every $n \in \{2, \dots, 16\}$, the certified interval $[E_{\mathrm{lo}}, E_{\mathrm{hi}}]$ for $\mathbb{E}[\Phi]$ has width $< 3.5 \times 10^{-22}$ and strictly satisfies both $n^2 E_{\mathrm{lo}} > (2n - 1)(n - 1)(3n - 1) 2^{100}$ (disjoint p-NC) and $n^2 E_{\mathrm{hi}} < 2(n - 1)(2n - 1)^2 2^{100}$ (adjacent p-NC):
 
-| $n$ | Reachable states | Certified $\mathbb{E}[\Phi]$ | Disjoint LB $\frac{(2n-1)(n-1)(3n-1)}{n^2}$ | Margin |
+| $n$ | Nonabsorbing states | Certified $\mathbb{E}[\Phi]$ | Disjoint LB $\frac{(2n-1)(n-1)(3n-1)}{n^2}$ | Margin |
 |---:|---:|---:|---:|---:|
 | 2 | 5 | `4.0000000000` | `3.750000` | `+0.2500` |
 | 3 | 15 | `9.4047619048` | `8.888889` | `+0.5159` |
@@ -326,8 +332,206 @@ Combining Steps 2, 4, and 5 completes the proof of Theorem 4 for every $n \ge 2$
 
 ---
 
-## Companion Empirical Observations (Asymmetric $K_{m,n}$ and Balanced $r$-Partite $K_{n,\dots,n}$)
+## Integer verifier
 
-For transparency, we record two exploratory empirical findings beyond Theorems 1–4 (from the companion script `test_kmn_and_kpartite.py` in the manuscript archive), neither claimed as proved in full generality here:
-1. **Asymmetric $K_{m,n}$:** Exact rational coalescent DP confirms strict p-NC ($p_L, p_R, p_{\mathrm{disj}} < p_0^2$) for every tested pair $(m, n) \in \{(2,2), (2,3), (2,4), (2,5), (2,6), (3,3), (3,4), (3,5), (4,4), (4,5)\}$, and verifies Theorem 1's skewed-imbalance identity (2) with exact rational equality on all 10 pairs.
-2. **Balanced complete $r$-partite $K_{n,\dots,n}$ ($r \ge 3$):** Unlike $K_{m,n}$ (where every edge crosses $L \leftrightarrow R$, fixing $\sum_{u \in C_i \cap L} \deg(u) = a_i + b_i - 1$ deterministically), for $r \ge 3$ the part-wise degree sum inside a component depends on internal tree topology, so the degree-moment identity does not immediately reduce to composition vectors alone. High-precision Kruskal Monte Carlo ($8\times 10^4$–$1.5\times 10^5$ trials) shows strict negative correlation across all 4–5 edge-pair orbits on $K_{2,2,2}$, $K_{3,3,3}$, and $K_{2,2,2,2}$.
+This appendix reproduces the [public verifier](https://github.com/lskarada/bipartite-mst-pnc/blob/63238df4c2eb1aca33c3d9c502ce049c3cd8a08b/verification/verify_small_n_certified.cpp) with additional runtime checks on state counts and arithmetic bounds. Save the C++ block as `verify_small_n_certified.cpp`. Run the commands below using a compiler that supports `unsigned __int128`. Each of the 15 lines must contain two `CERT_TRUE` results and the program must exit successfully. Decimals are display values. All sign decisions use integer interval endpoints.
+
+```sh
+clang++ -std=c++17 -O3 verify_small_n_certified.cpp -o verify_small_n_certified
+./verify_small_n_certified
+```
+
+Each step combines components with the transition weights in the proof of Theorem 1. There are at most 32 components per state. Each processed state produces at most 496 unordered pair transitions. The program checks that no more than one million states are processed in a run for a given $n$. In units of $2^{-100}$, each upward rounding adds less than one unit of excess mass. Transition probabilities sum to one, so the total excess is less than $496\cdot10^6 < 2^{60}$. Thus every upper mass is at most $2^{100}+2^{60}$. Transition weights are at most 256 and the cost numerator is at most $8n^2\le 2048$. Even bounding the accumulated upper cost by 31 layers of $2048(2^{100}+2^{60})$ plus one rounding unit per processed state leaves the final comparison after multiplication by $n^2\le 256$ below $2^{128}$.
+
+```cpp
+// Certified pure-integer 128-bit interval arithmetic verifier for K_{n,n} MST p-NC (n = 2..16).
+// ZERO floating-point in the probability propagation: every probability p in [0, 1] is bracketed as
+//   L / 2^100 <= p <= U / 2^100   with exact __uint128_t floor/ceil integer division!
+// Since Z <= n^2 <= 256, num_Phi <= 8n^2 <= 2048, and sum(U) <= 2^100 + 2^60:
+//   U * w + Z - 1 < 2^110,  U * num_Phi + Z - 1 < 2^113,  n^2 * E_Phi.hi < 2^119 << 2^128 (zero overflow!).
+// At the end, we check exact __uint128_t inequalities proving p_adj < p_0^2 and p_disj < p_0^2!
+
+#include <algorithm>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <unordered_map>
+#include <vector>
+
+using u128 = unsigned __int128;
+
+static constexpr int SHIFT = 100;
+static const u128 SCALE = (u128(1) << SHIFT);
+
+struct Interval {
+    u128 lo = 0;
+    u128 hi = 0;
+};
+
+// State = sorted list of (a, b, count), packed into a compact vector of uint16_t:
+// each entry packs (a << 10) | (b << 5) | count  (valid for a, b, count <= 31, i.e. n <= 16!).
+using State = std::vector<uint16_t>;
+
+struct StateHash {
+    size_t operator()(const State& s) const noexcept {
+        size_t h = 1469598103934665603ULL;
+        for (uint16_t x : s) {
+            h ^= x;
+            h *= 1099511628211ULL;
+        }
+        return h;
+    }
+};
+
+static inline uint16_t pack(int a, int b, int c) {
+    return uint16_t((a << 10) | (b << 5) | c);
+}
+static inline int get_a(uint16_t x) { return (x >> 10) & 31; }
+static inline int get_b(uint16_t x) { return (x >> 5) & 31; }
+static inline int get_c(uint16_t x) { return x & 31; }
+
+static State make_next_state(const State& s, int i1, int dec1, int i2, int dec2, int ma, int mb) {
+    // Build next state preserving sorted order by (a, b)
+    State out;
+    out.reserve(s.size() + 1);
+    uint16_t mkey = uint16_t((ma << 10) | (mb << 5));
+    bool inserted = false;
+    for (int idx = 0; idx < (int)s.size(); ++idx) {
+        int a = get_a(s[idx]), b = get_b(s[idx]), c = get_c(s[idx]);
+        if (idx == i1) c -= dec1;
+        if (idx == i2) c -= dec2;
+        uint16_t key = uint16_t((a << 10) | (b << 5));
+        if (!inserted && key == mkey) {
+            c += 1;
+            inserted = true;
+        } else if (!inserted && key > mkey) {
+            out.push_back(pack(ma, mb, 1));
+            inserted = true;
+        }
+        if (c > 0) out.push_back(pack(a, b, c));
+    }
+    if (!inserted) out.push_back(pack(ma, mb, 1));
+    return out;
+}
+
+static void verify_n(int n) {
+    std::unordered_map<State, Interval, StateHash> states;
+    State init;
+    init.push_back(pack(0, 1, n));
+    init.push_back(pack(1, 0, n));
+    states[init] = {SCALE, SCALE};
+
+    // Track E[Phi] = E[sum_{v in V} deg(v)*(deg(v) - 1)] in units of 1 / SCALE!
+    // Exact one-step formula on K_{n,n}:
+    //   E[Delta Phi | S] = (2 / Z) * sum_i (2n - a_i - b_i) * (a_i + b_i - 1)
+    //   For factorial Phi_L = sum_{u in L} deg(u)(deg(u)-1):
+    //     E[Delta Phi_L | S] = (2 / Z) * sum_i (n - b_i) * (a_i + b_i - 1)
+    //   For factorial Phi_R = sum_{v in R} deg(v)(deg(v)-1):
+    //     E[Delta Phi_R | S] = (2 / Z) * sum_i (n - a_i) * (a_i + b_i - 1)
+    //   Sum: E[Delta Phi | S] = (2 / Z) * sum_i (2n - a_i - b_i) * (a_i + b_i - 1) !!
+    //   Note: numerator N_Phi(S) = 2 * sum_i (2n - a_i - b_i) * (a_i + b_i - 1) >= 0 ALWAYS!
+    //   (And <= 2 * 2n * 2n = 8n^2 <= 2048, so U * N_Phi << 2^128 — zero overflow!)
+    Interval E_Phi{0, 0};
+    size_t total_states = 0;
+
+    for (int k = 2 * n; k >= 2; --k) {
+        total_states += states.size();
+        if (total_states > 1000000) std::exit(3);
+        std::unordered_map<State, Interval, StateHash> nxt;
+        nxt.reserve(states.size() * 2 + 16);
+
+        for (const auto& kv : states) {
+            const State& st = kv.first;
+            const Interval& pr = kv.second;
+            int m = (int)st.size();
+            int sum_ab = 0;
+            uint64_t num_Phi = 0;
+            for (int i = 0; i < m; ++i) {
+                int a = get_a(st[i]), b = get_b(st[i]), c = get_c(st[i]);
+                sum_ab += c * a * b;
+                num_Phi += uint64_t(2) * uint64_t(c) * uint64_t(2 * n - a - b) * uint64_t(a + b - 1);
+            }
+            uint64_t Z = uint64_t(n * n - sum_ab);
+
+            if (Z == 0 || Z > 256 || num_Phi > 2048 || pr.hi > SCALE + (u128(1) << 60)) std::exit(4);
+            // Accumulate E_Phi += pr * (num_Phi / Z) with rigorous outward rounding!
+            E_Phi.lo += (pr.lo * num_Phi) / Z;
+            E_Phi.hi += (pr.hi * num_Phi + Z - 1) / Z;
+
+            // Transitions
+            for (int i1 = 0; i1 < m; ++i1) {
+                int a1 = get_a(st[i1]), b1 = get_b(st[i1]), c1 = get_c(st[i1]);
+                if (c1 >= 2 && a1 > 0 && b1 > 0) {
+                    uint64_t w = uint64_t(c1) * uint64_t(c1 - 1) * uint64_t(a1) * uint64_t(b1);
+                    State ns = make_next_state(st, i1, 2, -1, 0, 2 * a1, 2 * b1);
+                    auto& dst = nxt[ns];
+                    dst.lo += (pr.lo * w) / Z;
+                    dst.hi += (pr.hi * w + Z - 1) / Z;
+                }
+                for (int i2 = i1 + 1; i2 < m; ++i2) {
+                    int a2 = get_a(st[i2]), b2 = get_b(st[i2]), c2 = get_c(st[i2]);
+                    uint64_t w = uint64_t(c1) * uint64_t(c2) * uint64_t(a1 * b2 + b1 * a2);
+                    if (w == 0) continue;
+                    State ns = make_next_state(st, i1, 1, i2, 1, a1 + a2, b1 + b2);
+                    auto& dst = nxt[ns];
+                    dst.lo += (pr.lo * w) / Z;
+                    dst.hi += (pr.hi * w + Z - 1) / Z;
+                }
+            }
+        }
+        states.swap(nxt);
+    }
+
+    // Verify probability mass conservation at final state (n, n):
+    if (states.size() != 1) {
+        std::fprintf(stderr, "ERROR: final state count != 1 for n=%d\n", n);
+        std::exit(1);
+    }
+    Interval fin = states.begin()->second;
+    if (!(fin.lo <= SCALE && SCALE <= fin.hi)) {
+        std::fprintf(stderr, "ERROR: probability mass interval does not contain 1 for n=%d!\n", n);
+        std::exit(1);
+    }
+
+    // Exact integer inequalities for strict p-NC on K_{n,n}:
+    //   Adjacent p-NC: E[Phi] < 2 * (n - 1) * (2n - 1)^2 / n^2
+    //     <==> n^2 * E_Phi.hi < 2 * (n - 1) * (2n - 1)^2 * SCALE
+    //   Disjoint p-NC: E[Phi] > (2n - 1) * (n - 1) * (3n - 1) / n^2
+    //     <==> n^2 * E_Phi.lo > (2n - 1) * (n - 1) * (3n - 1) * SCALE
+    u128 n2 = u128(n) * u128(n);
+    u128 adj_ub = u128(2) * u128(n - 1) * u128(2 * n - 1) * u128(2 * n - 1) * SCALE;
+    u128 disj_lb = u128(2 * n - 1) * u128(n - 1) * u128(3 * n - 1) * SCALE;
+
+    bool adj_cert = (n2 * E_Phi.hi < adj_ub);
+    bool disj_cert = (n2 * E_Phi.lo > disj_lb);
+
+    long double e_lo = (long double)E_Phi.lo / (long double)SCALE;
+    long double e_hi = (long double)E_Phi.hi / (long double)SCALE;
+    long double lb_d = (long double)(2 * n - 1) * (n - 1) * (3 * n - 1) / (long double)(n * n);
+    long double ub_a = 2.0L * (n - 1) * (2 * n - 1) * (2 * n - 1) / (long double)(n * n);
+    u128 width = E_Phi.hi - E_Phi.lo;
+
+    std::printf(
+        "n=%2d | states=%7zu | E[Phi] in [%.10Lf, %.10Lf] (width=%.2e) | disj_LB=%.6Lf [%s] | adj_UB=%.6Lf [%s]\n",
+        n, total_states, e_lo, e_hi, (double)((long double)width / (long double)SCALE),
+        lb_d, disj_cert ? "CERT_TRUE" : "FAIL",
+        ub_a, adj_cert ? "CERT_TRUE" : "FAIL"
+    );
+    std::fflush(stdout);
+    if (!adj_cert || !disj_cert) {
+        std::fprintf(stderr, "CERTIFICATION FAILED FOR n=%d!\n", n);
+        std::exit(2);
+    }
+}
+
+int main() {
+    std::printf("CERTIFIED PURE-INTEGER 128-BIT INTERVAL ARITHMETIC VERIFICATION OF K_{n,n} MST p-NC (n = 2..16)\n");
+    std::printf("============================================================================================================\n");
+    for (int n = 2; n <= 16; ++n) {
+        verify_n(n);
+    }
+    std::printf("============================================================================================================\n");
+    std::printf("ALL n = 2..16 RIGOROUSLY CERTIFIED WITH ZERO FLOATING-POINT ASSUMPTIONS!\n");
+    return 0;
+}
+```

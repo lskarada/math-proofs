@@ -3,18 +3,7 @@ version: "v0.4"
 project:
   name: "Sharp Degree Thresholds and Counterexamples for the Recht-Re Noncommutative AM-GM Conjecture"
   description: >-
-    Pure-kernel Lean 4 formalization resolving the exact small-degree validity thresholds of the
-    Recht-Re (COLT 2012) noncommutative AM-GM inequality over real symmetric and complex Hermitian
-    positive semidefinite matrices of arbitrary dimension d. Proves: (1) complete two-sided degree-4
-    bound for all n >= 4 (closing n in {4,5,6,7} below Zhong arXiv:2610.04874); (2) complete
-    two-sided degree-5 bound for all n >= 6 (lowering Zhong's n >= 18 threshold to 6); (3) complete
-    upper degree-5 bound S_{n,5} <= I for all n >= 5 including (5,5); (4) self-contained 3x3 real
-    symmetric (5,5) lower counterexample establishing exact n*(5) = 6; (5) 6x6 real symmetric (7,6)
-    lower counterexample proving n*(6) >= 8; and (6) 6x6 real symmetric (6,6) upper counterexample
-    proving m = 6 is unconditionally the first degree where S_{n,m} <= I fails. Verified without
-    native_decide across 5 distinct Lean 4 kernels in 6 checks using only standard axioms
-    (Solution.lean and RechtReAMGM/*.lean contain zero sorry; Challenge.lean holds only the six
-    intentional specification proof holes).
+    Six Lean results for positive semidefinite matrices summing to at most n times the identity. The ordered distinct-word average satisfies both degree-four bounds for n >= 4, the degree-five upper bound for n >= 5 and both degree-five bounds for n >= 6 over the reals and complexes. Real witnesses violate the lower bound at (n,m) = (5,5) and (7,6), and the upper bound at (6,6). The low-degree bounds overlap anonymous candidate 10.5281/zenodo.21709239 and working papers by Lluis Eriksson. No complete classification at degree six is formalized here.
   authors:
     - "Lance Skarada"
   responsible_maintainers:
@@ -31,37 +20,103 @@ classification:
     - "47A63"
     - "90C22"
 sources:
-  - title: "Sharp Degree Thresholds and Machine-Checked Certificates for the Recht-Re Noncommutative AM-GM Conjecture"
+  - title: "Sharp Degree Thresholds and Machine-Checked Certificates for the Recht–Ré Noncommutative AM-GM Conjecture"
     authors:
       - "Lance Skarada"
-    type: "original-proof"
-    relationship: "other"
-    id: "https://github.com/lskarada/math-proofs"
+    type: "other"
+    relationship: "adapts"
+    id: "https://github.com/lskarada/math-proofs/blob/4a53e66212feefc057ff83d08800131592354c10/results/recht-re-amgm/PROOF.md"
+    note: "Earlier public manuscript of this result. The present revision follows the scope of the Lean declarations and updates the account of related work."
   - title: "Toward a Noncommutative Arithmetic-Geometric Mean Inequality: Conjectures, Case-Studies, and Consequences"
     authors:
       - "Benjamin Recht"
       - "Christopher Re"
-    type: "article"
+    type: "paper"
     relationship: "background"
-    id: "PMLR:23:11.1-11.24"
+    id: "https://proceedings.mlr.press/v23/recht12.html"
   - title: "Recht-Re Noncommutative Arithmetic-Geometric Mean Conjecture is False"
     authors:
       - "Zehua Lai"
       - "Lek-Heng Lim"
-    type: "article"
+    type: "paper"
     relationship: "background"
     id: "arXiv:2006.01510"
   - title: "When the noncommutative AM-GM inequality holds"
     authors:
       - "Yimin Zhong"
-    type: "article"
+    type: "paper"
     relationship: "background"
     id: "arXiv:2610.04874"
+  - title: "Exact Low-Length Recht–Ré Inequalities and Metric-Aware Sampling Dynamics"
+    authors:
+      - "Anonymous"
+    type: "other"
+    relationship: "background"
+    id: "https://github.com/ipitchford/exact-low-length-recht-re-inequalities"
+  - title: "Complete Resolution of the Degree-4 Recht-Re Noncommutative Arithmetic-Geometric Mean Conjecture, Exact Phase Transition n_*(5) = 6, and Globally Sharp Lower Constants"
+    authors:
+      - "Lluis Eriksson"
+    type: "paper"
+    relationship: "background"
+    id: "https://airr.science/papers/ARR-2026-5YG0TT1H3V9EP97Z/"
+  - title: "Exact Phase Transitions n_*(6) = 8 and n_*(7) = 11, Exact Word-Wise 2x2 Transfer-Matrix Law, and Constructive Upper-Bound Refutations (m >= 20) for the Recht-Re Noncommutative AM-GM Conjecture"
+    authors:
+      - "Lluis Eriksson"
+    type: "paper"
+    relationship: "background"
+    id: "https://airr.science/papers/ARR-2026-361KBXV4HJ99VSD5/versions/v1/"
+  - title: "Upper threshold for degree six, Bargmann octahedral witness"
+    authors:
+      - "Lluis Eriksson"
+    type: "other"
+    relationship: "background"
+    id: "https://github.com/lluiseriksson/recht-re-upper-threshold-m6-bargmann-galois-fourier"
+  - title: "Exact thresholds in the Recht–Ré noncommutative arithmetic–geometric mean inequality for products of at most eight matrices, and failure of the symmetrized inequality"
+    authors:
+      - "Bailian He"
+    type: "paper"
+    relationship: "background"
+    id: "https://zenodo.org/records/25621995"
+  - title: "The Recht–Ré noncommutative AM–GM inequality for products of four matrices"
+    authors:
+      - "Dominic de Vries"
+    type: "paper"
+    relationship: "background"
+    id: "https://github.com/Horizonfocus/recht-re-m4/blob/4982457e69fa06d47fd0da4cc7278977f7316b86/paper/recht-re-m4.pdf"
+    note: "Theorem 2 and Corollary 3. The PDF lists Dominic. Reference 6 in Bailian He supplies the full name."
+  - title: "Sharp growth in the noncommutative arithmetic–geometric mean inequality of Recht and Ré"
+    authors:
+      - "Eren Ercan"
+    type: "paper"
+    relationship: "background"
+    id: "https://hexagonmath.org/pdf/2612.08401v1"
+    note: "Theorem 1.4 gives lower failures in dimension n. The local lower witness for seven matrices has dimension six."
+related_formalizations:
+  - id: "https://github.com/lskarada/math-proofs/tree/4a53e66212feefc057ff83d08800131592354c10/results/recht-re-amgm"
+    relationship: "builds-on"
+    note: "This revision retains the exported statements and proofs from the pinned project and clarifies their scope and attribution."
+  - id: "https://github.com/JD-Jones-ASES/rr-exact/blob/141bddb9f263aa99c0c6a8be4af469389d2afca2/RRExact/Canonical.lean"
+    relationship: "other"
+    note: "Earlier signed diagonal lower counterexample at five matrices and length five. See README for the normalization."
+  - id: "https://github.com/lowrank/noncommutative-amgm-lean/blob/26ecfa508fd375e3d8fae87a4526d0be5efd8b3f/Challenge.lean"
+    relationship: "other"
+    note: "The stated sine bound includes an overlapping degree-four case. See README for the hypotheses."
+  - id: "https://github.com/HABAI182/recht-re-m4/tree/36cd145e87dd2099d10a62d882464832fb299ac5/AutoMath"
+    relationship: "other"
+    note: "Complex low-degree thresholds and sign-specific degree-six failures. The lower failure at seven matrices assumes dimension at least seven. Our lower witness is real of dimension six."
+  - id: "https://github.com/lluiseriksson/recht-re-upper-threshold-m6-bargmann-galois-fourier/blob/a1158dd9f8f29f12bc820f164b0fc48e5445b8b8/lean/RechtReUpperThreshold.lean"
+    relationship: "other"
+    note: "Integer witness identities and an exact ordered sum for the octahedral upper violation at length six."
 automation:
   methods:
     - method: "agent"
       framework: "Google Antigravity"
       models:
         - "Gemini"
+    - method: "agent"
+      framework: "OpenAI Codex"
+      models:
+        - "GPT"
+      note: "Manuscript and source comparisons, release preparation and local verification."
 review:
-  status: "Self-reviewed by author; built on Lean v4.36.0 (zero sorry and zero native_decide in Solution.lean and RechtReAMGM/*.lean; Challenge.lean contains only the 6 intentional specification holes); locally passed lake comparator --paranoid across 5 distinct Lean 4 kernels in 6 Linux bwrap checks (Lean paranoid, lean4lean, nanoda, con-leche, con-ron, Lean default)."
+  status: "The original author reports local checks of the earlier version. For this revision, verify the exact statements and solution with the supplied comparator configuration on Lean v4.36.0."

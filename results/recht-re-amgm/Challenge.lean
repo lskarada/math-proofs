@@ -1,3 +1,4 @@
+-- CLAIM_SCOPE: PARTIAL_LEAF
 module
 
 public import Mathlib.Analysis.RCLike.Basic

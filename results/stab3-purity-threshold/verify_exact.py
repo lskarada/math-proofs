@@ -2,7 +2,7 @@
 """Standalone zero-float Python verification script (stdlib only) for
 `results/stab3-purity-threshold/`.
 
-Independently checks, using exact integer/Fraction arithmetic directly from the
+Independently checks, using exact integer arithmetic directly from the
 Lean source files in this directory:
   1. The 15-Pauli-term sharpness witness `xStar` against all 1,080 pure 3-qubit
      stabilizer states (135 Lagrangian subspaces x 8 sign assignments).
@@ -13,7 +13,7 @@ Lean source files in this directory:
 from __future__ import annotations
 
 import re
-from fractions import Fraction
+from math import isqrt
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -204,8 +204,13 @@ def check_block_frob_and_consts() -> None:
 
     D_Qs = {}
     for blk, M_sym in (("B0", 147), ("B1", 701)):
-        kd = (HERE / "Stab3Purity" / f"{blk}KronData.lean").read_text(encoding="utf-8")
-        orb = (HERE / "Stab3Purity" / f"{blk}Orbits.lean").read_text(encoding="utf-8")
+        constants = "B0KronData" if blk == "B0" else "B1KronConstants"
+        kd = (HERE / "Stab3Purity" / f"{constants}.lean").read_text(encoding="utf-8")
+        # The vertex sizes, raw rows and symmetric pair tables live in separate modules.
+        orb = "\n".join(
+            (HERE / "Stab3Purity" / f"{blk}{part}.lean").read_text(encoding="utf-8")
+            for part in ("VertexOrbits", "RowOrbits" if blk == "B0" else "RowData", "SymBasis")
+        )
         D_P = parse_def_int(kd, "D_P")
         D_R = parse_def_int(kd, "D_R")
         D_Q = parse_def_int(kd, "D_Q")
@@ -242,9 +247,9 @@ def check_block_frob_and_consts() -> None:
         frob_int = sum(nnz_sym(s) * (d_get(s) ** 2) for s in range(M_sym))
         lhs = frob_int * (eps_den ** 2)
         rhs = (eps_num ** 2) * (D_Delta ** 2)
-        assert lhs <= rhs, f"{blk} Frobenius bound failed!"
-        ratio = float(Fraction(lhs, rhs)) ** 0.5
-        print(f"[PASS] {blk} exact constants & Frobenius bound: eps = {eps_num}/{eps_den}, ||Delta||_F / eps = {ratio:.6f} < 1")
+        assert lhs < rhs, f"{blk} Frobenius bound failed!"
+        millionths = isqrt((lhs * 10**12) // rhs)
+        print(f"[PASS] {blk} exact constants & Frobenius bound: eps = {eps_num}/{eps_den}, ||Delta||_F / eps < 1 (truncated to six places: 0.{millionths:06d})")
 
     assert m_B0 * D_Qs["B0"] == D_tot
     assert m_B1 * D_Qs["B1"] == D_tot

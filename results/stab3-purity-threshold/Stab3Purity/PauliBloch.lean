@@ -613,19 +613,18 @@ lemma P8_pos {u : ℝ} (hlo : 0 < u) (hhi : u < 1) : 0 < P8 u := by
   have h4 : 0 < u + 3 := by linarith
   positivity
 
-/-- Two-line pigeonhole + `P₈` positivity lemma:
-If 1,080 stabilizer overlaps `u_k` partition into 135 zero-sum 8-state bases,
-satisfy `∑ u_k² = 1800`, and all `u_k < 1`, then `∑ P₈(u_k) > 0`! -/
-lemma sum_P8_pos_of_lt_one
-    (u : Fin 1080 → ℝ)
-    (basis : Fin 135 → Fin 8 → Fin 1080)
-    (hbi : ∀ k : Fin 1080, ∃ L : Fin 135, ∃ j : Fin 8, basis L j = k)
-    (hbasis_zero : ∀ L : Fin 135, ∑ j : Fin 8, u (basis L j) = 0)
-    (hsum_zero : ∑ k : Fin 1080, u k = 0)
-    (hsum_sq : ∑ k : Fin 1080, (u k) ^ 2 = 1800)
-    (hlt : ∀ k : Fin 1080, u k < 1) :
-    0 < ∑ k : Fin 1080, P8 (u k) := by
-  have hgt : ∀ k : Fin 1080, -7 < u k := by
+/-- Positivity for any finite family covered by zero-sum octets with the stated
+second moment. The stabilizer application takes 1,080 overlaps and 135 octets. -/
+lemma sum_P8_pos_of_lt_one {n m : ℕ}
+    (u : Fin n → ℝ)
+    (basis : Fin m → Fin 8 → Fin n)
+    (hbi : ∀ k : Fin n, ∃ L : Fin m, ∃ j : Fin 8, basis L j = k)
+    (hbasis_zero : ∀ L : Fin m, ∑ j : Fin 8, u (basis L j) = 0)
+    (hsum_zero : ∑ k : Fin n, u k = 0)
+    (hsum_sq : ∑ k : Fin n, (u k) ^ 2 = 1800)
+    (hlt : ∀ k : Fin n, u k < 1) :
+    0 < ∑ k : Fin n, P8 (u k) := by
+  have hgt : ∀ k : Fin n, -7 < u k := by
     intro k
     obtain ⟨L, j0, rfl⟩ := hbi k
     have h0 := hbasis_zero L
@@ -640,21 +639,21 @@ lemma sum_P8_pos_of_lt_one
       simp only [Finset.sum_const, nsmul_eq_mul, mul_one, hcard] at hlt_sum
       exact hlt_sum
     linarith
-  have hex : ∃ k0 : Fin 1080, 0 < u k0 := by
+  have hex : ∃ k0 : Fin n, 0 < u k0 := by
     by_contra hall
     push Not at hall
-    have hzero : ∀ k : Fin 1080, u k = 0 := by
+    have hzero : ∀ k : Fin n, u k = 0 := by
       intro k
       by_contra hne
       have hneg : u k < 0 := lt_of_le_of_ne (hall k) hne
-      have hsum_neg : ∑ j : Fin 1080, u j < 0 := by
+      have hsum_neg : ∑ j : Fin n, u j < 0 := by
         have hle := Finset.sum_lt_sum (fun j _ => hall j) ⟨k, Finset.mem_univ k, hneg⟩
         simpa using hle
       linarith
-    have hsq0 : ∑ k : Fin 1080, (u k) ^ 2 = 0 := by simp [hzero]
+    have hsq0 : ∑ k : Fin n, (u k) ^ 2 = 0 := by simp [hzero]
     linarith
   obtain ⟨k0, hk0⟩ := hex
-  have hnonneg : ∀ k : Fin 1080, 0 ≤ P8 (u k) := fun k => P8_nonneg (hgt k) (hlt k)
+  have hnonneg : ∀ k : Fin n, 0 ≤ P8 (u k) := fun k => P8_nonneg (hgt k) (hlt k)
   have hpos : 0 < P8 (u k0) := P8_pos hk0 (hlt k0)
   have hlt_sum := Finset.sum_lt_sum (fun k _ => hnonneg k) ⟨k0, Finset.mem_univ k0, hpos⟩
   simpa using hlt_sum

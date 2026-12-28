@@ -103,7 +103,7 @@ lemma Delta_frob_le : ∑ i : Fin N, ∑ j : Fin N, (Delta_mat i j) ^ 2 ≤ epsV
     fun _ _ hne i j => E_sym_disjoint hne i j
   have hfrob := frob_sq_sum_of_disjoint E_sym (fun s => (Delta_Z s.1 : ℝ) / (D_Delta : ℝ)) (fun s => nnzSymNat s.1) hdisj E_sym_sq_sum
   have hmat : ∀ i j : Fin N, Delta_mat i j = ∑ s : Fin M_sym, ((Delta_Z s.1 : ℝ) / (D_Delta : ℝ)) * E_sym s i j := by
-    intro i j; unfold Delta_mat matOf; simp only [Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul]
+    intro i j; unfold Delta_mat matOf; simp only [orbitCombination_apply]
   simp_rw [hmat]; rw [hfrob]
   obtain ⟨_, _, _, hDD, heD, _⟩ := certConsts_props
   have hDD_pos : (0 : ℝ) < (D_Delta : ℝ) := by exact_mod_cast hDD

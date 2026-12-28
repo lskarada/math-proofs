@@ -1,7 +1,11 @@
 # Tight Tangent Parabolas Imply 3-Convexity (Marinescu–Niculescu Problem 1)
 
+[Bessenyei and Páles, Theorem A](https://files.ele-math.com/articles/mia-09-06.pdf) applies to a continuous function. Direct application to the derivative therefore covers the continuously differentiable case. Here the derivative is only assumed to exist on the interior. The Lean proof uses upper semicontinuity and a mean-value argument. We describe the method separately from the question of whether the result can also be derived from earlier criteria.
+
+[Marinescu and Niculescu, §4, Problem 1](https://arxiv.org/pdf/2305.04353#page=9) discuss the tangent parabolas in terms of one-sided second derivatives. The Lean hypothesis only asks for a real quadratic coefficient at each interior point such that the parabola is above the graph to the left and below it to the right. A tight tangent with the stated crossing property therefore suffices. The proof does not require a one-sided second derivative or identify the coefficient with one.
+
 **Author:** Lance Skarada  
-**Lean 4 Spec:** [`Challenge.lean`](Challenge.lean) (46 lines, 2 intentional specification holes) · **Verified Proofs:** [`Solution.lean`](Solution.lean) (`v4.36.0`, 5 distinct Lean 4 kernels in 6 Linux `bwrap` checks, 0 `sorry` and 0 `native_decide` in `Solution.lean` and `Marinescu2305ThreeConvex/*.lean`; axioms strictly `[propext, Quot.sound, Classical.choice]`)
+**Formalization.** [Statement](Challenge.lean) and [Lean proof](Solution.lean). See the [verification notes](README.md) for version details.
 
 ---
 

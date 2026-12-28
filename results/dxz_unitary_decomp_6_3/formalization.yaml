@@ -3,15 +3,7 @@ version: "v0.4"
 project:
   name: "DXZ Unitary Matrix Decomposition for n=6 with Three 2x2 Blocks"
   description: >-
-    Pure-kernel Lean 4 formalization proving the n = 6, three 2x2-block case (r = 3 blocks of size
-    m = 2 in the notation n = r*m of De Vos-Idel-De Baerdemacker, Linear Algebra Appl. 652, 2022,
-    arXiv:2112.00226, Section 9): every U in U(6) factors as U = D * X * Z with D, Z in U(6) being
-    2x2 block-diagonal and X in U(6) being 2x2 block-bistochastic. Proved elementarily via
-    quaternionic Kramers-spectral reduction on the 4-torus, degenerate Hellmann-Feynman
-    optimization of the smooth middle eigenphase F_2, explicit C^infty Sp(3)/HP^2 charts covering
-    the degenerate locus from R^35 (density in 36-dimensional U(6)), and compactness. Solution.lean
-    and DxzUnitaryDecomp63/*.lean contain zero sorry and zero native_decide (Challenge.lean holds
-    only the 1 intentional specification proof hole).
+    Lean proves that every unitary matrix of order six factors as D X Z with unitary factors, D and Z block diagonal with three blocks of size two, and every block row and column of X summing to the identity of order two. The leading block of Z is free in Lean. A separate argument in the writeup normalizes it to the identity as in De Vos, Idel and De Baerdemacker, Section 2, Conjecture 1.
   authors:
     - "Lance Skarada"
   responsible_maintainers:
@@ -28,39 +20,49 @@ classification:
     - "15B10"
     - "58C25"
 sources:
-  - title: "DXZ Unitary Matrix Decomposition for n=6 with Three 2x2 Blocks"
+  - title: "DXZ Unitary Matrix Decomposition for $n = 6$ with Three $2 \\times 2$ Blocks"
     authors:
       - "Lance Skarada"
-    type: "original-proof"
-    relationship: "other"
-    id: "https://github.com/lskarada/math-proofs"
+    type: "other"
+    relationship: "adapts"
+    id: "https://github.com/lskarada/math-proofs/blob/4a53e66212feefc057ff83d08800131592354c10/results/dxz_unitary_decomp_6_3/PROOF.md"
+    note: "Earlier public manuscript of this result. The present revision follows the scope of the Lean declarations and updates the account of related work."
   - title: "Conjectured DXZ decompositions of a unitary matrix"
     authors:
       - "Alexis De Vos"
       - "Martin Idel"
       - "Stijn De Baerdemacker"
-    type: "article"
+    type: "paper"
     relationship: "background"
     id: "arXiv:2112.00226"
   - title: "Sinkhorn normal form for unitary matrices"
     authors:
       - "Martin Idel"
       - "Michael M. Wolf"
-    type: "article"
+    type: "paper"
     relationship: "background"
     id: "arXiv:1408.5728"
-  - title: "A note on factoring unitary matrices"
+  - title: "On biunimodular vectors for unitary matrices"
     authors:
       - "Hartmut Fuhr"
       - "Ziemowit Rzeszotnik"
-    type: "article"
+    type: "paper"
     relationship: "background"
-    id: "doi:10.1016/j.laa.2018.02.017"
+    id: "arXiv:1506.06738"
+related_formalizations:
+  - id: "https://github.com/lskarada/math-proofs/tree/4a53e66212feefc057ff83d08800131592354c10/results/dxz_unitary_decomp_6_3"
+    relationship: "builds-on"
+    note: "This revision retains the exported statements and proofs from the pinned project and clarifies their scope and attribution."
 automation:
   methods:
     - method: "agent"
       framework: "Google Antigravity"
       models:
         - "Gemini"
+    - method: "agent"
+      framework: "OpenAI Codex"
+      models:
+        - "GPT"
+      note: "Manuscript and source comparisons, release preparation and local verification."
 review:
-  status: "Self-reviewed by author; built on Lean v4.36.0 (0 sorry, 0 native_decide, 0 warnings in Solution.lean and DxzUnitaryDecomp63/*.lean; Challenge.lean holds only the 1 intentional specification hole); locally passed 5-kernel 6-check Linux bwrap lake comparator --paranoid (4m 12s, 13.37 GB peak, 51,787 decls, axioms [propext, Quot.sound, Classical.choice])."
+  status: "The original author reports local checks of the earlier version. For this revision, verify the exact statements and solution with the supplied comparator configuration on Lean v4.36.0."

@@ -1,6 +1,10 @@
 # Tight Tangent Parabolas Imply 3-Convexity (Marinescu–Niculescu Problem 1)
 
-Pure-kernel Lean 4 (`v4.36.0`) formalization resolving Problem 1 of D.-Ş. Marinescu and C. P. Niculescu (*Mathematical Inequalities & Applications* 26(4), 2023, `arXiv:2305.04353`) in the affirmative: any function continuous on an interval $I \subseteq \mathbb{R}$ and differentiable on $\operatorname{int}(I)$ that admits a tight tangent parabola at every point of $\operatorname{int}(I)$ has a convex derivative on $\operatorname{int}(I)$ and is $3$-convex on $I$ — without requiring $f'$ to be continuous.
+Tight tangent parabolas imply convexity of the derivative on the interior and 3-convexity on the interval under differentiability and continuity of the original function.
+
+[Bessenyei and Páles, Theorem A](https://files.ele-math.com/articles/mia-09-06.pdf) applies to a continuous function. Direct application to the derivative therefore covers the continuously differentiable case. Here the derivative is only assumed to exist on the interior. The Lean proof uses upper semicontinuity and a mean-value argument. We describe the method separately from the question of whether the result can also be derived from earlier criteria.
+
+[Marinescu and Niculescu, §4, Problem 1](https://arxiv.org/pdf/2305.04353#page=9) discuss the tangent parabolas in terms of one-sided second derivatives. The Lean hypothesis only asks for a real quadratic coefficient at each interior point such that the parabola is above the graph to the left and below it to the right. A tight tangent with the stated crossing property therefore suffices. The proof does not require a one-sided second derivative or identify the coefficient with one.
 
 - **Statement specification (46 lines, zero local imports):** [`Challenge.lean`](Challenge.lean)
 - **Full mathematical writeup & proof details:** [`PROOF.md`](PROOF.md)
@@ -19,6 +23,8 @@ In [`Challenge.lean`](Challenge.lean):
 
 ## Local Verification
 
+The verification results in this section refer to the [earlier public snapshot](https://github.com/lskarada/math-proofs/tree/4a53e66212feefc057ff83d08800131592354c10/results/marinescu_2305_3convex_parabola). Check the current files before relying on them.
+
 No `sorry`, `native_decide`, `bv_decide`, or custom axioms appear in `Solution.lean` or `Marinescu2305ThreeConvex/*.lean` (`Challenge.lean` holds only the 2 intentional specification holes matched by `comparator.json`). All modules build on Lean `v4.36.0` with zero warnings, include non-vacuity ($f(x) = x^3$) and anti-tautology ($f(x) = -x^3$) checks in [`Marinescu2305ThreeConvex/Sanity.lean`](Marinescu2305ThreeConvex/Sanity.lean), and passed `lake comparator --config=comparator.json --paranoid` across **5 distinct Lean 4 kernels in 6 Linux `bwrap` checks** (`Lean paranoid`, `lean4lean` [`17,220` decls], `nanoda`, `con-leche --verified` [`17,219` decls], `con-ron --verified` [`17,219` decls], `Lean default`; cold wall `1m 20s`, peak cgroup RAM `2.21 GB`, consumer check `PASS`, axioms strictly `[propext, Quot.sound, Classical.choice]`).
 
 ## Module Map
@@ -35,5 +41,5 @@ No `sorry`, `native_decide`, `bv_decide`, or custom axioms appear in `Solution.l
 
 - **Original open problem:** Dan-Ştefan Marinescu and Constantin P. Niculescu, *Old and new on the 3-convex functions*, `arXiv:2305.04353`, *Mathematical Inequalities & Applications* 26(4), pp. 911–933 (2023), DOI `10.7153/mia-2023-26-56`, Problem 1.
 - **Prior literature distinguished:** M. Bessenyei and Zs. Páles, *Characterizations of convexity via Hadamard's inequality*, *Math. Inequal. Appl.* 9(1), pp. 53–62 (2006), `doi:10.7153/mia-09-06`, Theorem A, shows that the midpoint Hermite–Hadamard inequality characterizes convexity for **continuous** functions (hence settling Problem 1 under the extra hypothesis $f \in C^1(\operatorname{int} I)$). A. Olbryś, *On a problem of T. Szostok concerning the Hermite–Hadamard inequalities*, *J. Math. Anal. Appl.* 475(1), pp. 41–50 (2019), `doi:10.1016/j.jmaa.2019.01.051`, removes continuity but requires both lower and upper Hermite–Hadamard inequalities.
-- **Original contribution & scope:** Closes the non-$C^1$ gap in Problem 1 directly from differentiability on $\operatorname{int}(I)$ alone: symmetric difference quotients establish upper semicontinuity of $f'$, and applying the Mean Value Theorem at the leftmost maximizer $x_0 = \inf \operatorname{argmax}_{[u,v]} (f' - Q')$ proves convexity of $f'$ on $\operatorname{int}(I)$ without assuming continuity of $f'$ or any upper Hermite–Hadamard bound. Formalized end-to-end in pure-kernel Lean 4 (`v4.36.0`).
-- **AI disclosure:** Proof discovery, symbolic testing, and Lean 4 formalization were carried out by Lance Skarada with assistance from Google Antigravity / Gemini; both theorems are machine-checked directly from [`Challenge.lean`](Challenge.lean).
+- **Direct proof and scope.** The argument works without continuity of the derivative. Symmetric difference quotients establish upper semicontinuity of $f'$, and applying the Mean Value Theorem at the leftmost maximizer $x_0 = \inf \operatorname{argmax}_{[u,v]} (f' - Q')$ proves convexity of $f'$ on $\operatorname{int}(I)$ without assuming continuity of $f'$ or any upper Hermite–Hadamard bound. Formalized end-to-end in pure-kernel Lean 4 (`v4.36.0`).
+- **AI disclosure:** Proof discovery, symbolic testing, and Lean 4 formalization were carried out by Lance Skarada with assistance from Google Antigravity / Gemini. Comparator checks the proofs exported by [`Solution.lean`](Solution.lean) against the statements in [`Challenge.lean`](Challenge.lean).

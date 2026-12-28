@@ -3,13 +3,13 @@ version: "v0.4"
 project:
   name: "Pairwise Negative Correlation and Skewed-Imbalance Coalescent Identities for the Random MST of K_{n,n}"
   description: >-
-    Pure-kernel Lean 4 formalization of the cross-multiplicative coalescent core for Open Problem
+    Pure-kernel Lean 4 formalization of the cross-multiplicative coalescent core for the balanced case in Problem
     7.4 of Gupta (arXiv:2608.06816v1, Aug 2026): proves the exact finite-(m,n) skewed-imbalance
-    master identity for K_{m,n}, exact closed-form strict p-NC on K_{2,n}, percolation positivity
-    and integral bounds, all-n >= 2 adjacent strict p-NC on K_{n,n}, and n = 2 plus all-n >= 17
+    master identity for K_{m,n}, closed-form strict p-NC in a uniform finite model for K_{2,n},
+    deterministic percolation bounds and scalar integral identities, all-n >= 2 adjacent strict p-NC on K_{n,n}, and n = 2 plus all-n >= 17
     disjoint strict p-NC on K_{n,n} via a sharpened Hilbert-Gupta inequality and two-term rational
     Lyapunov potential (3 <= n <= 16 disjoint p-NC and the Kruskal-to-coalescent bridge are proved
-    outside Lean in PROOF.md and an accompanying 128-bit integer interval DP). Solution.lean and
+    outside Lean in PROOF.md and its C++ appendix). Scott Schubr also states the balanced result, degree identity, percolation comparison and K_{2,n} formulas. His rectangular degree moments imply the skewed-imbalance identity. Solution.lean and
     BipartiteMstPnc/*.lean contain zero sorry and zero native_decide (Challenge.lean holds only
     the 9 intentional specification proof holes).
   authors:
@@ -27,38 +27,55 @@ classification:
     - "05C80"
     - "60J27"
 sources:
-  - title: "All-n Pairwise Negative Correlation for the Random Minimum Spanning Tree of K_{n,n}"
+  - title: "All-$n$ Pairwise Negative Correlation for the Random Minimum Spanning Tree of $K_{n,n}$ and Exact Bipartite Coalescent Identities"
     authors:
       - "Lance Skarada"
-    type: "original-proof"
-    relationship: "other"
-    id: "https://github.com/lskarada/math-proofs"
+    type: "other"
+    relationship: "adapts"
+    id: "https://github.com/lskarada/math-proofs/blob/4a53e66212feefc057ff83d08800131592354c10/results/mst_bipartite_knn_pnc/PROOF.md"
+    note: "Earlier public manuscript of this result. The present revision follows the scope of the Lean declarations and updates the account of related work."
   - title: "Pairwise edge correlations in random minimum spanning trees: a universal bound and complete-graph negative correlation"
     authors:
       - "Anish Gupta"
-    type: "article"
+    type: "paper"
     relationship: "background"
     id: "arXiv:2608.06816"
   - title: "From second moments to pairwise negative correlation: applications to minimal and uniform spanning trees"
     authors:
       - "Pengfei Tang"
       - "Zibo Zhang"
-    type: "article"
+    type: "paper"
     relationship: "background"
     id: "arXiv:2605.01444"
   - title: "Cross-multiplicative coalescent processes and applications"
     authors:
       - "Yevgeniy Kovchegov"
       - "Peter T. Otto"
-      - "Anatoli Yambartsev"
-    type: "article"
+      - "Anatoly Yambartsev"
+    type: "paper"
     relationship: "background"
     id: "arXiv:1702.07764"
+  - title: "Joint inclusion bounds for random greedy matroid bases and pair correlations in random minimum spanning trees"
+    authors:
+      - "Scott Schubr"
+    type: "paper"
+    relationship: "background"
+    id: "https://research.luminaryoddities.org/LO-2026-0136/v/4"
+    note: "Edition 4, Theorem 9.1, states both strict balanced inequalities. Weighting the row and column formulas in edition 6, Proposition 10.4, by m^2 and n^2 gives the rectangular skewed-imbalance identity."
+related_formalizations:
+  - id: "https://github.com/lskarada/math-proofs/tree/4a53e66212feefc057ff83d08800131592354c10/results/mst_bipartite_knn_pnc"
+    relationship: "builds-on"
+    note: "This revision retains the exported statements and proofs from the pinned project and clarifies their scope and attribution."
 automation:
   methods:
     - method: "agent"
       framework: "Google Antigravity"
       models:
         - "Gemini"
+    - method: "agent"
+      framework: "OpenAI Codex"
+      models:
+        - "GPT"
+      note: "Manuscript and source comparisons, release preparation and local verification."
 review:
-  status: "Self-reviewed by author; passed cold 5-kernel (6-check) Linux bwrap comparator audit on Lean v4.36.0 (Lean paranoid, lean4lean [40,636 decls], nanoda, con-leche --verified [40,635 decls], con-ron --verified [40,635 decls], Lean default; cold wall 3m 32s, peak cgroup RAM 4.29 GB, consumer check PASS; 0 sorry, 0 native_decide, 0 warnings in Solution.lean and BipartiteMstPnc/*.lean; Challenge.lean holds only the 9 intentional specification holes)."
+  status: "The earlier release reported local checks. Verify the nine coalescent and analytic declarations against the supplied comparator. The graph bridge and the finite C++ checks are outside Lean."

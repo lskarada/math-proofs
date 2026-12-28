@@ -3,13 +3,7 @@ version: "v0.4"
 project:
   name: "Tight Tangent Parabolas Imply 3-Convexity (Marinescu-Niculescu Problem 1)"
   description: >-
-    Pure-kernel Lean 4 formalization resolving Problem 1 of Marinescu and Niculescu (Math. Inequal.
-    Appl. 26(4), 2023, arXiv:2305.04353) in the affirmative: any function continuous on an interval
-    I and differentiable on int(I) admitting a tight tangent parabola at every interior point has
-    a convex derivative on int(I) and is 3-convex on I, without requiring continuity of f' (removing
-    the C^1 hypothesis of Bessenyei-Pales 2006 Theorem A). Solution.lean and
-    Marinescu2305ThreeConvex/*.lean contain zero sorry and zero native_decide (Challenge.lean holds
-    only the 2 intentional specification proof holes).
+    Lean proof of the tight tangent parabola criterion of Marinescu and Niculescu. A continuous function on an interval, differentiable on its interior, with a tight tangent parabola at each interior point has a convex derivative there and is 3-convex on the interval. The proof does not assume continuity of the derivative.
   authors:
     - "Lance Skarada"
   responsible_maintainers:
@@ -23,37 +17,47 @@ classification:
     - "26A51"
     - "26A24"
 sources:
-  - title: "Tight Tangent Parabolas Imply 3-Convexity (Marinescu-Niculescu Problem 1)"
+  - title: "Tight Tangent Parabolas Imply 3-Convexity (Marinescu–Niculescu Problem 1)"
     authors:
       - "Lance Skarada"
-    type: "original-proof"
-    relationship: "other"
-    id: "https://github.com/lskarada/math-proofs"
+    type: "other"
+    relationship: "adapts"
+    id: "https://github.com/lskarada/math-proofs/blob/4a53e66212feefc057ff83d08800131592354c10/results/marinescu_2305_3convex_parabola/PROOF.md"
+    note: "Earlier public manuscript of this result. The present revision follows the scope of the Lean declarations and updates the account of related work."
   - title: "Old and new on the 3-convex functions"
     authors:
       - "Dan-Stefan Marinescu"
       - "Constantin P. Niculescu"
-    type: "article"
+    type: "paper"
     relationship: "background"
     id: "arXiv:2305.04353"
   - title: "Characterizations of convexity via Hadamard's inequality"
     authors:
       - "Mihaly Bessenyei"
       - "Zsolt Pales"
-    type: "article"
+    type: "paper"
     relationship: "background"
     id: "doi:10.7153/mia-09-06"
   - title: "On a problem of T. Szostok concerning the Hermite-Hadamard inequalities"
     authors:
       - "Andrzej Olbrys"
-    type: "article"
+    type: "paper"
     relationship: "background"
     id: "doi:10.1016/j.jmaa.2019.01.051"
+related_formalizations:
+  - id: "https://github.com/lskarada/math-proofs/tree/4a53e66212feefc057ff83d08800131592354c10/results/marinescu_2305_3convex_parabola"
+    relationship: "builds-on"
+    note: "This revision retains the exported statements and proofs from the pinned project and clarifies their scope and attribution."
 automation:
   methods:
     - method: "agent"
       framework: "Google Antigravity"
       models:
         - "Gemini"
+    - method: "agent"
+      framework: "OpenAI Codex"
+      models:
+        - "GPT"
+      note: "Manuscript and source comparisons, release preparation and local verification."
 review:
-  status: "Self-reviewed by author; built on Lean v4.36.0 (0 sorry, 0 native_decide, 0 warnings in Solution.lean and Marinescu2305ThreeConvex/*.lean; Challenge.lean holds only the 2 intentional specification holes); locally passed 5-kernel 6-check Linux bwrap lake comparator --paranoid (1m 20s, 2.21 GB peak, 17,220 decls, axioms [propext, Quot.sound, Classical.choice])."
+  status: "The original author reports local checks of the earlier version. For this revision, verify the exact statements and solution with the supplied comparator configuration on Lean v4.36.0."

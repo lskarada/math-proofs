@@ -3,14 +3,7 @@ version: "v0.4"
 project:
   name: "Exact Post-Gelation Monotonicity Phase Diagram for Multidimensional Lambert-Euler Inversion"
   description: >-
-    Pure-kernel Lean 4 formalization resolving the Section 3 post-gelation monotonicity remark of
-    Aravinda, Kovchegov, Otto, and Sarkar (arXiv:2409.06910v4, Oct 2025): proves universal strict
-    decrease and decay to 0 of multi-type Poisson branching extinction probabilities and non-gel
-    masses for any nonnegative irreducible nonzero matrix V (Theorem 1), and establishes the exact
-    three-regime post-gelation phase diagram for bipartite V = [[0,1],[1,0]], alpha = (gamma, 1)
-    with sharp thresholds gamma_c in (32/5, 75/11) and gamma = 9 (Theorem 2). Solution.lean and
-    CoalescentLambert/*.lean contain zero sorry and zero native_decide (Challenge.lean holds only
-    the 12 intentional specification proof holes).
+    Lean comparison and decay results for branching extinction probabilities and weighted coordinates given an interior fixed point, with the non-gel mass interpretation for symmetric kernels. The bipartite formalization treats three regimes with thresholds gamma_c in (32/5, 75/11) and 9. The general existence argument and higher derivatives at the critical point are in the writeup.
   authors:
     - "Lance Skarada"
   responsible_maintainers:
@@ -27,34 +20,54 @@ classification:
     - "60C05"
     - "26A48"
 sources:
-  - title: "Exact Post-Gelation Monotonicity Phase Diagram for Multidimensional Lambert-Euler Inversion"
+  - title: "Exact Post-Gelation Monotonicity Phase Diagram for Multidimensional Lambert–Euler Inversion"
     authors:
       - "Lance Skarada"
-    type: "original-proof"
-    relationship: "other"
-    id: "https://github.com/lskarada/math-proofs"
+    type: "other"
+    relationship: "adapts"
+    id: "https://github.com/lskarada/math-proofs/blob/4a53e66212feefc057ff83d08800131592354c10/results/coalescent_lambert_nonmonotonicity/PROOF.md"
+    note: "Earlier public manuscript of this result. The present revision follows the scope of the Lean declarations and updates the account of related work."
   - title: "Gelation in Vector Multiplicative Coalescence and Extinction in Multi-Type Poisson Branching Processes"
     authors:
       - "Heshan Aravinda"
       - "Yevgeniy Kovchegov"
       - "Peter T. Otto"
       - "Amites Sarkar"
-    type: "article"
+    type: "paper"
     relationship: "background"
     id: "arXiv:2409.06910"
   - title: "Cross-multiplicative coalescent processes and applications"
     authors:
       - "Yevgeniy Kovchegov"
       - "Peter T. Otto"
-      - "Anatoli Yambartsev"
-    type: "article"
+      - "Anatoly Yambartsev"
+    type: "paper"
     relationship: "background"
     id: "arXiv:1702.07764"
+  - title: "Multidimensional Lambert-Euler inversion and vector-multiplicative coalescent processes"
+    authors:
+      - "Yevgeniy Kovchegov"
+      - "Peter T. Otto"
+    type: "paper"
+    relationship: "background"
+    id: "arXiv:2107.13162"
+related_formalizations:
+  - id: "https://github.com/lskarada/math-proofs/tree/4a53e66212feefc057ff83d08800131592354c10/results/coalescent_lambert_nonmonotonicity"
+    relationship: "builds-on"
+    note: "This revision retains the exported statements and proofs from the pinned project and clarifies their scope and attribution."
+  - id: "https://github.com/lskarada/lambert-euler-monotonicity/blob/41fec4e85ecb1bec670cc7c1f267448ba20ce076/lean/Challenge.lean"
+    relationship: "other"
+    note: "Earlier Lean comparison and decay results. The manuscript supplies general existence of the interior fixed point."
 automation:
   methods:
     - method: "agent"
       framework: "Google Antigravity"
       models:
         - "Gemini"
+    - method: "agent"
+      framework: "OpenAI Codex"
+      models:
+        - "GPT"
+      note: "Manuscript and source comparisons, release preparation and local verification."
 review:
-  status: "Self-reviewed by author; passed cold 5-kernel (6-check) Linux bwrap comparator audit on Lean v4.36.0 (Lean paranoid, lean4lean [26,764 decls], nanoda, con-leche --verified [26,763 decls], con-ron --verified [26,763 decls], Lean default; cold wall 1m 48s, peak cgroup RAM 2.67 GB, consumer check PASS; 0 sorry, 0 native_decide, 0 warnings in Solution.lean and CoalescentLambert/*.lean; Challenge.lean holds only the 12 intentional specification holes)."
+  status: "The original author reports local checks of the earlier version. For this revision, verify the exact statements and solution with the supplied comparator configuration on Lean v4.36.0."

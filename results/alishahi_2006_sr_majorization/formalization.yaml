@@ -3,15 +3,7 @@ version: "v0.4"
 project:
   name: "Strongly Rayleigh Kernel-Root Product-Bernoulli Majorization (Alishahi-Barzegar Conjecture 4.15)"
   description: >-
-    Pure-kernel Lean 4 formalization resolving Conjecture 4.15 of Alishahi and Barzegar (Bernoulli
-    28(2), 2022, arXiv:2006.13923, Section 4.3) for all Strongly Rayleigh distributions (extending
-    Remark 4.14 beyond determinantal point processes) via a strictly stronger level-wise
-    majorization theorem: for every cardinality k, the level-k product-Bernoulli weights determined
-    by the roots of the diagonal kernel polynomial majorize the level-k probabilities of X. Proved
-    by induction using real-stable conditioning, symmetric arrowhead matrix realization of the
-    bivariate diagonal kernel polynomial, Schur-complement compound-matrix pinching, and Weyl
-    continuity. Solution.lean and Alishahi2006SrMajorization/*.lean contain zero sorry and zero
-    native_decide (Challenge.lean holds only the 3 intentional specification proof holes).
+    Level-wise and global majorization for finite strongly Rayleigh laws, addressing Alishahi and Barzegar Conjecture 4.15 in arXiv:2006.13923v2. Product Bernoulli weights determined by the diagonal kernel roots majorize the probabilities on each cardinality level. The root localization follows Theorem 4.7. Remark 4.14 treats determinantal laws.
   authors:
     - "Lance Skarada"
   responsible_maintainers:
@@ -27,17 +19,18 @@ classification:
     - "30C15"
     - "15A42"
 sources:
-  - title: "Strongly Rayleigh Kernel-Root Product-Bernoulli Majorization (Alishahi-Barzegar Conjecture 4.15)"
+  - title: "Strongly Rayleigh Kernel-Root Product-Bernoulli Majorization (Alishahi–Barzegar Conjecture 4.15)"
     authors:
       - "Lance Skarada"
-    type: "original-proof"
-    relationship: "other"
-    id: "https://github.com/lskarada/math-proofs"
+    type: "other"
+    relationship: "adapts"
+    id: "https://github.com/lskarada/math-proofs/blob/4a53e66212feefc057ff83d08800131592354c10/results/alishahi_2006_sr_majorization/PROOF.md"
+    note: "Earlier public manuscript of this result. The present revision follows the scope of the Lean declarations and updates the account of related work."
   - title: "Paving property for real stable polynomials and strongly Rayleigh processes"
     authors:
       - "Kasra Alishahi"
       - "Milad Barzegar"
-    type: "article"
+    type: "paper"
     relationship: "background"
     id: "arXiv:2006.13923"
   - title: "Negative dependence and the geometry of polynomials"
@@ -45,14 +38,30 @@ sources:
       - "Julius Borcea"
       - "Petter Branden"
       - "Thomas M. Liggett"
-    type: "article"
+    type: "paper"
     relationship: "background"
     id: "arXiv:0707.2340"
+  - title: "Multivariate Polya-Schur classification problems in the Weyl algebra"
+    authors:
+      - "Julius Borcea"
+      - "Petter Brändén"
+    type: "paper"
+    relationship: "background"
+    id: "arXiv:math/0606360"
+related_formalizations:
+  - id: "https://github.com/lskarada/math-proofs/tree/4a53e66212feefc057ff83d08800131592354c10/results/alishahi_2006_sr_majorization"
+    relationship: "builds-on"
+    note: "This revision retains the exported statements and proofs from the pinned project and clarifies their scope and attribution."
 automation:
   methods:
     - method: "agent"
       framework: "Google Antigravity"
       models:
         - "Gemini"
+    - method: "agent"
+      framework: "OpenAI Codex"
+      models:
+        - "GPT"
+      note: "Manuscript and source comparisons, release preparation and local verification."
 review:
-  status: "Self-reviewed by author; built on Lean v4.36.0 (0 sorry, 0 native_decide, 0 warnings in Solution.lean and Alishahi2006SrMajorization/*.lean; Challenge.lean holds only the 3 intentional specification holes); locally passed 5-kernel 6-check Linux bwrap lake comparator --paranoid (3m 13s, 3.95 GB peak, 50,511 decls, axioms [propext, Quot.sound, Classical.choice])."
+  status: "The original author reports local checks of the earlier version. For this revision, verify the exact statements and solution with the supplied comparator configuration on Lean v4.36.0."

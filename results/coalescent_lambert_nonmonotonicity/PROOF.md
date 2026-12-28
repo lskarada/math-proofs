@@ -1,18 +1,24 @@
 # Exact Post-Gelation Monotonicity Phase Diagram for Multidimensional Lambert–Euler Inversion
 
+For general irreducible nonnegative $V$, the Lean comparison starts with a supplied interior fixed point and concerns extinction probabilities and the weights $\alpha_i s_i$. The non-gel mass interpretation is used for the symmetric coalescent. Lemma 0 of the writeup treats general existence. [The author’s standalone Lean development](https://github.com/lskarada/lambert-euler-monotonicity/blob/41fec4e85ecb1bec670cc7c1f267448ba20ce076/lean/Challenge.lean) contains corresponding results. [Kovchegov, Otto and Yambartsev, Proposition 3.4 and Corollary 3.5](https://arxiv.org/pdf/1702.07764#page=15) describe the bipartite branch and product bound. [Kovchegov and Otto, Lemmas 2.7 and 4.2](https://arxiv.org/pdf/2107.13162) give related decay and monotonicity results. [Aravinda et al., §3](https://arxiv.org/pdf/2409.06910v4#page=7) discuss the critical ratio and an example with two turning points. The phase diagram here distinguishes three regimes. The horizontal derivative is checked in Lean, while the higher derivatives at the critical point are treated analytically.
+
+For symmetric kernels, [Kovchegov and Otto, Corollary 2.6 and Lemma 2.7](https://arxiv.org/pdf/2107.13162#page=12) already give the transition for the minimal solution and decay of $y(t)/t$ at infinity. [Aravinda et al., Theorem 4.1](https://arxiv.org/pdf/2409.06910v4#page=9) assumes positive regularity. The bipartite mean matrix is irreducible but has period two, so no power is entrywise positive. The Lean proof identifies the minimal fixed point directly in this case.
+
+At gelation the limit theorem concerns derivatives taken on the open post-gelation interval as $t$ approaches the endpoint from above. It does not assert differentiability of a total Lean function at the endpoint.
+
 **Author:** Lance Skarada  
-**Lean 4 Spec:** [`Challenge.lean`](Challenge.lean) (223 lines, 12 intentional specification holes) · **Verified Proofs:** [`Solution.lean`](Solution.lean) (`v4.36.0`, 0 `sorry` and 0 `native_decide` in `Solution.lean` and `CoalescentLambert/*.lean`; passed 5 distinct Lean 4 kernels in 6 Linux `bwrap` checks via `lake comparator --paranoid`, `26,764`/`26,763` decls, `1m 48s`, `2.67 GB` peak, consumer check `PASS`; standard axioms `[propext, Quot.sound, Classical.choice]`)
+**Formalization.** [Statement](Challenge.lean) and [Lean proof](Solution.lean). See the [verification notes](README.md) for version details.
 
 
 ## Setup and Notation
 
 Let $V \in \mathbb{R}_{\ge 0}^{k \times k}$ be a nonnegative irreducible matrix ($k \ge 1$, $V \ne 0$) and $\boldsymbol{\alpha} = (\alpha_1, \dots, \alpha_k) \in (0, \infty)^k$. Write $D[\mathbf{x}] := \operatorname{diag}(x_1, \dots, x_k)$, $M := V D[\boldsymbol{\alpha}]$, and let $\rho(M) > 0$ denote its Perron–Frobenius spectral radius, with gelation time $T_{\mathrm{gel}} := 1 / \rho(M)$.
 
-For each $t > 0$, consider the multidimensional Lambert–Euler inversion problem (Kovchegov–Otto–Yambartsev; Aravinda–Kovchegov–Otto–Sarkar, `arXiv:2409.06910v4`, Theorem 3.1 & Theorem 5.1): find $\mathbf{y}(t) = (y_1(t), \dots, y_k(t)) \in \overline{R}_0 := \{\mathbf{y} \in (0, \infty)^k : \rho(V D[\mathbf{y}]) \le 1\}$ solving
+For each $t > 0$, consider the multidimensional Lambert–Euler inversion problem. For the symmetric case see [Aravinda et al., Theorems 3.1 and 5.1](https://arxiv.org/pdf/2409.06910v4). For a general irreducible matrix we use the fixed-point argument in Lemma 0. We seek $\mathbf{y}(t) = (y_1(t), \dots, y_k(t)) \in \overline{R}_0 := \{\mathbf{y} \in (0, \infty)^k : \rho(V D[\mathbf{y}]) \le 1\}$ solving
 $$y_i e^{-(V\mathbf{y})_i} = \alpha_i t\,e^{-t(V\boldsymbol{\alpha})_i}, \qquad i = 1, \dots, k. \tag{LE}$$
 Setting $s_i(t) := y_i(t) / (\alpha_i t)$, system (LE) is equivalent to
 $$s_i = \varphi_i(t, \mathbf{s}) := \exp\!\Big(-t \sum_{j=1}^k M_{ij}\big(1 - s_j\big)\Big), \qquad i = 1, \dots, k. \tag{BP}$$
-By Lemma 0 below, for every $t > 0$ system (LE) has a unique solution $\mathbf{y}(t) \in \overline{R}_0$, and $\mathbf{s}(t) := (y_i(t)/(\alpha_i t))_{i=1}^k$ is precisely the minimal fixed point of $\varphi(t, \cdot)$ in $[0, 1]^k$. Moreover, $\mathbf{s}(t) = \mathbf{1}$ (i.e., $\mathbf{y}(t) = \boldsymbol{\alpha} t$) for $0 < t \le T_{\mathrm{gel}}$, whereas $\mathbf{s}(t) \in (0, 1)^k$ strictly for $t > T_{\mathrm{gel}}$. The component non-gel mass vector is $\mathbf{m}(t) := \mathbf{y}(t)/t = (\alpha_1 s_1(t), \dots, \alpha_k s_k(t))$, with total non-gel mass $M_{\mathrm{tot}}(t) := \sum_{i=1}^k y_i(t)/t$.
+By Lemma 0 below, for every $t > 0$ system (LE) has a unique solution $\mathbf{y}(t) \in \overline{R}_0$, and $\mathbf{s}(t) := (y_i(t)/(\alpha_i t))_{i=1}^k$ is precisely the minimal fixed point of $\varphi(t, \cdot)$ in $[0, 1]^k$. Moreover, $\mathbf{s}(t) = \mathbf{1}$ (i.e., $\mathbf{y}(t) = \boldsymbol{\alpha} t$) for $0 < t \le T_{\mathrm{gel}}$, whereas $\mathbf{s}(t) \in (0, 1)^k$ strictly for $t > T_{\mathrm{gel}}$. The component weighted extinction coordinate vector is $\mathbf{m}(t) := \mathbf{y}(t)/t = (\alpha_1 s_1(t), \dots, \alpha_k s_k(t))$, with total weighted extinction coordinate $M_{\mathrm{tot}}(t) := \sum_{i=1}^k y_i(t)/t$.
 
 ---
 
@@ -34,30 +40,30 @@ For every nonnegative irreducible nonzero $V \in \mathbb{R}_{\ge 0}^{k \times k}
 
 ---
 
-## Theorem 1 (Strict Post-Gelation Monotonicity of Extinction Probabilities and Non-Gel Masses for General $V$)
+## Theorem 1 (Strict Post-Gelation Monotonicity of Extinction Probabilities and Weighted Extinction Coordinates for General $V$)
 
 Let $V \in \mathbb{R}_{\ge 0}^{k \times k}$ be any nonnegative irreducible nonzero matrix (not necessarily symmetric) and let $\boldsymbol{\alpha} \in (0, \infty)^k$. Then on $(T_{\mathrm{gel}}, \infty)$:
 1. Every coordinate extinction probability $s_i(t) = y_i(t) / (\alpha_i t)$ ($i = 1, \dots, k$) is strictly decreasing, with $\lim_{t \to \infty} s_i(t) = 0$.
-2. Consequently, every component non-gel mass $m_i(t) = y_i(t)/t$ and the total non-gel mass $M_{\mathrm{tot}}(t) = \sum_{i=1}^k y_i(t)/t$ are strictly decreasing on $(T_{\mathrm{gel}}, \infty)$.
+2. Consequently, every component weighted extinction coordinate $m_i(t) = y_i(t)/t$ and the total weighted extinction coordinate $M_{\mathrm{tot}}(t) = \sum_{i=1}^k y_i(t)/t$ are strictly decreasing on $(T_{\mathrm{gel}}, \infty)$.
 
 ---
 
 ## Theorem 2 (Complete Three-Regime Post-Gelation Phase Diagram for Bipartite Lambert–Euler Inversion)
 
-Specialize to the bipartite kernel $V = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ and $\boldsymbol{\alpha} = (\gamma, 1)$ with $\gamma \ge 1$ (so $T_{\mathrm{gel}} = 1/\sqrt{\gamma}$, and by coordinate symmetry any $\boldsymbol{\alpha} = (\alpha_1, \alpha_2) \in (0, \infty)^2$ with $\alpha_1 \ge \alpha_2$ reduces to $\gamma = \alpha_1/\alpha_2$ under rescaling $t \mapsto t / \alpha_2$). Then on $(T_{\mathrm{gel}}, \infty)$:
+Specialize to the bipartite kernel $V = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ and $\boldsymbol{\alpha} = (\gamma, 1)$ with $\gamma \ge 1$ (so $T_{\mathrm{gel}} = 1/\sqrt{\gamma}$, and by coordinate symmetry any $\boldsymbol{\alpha} = (\alpha_1, \alpha_2) \in (0, \infty)^2$ with $\alpha_1 \ge \alpha_2$ reduces to $\gamma = \alpha_1/\alpha_2$ with normalized time $\tau=\alpha_2 t$). Then on $(T_{\mathrm{gel}}, \infty)$:
 
 1. **Strict smoothness and spectral strictness:** $\mathbf{y}(t) = (y_1(t), y_2(t))$ is $C^\infty$ on $(T_{\mathrm{gel}}, \infty)$, satisfies $y_1(t) y_2(t) < 1$ strictly everywhere on $(T_{\mathrm{gel}}, \infty)$, and $y_2(t)$ is strictly decreasing on $(T_{\mathrm{gel}}, \infty)$ for every $\gamma \ge 1$.
 
-2. **Exact right derivative at gelation:** For every $\gamma \ge 1$,
+2. **Exact right limits of the derivatives at gelation:** For every $\gamma \ge 1$,
    $$\lim_{t \downarrow T_{\mathrm{gel}}} y_1'(t) = \frac{\gamma(\sqrt{\gamma} - 3)}{\sqrt{\gamma} + 1}, \qquad \lim_{t \downarrow T_{\mathrm{gel}}} y_2'(t) = -\frac{3\sqrt{\gamma} - 1}{\sqrt{\gamma} + 1} < 0.$$
-   In particular, $y_1'(T_{\mathrm{gel}}^+)$ is negative for $1 \le \gamma < 9$, zero at $\gamma = 9$, and strictly positive for $\gamma > 9$.
+   In particular, the displayed limit for $y_1'$ is negative for $1 \le \gamma < 9$, zero at $\gamma = 9$, and strictly positive for $\gamma > 9$.
 
 3. **Explicit 1-variable characterization of the critical threshold $\gamma_c$:** The function
    $$\mathcal{H}(u) := u\big(1 - e^{-\frac{u - 3}{u - 2}}\big) - \ln(u^2 - 3u + 1)$$
    is strictly increasing on $[4, \infty)$ with $\mathcal{H}(4) = 4(1 - e^{-1/2}) - \ln 5 < 0$ and $\mathcal{H}(5) = 5(1 - e^{-2/3}) - \ln 11 > 0$, hence has a unique zero $u_c \in (4, 5)$, namely
-   $$u_c = 4.70223935407940980406\dots.$$
+   $$u_c \approx 4.70223935407940980406.$$
    Setting
-   $$\gamma_c := \frac{u_c^2(u_c - 2)}{u_c^2 - 3u_c + 1} = 6.63562054798673866944\dots, \qquad t_c := \frac{u_c^2 - 3u_c + 1}{u_c(u_c - 2)} = 0.70863596254099839764\dots,$$
+   $$\gamma_c := \frac{u_c^2(u_c - 2)}{u_c^2 - 3u_c + 1} \approx 6.63562054798673866944, \qquad t_c := \frac{u_c^2 - 3u_c + 1}{u_c(u_c - 2)} \approx 0.70863596254099839764,$$
    the post-gelation behavior of $y_1(t)$ on $(T_{\mathrm{gel}}, \infty)$ obeys the exact three-regime dichotomy:
    - **Regime I ($1 \le \gamma \le \gamma_c$):** $y_1(t)$ is **strictly decreasing** on $(T_{\mathrm{gel}}, \infty)$. For $1 \le \gamma < \gamma_c$, $y_1'(t) < 0$ everywhere on $(T_{\mathrm{gel}}, \infty)$; at $\gamma = \gamma_c$, $y_1'(t) \le 0$ with a unique zero at the horizontal inflection point $t = t_c$ (where $y_1'(t_c) = y_1''(t_c) = 0$ and $y_1'''(t_c) < 0$).
    - **Regime II ($\gamma_c < \gamma < 9$):** $y_1(t)$ is **strictly decreasing–increasing–decreasing** on $(T_{\mathrm{gel}}, \infty)$, with exactly two critical points $T_{\mathrm{gel}} < t_{\min}(\gamma) < t_{\max}(\gamma) < 1$ (a strict local minimum followed by a strict local maximum; e.g., at $\boldsymbol{\alpha} = (15, 2)$ where $\gamma = 7.5$).
@@ -67,7 +73,7 @@ Specialize to the bipartite kernel $V = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmat
 
 ## Proof of Theorem 1
 
-Fix $T_{\mathrm{gel}} < t_1 < t_2$. By standard multi-type Poisson branching theory (Theorem 3.1 / Theorem 5.1 of `arXiv:2409.06910`), since $\rho(t_1 M) = t_1 / T_{\mathrm{gel}} > 1$ and $M$ is nonnegative irreducible, the minimal fixed point $\mathbf{s}(t_1)$ of $\varphi(t_1, \cdot)$ in $[0, 1]^k$ lies in $(0, 1)^k$ strictly (in particular $1 - s_j(t_1) > 0$ for every $j$). Because $M$ is irreducible and nonzero, every row of $M$ contains at least one strictly positive entry, so for every $i \in \{1, \dots, k\}$,
+Fix $T_{\mathrm{gel}} < t_1 < t_2$. By Lemma 0 above, since $\rho(t_1 M) = t_1 / T_{\mathrm{gel}} > 1$ and $M$ is nonnegative irreducible, the minimal fixed point $\mathbf{s}(t_1)$ of $\varphi(t_1, \cdot)$ in $[0, 1]^k$ lies in $(0, 1)^k$ strictly (in particular $1 - s_j(t_1) > 0$ for every $j$). Because $M$ is irreducible and nonzero, every row of $M$ contains at least one strictly positive entry, so for every $i \in \{1, \dots, k\}$,
 $$\sum_{j=1}^k M_{ij}\big(1 - s_j(t_1)\big) > 0.$$
 Since $t_2 > t_1$, it follows strictly in every coordinate $i \in \{1, \dots, k\}$ that
 $$\varphi_i\big(t_2, \mathbf{s}(t_1)\big) = \exp\!\Big(-t_2 \sum_{j=1}^k M_{ij}\big(1 - s_j(t_1)\big)\Big) < \exp\!\Big(-t_1 \sum_{j=1}^k M_{ij}\big(1 - s_j(t_1)\big)\Big) = s_i(t_1). \tag{1}$$
@@ -100,7 +106,7 @@ $$y_1'(t) = \frac{y_1(t)}{t\big(1 - y_1(t) y_2(t)\big)}\Big[(1 - t) + y_2(t)(1 -
 $$y_2'(t) = \frac{y_2(t)}{t\big(1 - y_1(t) y_2(t)\big)}\Big[(1 - \gamma t) + y_1(t)(1 - t)\Big]. \tag{5}$$
 To see $y_2'(t) < 0$ for all $t > T_{\mathrm{gel}}$: if $t \ge 1$, then $1 - t \le 0$ and $1 - \gamma t \le 1 - \gamma \le 0$ with at least one strict inequality (since $t > T_{\mathrm{gel}} = 1/\sqrt{\gamma}$ rules out $\gamma = t = 1$), so $(1 - \gamma t) + y_1(1 - t) < 0$; if $T_{\mathrm{gel}} < t < 1$, then $1 - t > 0$ and $y_1(t) < \gamma t$ give $(1 - \gamma t) + y_1(t)(1 - t) < (1 - \gamma t) + \gamma t(1 - t) = 1 - \gamma t^2 < 0$. Thus $y_2'(t) < 0$ on $(T_{\mathrm{gel}}, \infty)$ for all $\gamma \ge 1$.
 
-### Step 2: Exact right derivatives at gelation $t \downarrow T_{\mathrm{gel}}$
+### Step 2: Limits of the derivatives at gelation from above $t \downarrow T_{\mathrm{gel}}$
 Set $s := \sqrt{\gamma} \ge 1$, so $T_{\mathrm{gel}} = 1/s$. As $t \downarrow 1/s$, we have $s_1(t), s_2(t) \uparrow 1$ strictly (by Theorem 1 and uniqueness of the fixed point $\mathbf{1}$ at $t = T_{\mathrm{gel}}$ in Lemma 0). Write $\varepsilon := t - 1/s > 0$, $p := 1 - s_1(t) > 0$, $q := 1 - s_2(t) > 0$, so $p, q \to 0^+$ as $\varepsilon \downarrow 0$. Taking $-\ln$ of (BP) gives
 $$-\ln(1 - p) = \Big(\frac{1}{s} + \varepsilon\Big) q, \qquad -\ln(1 - q) = s^2\Big(\frac{1}{s} + \varepsilon\Big) p.$$
 Using $-\ln(1 - z) = z + \frac{1}{2} z^2 + O(z^3)$ as $z \to 0^+$,
@@ -112,10 +118,10 @@ $$\frac{s(s + 1)}{2}\,p = 2 s^2 \varepsilon + O(p^2 + \varepsilon p + \varepsilo
 Moving $O(p^2 + \varepsilon p) = o(p)$ to the left-hand side and writing $O(\varepsilon^2) = o(\varepsilon)$ yields $\big(\frac{s(s+1)}{2} + o(1)\big)p = \big(2s^2 + o(1)\big)\varepsilon$, whence $\lim_{\varepsilon \downarrow 0} \frac{p}{\varepsilon} = \frac{4 s}{s + 1}$ and $\lim_{\varepsilon \downarrow 0} \frac{q}{\varepsilon} = \frac{4 s^2}{s + 1}$. Now $y_1(t) = s^2(1/s + \varepsilon)(1 - p)$ and $y_2(t) = (1/s + \varepsilon)(1 - q)$ yield:
 - $\frac{y_1(1/s + \varepsilon) - s}{\varepsilon} = s^2 - s \frac{p}{\varepsilon} - s^2 p \to s^2 - \frac{4 s^2}{s + 1} = \frac{s^2(s - 3)}{s + 1} = \frac{\gamma(\sqrt{\gamma} - 3)}{\sqrt{\gamma} + 1}$,
 - $\frac{y_2(1/s + \varepsilon) - 1/s}{\varepsilon} = 1 - \frac{1}{s}\frac{q}{\varepsilon} - q \to 1 - \frac{4 s}{s + 1} = -\frac{3s - 1}{s + 1}$.
-Wait — let us also confirm via (4) and (5) that $\lim_{t \downarrow 1/s} y_1'(t)$ and $\lim_{t \downarrow 1/s} y_2'(t)$ exist and agree! Indeed, as $\varepsilon \downarrow 0$,
+To verify the derivative limits in (4) and (5), expand as $\varepsilon \downarrow 0$.
 $$1 - y_1(t) y_2(t) = 1 - (1 + s\varepsilon)^2(1 - p)(1 - q) = p + q - 2s\varepsilon + o(\varepsilon) = \Big(\frac{4s + 4s^2}{s + 1} - 2s\Big)\varepsilon + o(\varepsilon) = 2s\varepsilon + o(\varepsilon),$$
 while
-$$(1 - t) + y_2(t)(1 - \gamma t) = (1 - 1/s - \varepsilon) + (1/s + \varepsilon - \tfrac{4s}{s+1}\varepsilon + o(\varepsilon))(1 - s - s^2\varepsilon) = \frac{2(s - 3)}{s + 1} s \cdot \frac{\varepsilon}{s} + \dots$$
+$$(1 - t) + y_2(t)(1 - \gamma t) = (1 - 1/s - \varepsilon) + (1/s + \varepsilon - \tfrac{4s}{s+1}\varepsilon + o(\varepsilon))(1 - s - s^2\varepsilon) = \frac{2s(s-3)}{s+1}\varepsilon + o(\varepsilon)$$
 Checking the exact coefficient of $\varepsilon$ in $(1 - t) + y_2(t)(1 - \gamma t)$:
 $$-\varepsilon + (1 - s)\Big(1 - \frac{4s}{s+1}\Big)\varepsilon + \frac{1}{s}(-s^2\varepsilon) = \Big[-1 - s + (1 - s)\frac{1 - 3s}{s + 1}\Big]\varepsilon = \frac{-(s+1)^2 + (1-s)(1-3s)}{s+1}\varepsilon = \frac{2 s (s - 3)}{s + 1}\varepsilon.$$
 Substituting into (4) gives

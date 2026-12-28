@@ -13,7 +13,7 @@ namespace Stab3Purity.B1
 
 /-! # B1 Action Layer: Sorted Basis Monomials, Generator Tables, and `SignedPermAction` -/
 
-abbrev N : ℕ := 2300
+def N : ℕ := 2300
 abbrev nGens : ℕ := 9
 abbrev fz : Bool := true
 abbrev G := Stab1

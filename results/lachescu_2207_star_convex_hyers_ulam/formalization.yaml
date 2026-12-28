@@ -3,14 +3,7 @@ version: "v0.4"
 project:
   name: "Disproof of Hyers-Ulam Stability for delta-omega-m-Star-Convex Functions (Lachescu-Roventa Problem 1)"
   description: >-
-    Pure-kernel Lean 4 formalization resolving Problem 1 of Lachescu and Roventa (Aequationes Math.
-    97(3), 2023, arXiv:2207.08058, Section 5) in the negative for every dimension N >= 1 via two
-    independent counterexample families: (1) an m -> 1^- constant-shift obstruction on any convex
-    set C containing 0 with quadratic modulus omega(t) = c*t^2 (using Toader's bound Psi(0) <= 0),
-    and (2) nonexistence of any omega-1-star-convex function on the closed unit ball for m = 1 and
-    linear modulus omega(t) = t (proved by discrete 4n-grid telescoping with zero regularity
-    assumptions). Solution.lean and Lachescu2207StarConvex/*.lean contain zero sorry and zero
-    native_decide (Challenge.lean holds only the 3 intentional specification proof holes).
+    Lean counterexamples to dimension-only stability in Lachescu and Roventa, Section 5, Problem 1. In each positive dimension, a quadratic modulus gives a constant-shift obstruction as m approaches one, and the linear modulus gives nonexistence at m = 1 on the closed unit ball. Trureturing issue 24616 reports an earlier refutation with a different modulus.
   authors:
     - "Lance Skarada"
   responsible_maintainers:
@@ -26,30 +19,57 @@ classification:
     - "39B82"
     - "26A51"
 sources:
-  - title: "Disproof of Hyers-Ulam Stability for delta-omega-m-Star-Convex Functions (Lachescu-Roventa Problem 1)"
+  - title: "Disproof of Hyers–Ulam Stability for $\\delta$-$\\omega$-$m$-Star-Convex Functions (Lăchescu–Rovența Problem 1)"
     authors:
       - "Lance Skarada"
-    type: "original-proof"
-    relationship: "other"
-    id: "https://github.com/lskarada/math-proofs"
+    type: "other"
+    relationship: "adapts"
+    id: "https://github.com/lskarada/math-proofs/blob/4a53e66212feefc057ff83d08800131592354c10/results/lachescu_2207_star_convex_hyers_ulam/PROOF.md"
+    note: "Earlier public manuscript of this result. The present revision follows the scope of the Lean declarations and updates the account of related work."
   - title: "The Hardy-Littlewood-Polya inequality of majorization in the context of omega-m-star-convex functions"
     authors:
       - "Geanina Maria Lachescu"
       - "Ionel Roventa"
-    type: "article"
+    type: "paper"
     relationship: "background"
     id: "arXiv:2207.08058"
   - title: "On uniformly convex functions"
     authors:
       - "Constantin Zalinescu"
-    type: "article"
+    type: "paper"
     relationship: "background"
     id: "doi:10.1016/0022-247X(83)90112-9"
+  - title: "Lăchescu–Rovenţa Problem 1, issue 24616"
+    authors:
+      - "ElonSG"
+    type: "web discussion"
+    relationship: "background"
+    id: "https://github.com/the-omega-institute/trureturing/issues/24616"
+    note: "Earlier refutation with a square-root modulus, distinct from the two witnesses here."
+  - title: "Sandwich theorem for m-convex functions"
+    authors:
+      - "J. Matkowski"
+      - "M. Wróbel"
+    type: "paper"
+    relationship: "background"
+    id: "doi:10.1016/j.jmaa.2017.02.041"
+related_formalizations:
+  - id: "https://github.com/lskarada/math-proofs/tree/4a53e66212feefc057ff83d08800131592354c10/results/lachescu_2207_star_convex_hyers_ulam"
+    relationship: "builds-on"
+    note: "This revision retains the exported statements and proofs from the pinned project and clarifies their scope and attribution."
+  - id: "https://github.com/google-deepmind/formal-papers-2022/blob/f1da17ed750fed9c44eb42691a62e7c37c955608/arxiv/2207.08058/Papers/arxiv_2207_08058/FurtherResults.lean"
+    relationship: "other"
+    note: "Related formulation of the question with a different quantifier order. The two counterexamples in this project use quadratic and linear moduli."
 automation:
   methods:
     - method: "agent"
       framework: "Google Antigravity"
       models:
         - "Gemini"
+    - method: "agent"
+      framework: "OpenAI Codex"
+      models:
+        - "GPT"
+      note: "Manuscript and source comparisons, release preparation and local verification."
 review:
-  status: "Self-reviewed by author; built on Lean v4.36.0 (0 sorry, 0 native_decide, 0 warnings in Solution.lean and Lachescu2207StarConvex/*.lean; Challenge.lean holds only the 3 intentional specification holes); locally passed 5-kernel 6-check Linux bwrap lake comparator --paranoid (1m 33s, 2.53 GB peak, 17,982 decls, axioms [propext, Quot.sound, Classical.choice])."
+  status: "The original author reports local checks of the earlier version. For this revision, verify the exact statements and solution with the supplied comparator configuration on Lean v4.36.0."

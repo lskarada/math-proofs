@@ -1,7 +1,9 @@
 # Strongly Rayleigh Kernel-Root Product-Bernoulli Majorization (Alishahi–Barzegar Conjecture 4.15)
 
+[Alishahi and Barzegar, Theorem 4.7](https://arxiv.org/pdf/2006.13923#page=20) gives the root location. [Remark 4.14 and Conjecture 4.15](https://arxiv.org/pdf/2006.13923#page=25) distinguish the determinantal case from the general strongly Rayleigh question. The projection mixture and doubly stochastic matrix in the remark preserve cardinality. See also [Borcea and Brändén, Corollary 6.7](https://arxiv.org/pdf/math/0606360#page=28) for an earlier determinantal representation. The Lean result treats arbitrary finite strongly Rayleigh laws at each cardinality and derives the global comparison.
+
 **Author:** Lance Skarada  
-**Lean 4 Spec:** [`Challenge.lean`](Challenge.lean) (49 lines, 3 intentional specification holes) · **Verified Proofs:** [`Solution.lean`](Solution.lean) (`v4.36.0`, 5 distinct Lean 4 kernels in 6 Linux `bwrap` checks, 0 `sorry` and 0 `native_decide` in `Solution.lean` and `Alishahi2006SrMajorization/*.lean`; axioms strictly `[propext, Quot.sound, Classical.choice]`)
+**Formalization.** [Statement](Challenge.lean) and [Lean proof](Solution.lean). See the [verification notes](README.md) for version details.
 
 ---
 
@@ -53,7 +55,7 @@ Consider the symmetric scaled $k$-th compound matrix $M := \det(I - K)\cdot C_k(
 
 Applying Schur's block-diagonal pinching theorem yields
 $$q_\lambda^{(k)} \succ \bigl((1 - m_n) q_\alpha^{(k)}\bigr) \oplus \bigl(m_n q_\beta^{(k-1)}\bigr).$$
-For general $0 \preceq K \preceq I$ (possibly with eigenvalue $1$), passing to $K_\varepsilon := (1 - \varepsilon) K \prec I$ and taking $\varepsilon \to 0^+$ via Weyl's eigenvalue continuity extends the inequality to all $0 \preceq K \preceq I$.
+For general $0 \preceq K \preceq I$ (possibly with eigenvalue $1$), passing to $K_\varepsilon := (1 - \varepsilon) K \prec I$ and taking $\varepsilon \to 0^+$ by continuity of the ordered eigenvalues (in Lean, via subsequences and characteristic polynomial roots) extends the inequality to all $0 \preceq K \preceq I$.
 
 ### Step 4: Closing the Induction (`Proof.lean`)
 - Base cases $n = 0, 1$ and boundary cases $m_n \in \{0, 1\}$ hold directly (padding with zeros for $m_n \in \{0, 1\}$).

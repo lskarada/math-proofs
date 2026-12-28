@@ -1,6 +1,13 @@
 module
 
-public import Stab3Purity.B1KronData
+public import Stab3Purity.B1Cover089
+public import Stab3Purity.B1Cover095
+public import Stab3Purity.B1Cover101
+public import Stab3Purity.B1Cover107
+public import Stab3Purity.B1Cover113
+public import Stab3Purity.B1Cover119
+public import Stab3Purity.B1Cover125
+public import Stab3Purity.B1Cover131
 public import Stab3Purity.B1Kron_1
 import Mathlib.Tactic.FinCases
 
@@ -9,51 +16,6 @@ import Mathlib.Tactic.FinCases
 namespace Stab3Purity.B1
 
 /-! # B1 Kronecker Shard 2: Covering Vertices `[89, 133)` -/
-
-set_option maxHeartbeats 1600000 in lemma checkCoverVert_89 : checkCoverVert 89 = true := by rfl
-set_option maxHeartbeats 1600000 in lemma checkCoverVert_90 : checkCoverVert 90 = true := by rfl
-set_option maxHeartbeats 1600000 in lemma checkCoverVert_91 : checkCoverVert 91 = true := by rfl
-set_option maxHeartbeats 1600000 in lemma checkCoverVert_92 : checkCoverVert 92 = true := by rfl
-set_option maxHeartbeats 1600000 in lemma checkCoverVert_93 : checkCoverVert 93 = true := by rfl
-set_option maxHeartbeats 1600000 in lemma checkCoverVert_94 : checkCoverVert 94 = true := by rfl
-set_option maxHeartbeats 1600000 in lemma checkCoverVert_95 : checkCoverVert 95 = true := by rfl
-set_option maxHeartbeats 1600000 in lemma checkCoverVert_96 : checkCoverVert 96 = true := by rfl
-set_option maxHeartbeats 1600000 in lemma checkCoverVert_97 : checkCoverVert 97 = true := by rfl
-set_option maxHeartbeats 1600000 in lemma checkCoverVert_98 : checkCoverVert 98 = true := by rfl
-set_option maxHeartbeats 1600000 in lemma checkCoverVert_99 : checkCoverVert 99 = true := by rfl
-set_option maxHeartbeats 1600000 in lemma checkCoverVert_100 : checkCoverVert 100 = true := by rfl
-set_option maxHeartbeats 1600000 in lemma checkCoverVert_101 : checkCoverVert 101 = true := by rfl
-set_option maxHeartbeats 1600000 in lemma checkCoverVert_102 : checkCoverVert 102 = true := by rfl
-set_option maxHeartbeats 1600000 in lemma checkCoverVert_103 : checkCoverVert 103 = true := by rfl
-set_option maxHeartbeats 1600000 in lemma checkCoverVert_104 : checkCoverVert 104 = true := by rfl
-set_option maxHeartbeats 1600000 in lemma checkCoverVert_105 : checkCoverVert 105 = true := by rfl
-set_option maxHeartbeats 1600000 in lemma checkCoverVert_106 : checkCoverVert 106 = true := by rfl
-set_option maxHeartbeats 1600000 in lemma checkCoverVert_107 : checkCoverVert 107 = true := by rfl
-set_option maxHeartbeats 1600000 in lemma checkCoverVert_108 : checkCoverVert 108 = true := by rfl
-set_option maxHeartbeats 1600000 in lemma checkCoverVert_109 : checkCoverVert 109 = true := by rfl
-set_option maxHeartbeats 1600000 in lemma checkCoverVert_110 : checkCoverVert 110 = true := by rfl
-set_option maxHeartbeats 1600000 in lemma checkCoverVert_111 : checkCoverVert 111 = true := by rfl
-set_option maxHeartbeats 1600000 in lemma checkCoverVert_112 : checkCoverVert 112 = true := by rfl
-set_option maxHeartbeats 1600000 in lemma checkCoverVert_113 : checkCoverVert 113 = true := by rfl
-set_option maxHeartbeats 1600000 in lemma checkCoverVert_114 : checkCoverVert 114 = true := by rfl
-set_option maxHeartbeats 1600000 in lemma checkCoverVert_115 : checkCoverVert 115 = true := by rfl
-set_option maxHeartbeats 1600000 in lemma checkCoverVert_116 : checkCoverVert 116 = true := by rfl
-set_option maxHeartbeats 1600000 in lemma checkCoverVert_117 : checkCoverVert 117 = true := by rfl
-set_option maxHeartbeats 1600000 in lemma checkCoverVert_118 : checkCoverVert 118 = true := by rfl
-set_option maxHeartbeats 1600000 in lemma checkCoverVert_119 : checkCoverVert 119 = true := by rfl
-set_option maxHeartbeats 1600000 in lemma checkCoverVert_120 : checkCoverVert 120 = true := by rfl
-set_option maxHeartbeats 1600000 in lemma checkCoverVert_121 : checkCoverVert 121 = true := by rfl
-set_option maxHeartbeats 1600000 in lemma checkCoverVert_122 : checkCoverVert 122 = true := by rfl
-set_option maxHeartbeats 1600000 in lemma checkCoverVert_123 : checkCoverVert 123 = true := by rfl
-set_option maxHeartbeats 1600000 in lemma checkCoverVert_124 : checkCoverVert 124 = true := by rfl
-set_option maxHeartbeats 1600000 in lemma checkCoverVert_125 : checkCoverVert 125 = true := by rfl
-set_option maxHeartbeats 1600000 in lemma checkCoverVert_126 : checkCoverVert 126 = true := by rfl
-set_option maxHeartbeats 1600000 in lemma checkCoverVert_127 : checkCoverVert 127 = true := by rfl
-set_option maxHeartbeats 1600000 in lemma checkCoverVert_128 : checkCoverVert 128 = true := by rfl
-set_option maxHeartbeats 1600000 in lemma checkCoverVert_129 : checkCoverVert 129 = true := by rfl
-set_option maxHeartbeats 1600000 in lemma checkCoverVert_130 : checkCoverVert 130 = true := by rfl
-set_option maxHeartbeats 1600000 in lemma checkCoverVert_131 : checkCoverVert 131 = true := by rfl
-set_option maxHeartbeats 1600000 in lemma checkCoverVert_132 : checkCoverVert 132 = true := by rfl
 
 lemma checkCoverVert_shard_2 (ci : ℕ) (hlo : 89 ≤ ci) (hhi : ci < 133) :
     checkCoverVert ci = true := by

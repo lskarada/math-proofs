@@ -123,6 +123,11 @@ lemma sum_fin_eq_sum_Ico {n : ℕ} (f : ℕ → ℤ) :
   · intro k hk; exact ⟨⟨k, (Finset.mem_Ico.mp hk).2⟩, Finset.mem_univ _, rfl⟩
   · intro _ _; rfl
 
+private lemma rescale_fraction {m d D : ℝ} (h : m * d = D)
+    (hD : D ≠ 0) (x : ℝ) : x / d = (m * x) / D := by
+  have hm : m ≠ 0 := fun hz => hD (by rw [← h, hz, zero_mul])
+  rw [← h, mul_div_mul_left _ _ hm]
+
 lemma orbit_coeff_eq (oid : Fin 251) :
     (∑ s : Fin B0.M_sym, (B0.aCoeffZ oid.1 s.1 : ℝ) * ((B0.Q_Z s.1 : ℝ) / (B0.D_Q : ℝ))) +
     63 * (∑ s : Fin B1.M_sym, (B1.aCoeffZ oid.1 s.1 : ℝ) * ((B1.Q_Z s.1 : ℝ) / (B1.D_Q : ℝ))) +
@@ -169,19 +174,16 @@ lemma orbit_coeff_eq (oid : Fin 251) :
       (∑ j : Fin 37, (hColCoeff j oid : ℝ) * (H_Z j.1 : ℝ)) / (D_H : ℝ) := by
     simp_rw [← mul_div_assoc, ← Finset.sum_div]
   rw [hs0, hs1, hsh]
-  have hD0_ne : (B0.D_Q : ℝ) ≠ 0 := ne_of_gt hD0_pos
-  have hD1_ne : (B1.D_Q : ℝ) ≠ 0 := ne_of_gt hD1_pos
-  have hDH_ne : (D_H : ℝ) ≠ 0 := ne_of_gt hDH_posR
   have hDt_ne : (D_tot : ℝ) ≠ 0 := ne_of_gt hDt_posR
   have h0_eq : (∑ s : Fin B0.M_sym, (B0.aCoeffZ oid.1 s.1 : ℝ) * (B0.Q_Z s.1 : ℝ)) / (B0.D_Q : ℝ) =
       ((m_B0 : ℝ) * ∑ s : Fin B0.M_sym, (B0.aCoeffZ oid.1 s.1 : ℝ) * (B0.Q_Z s.1 : ℝ)) / (D_tot : ℝ) := by
-    rw [← hm0R]; field_simp [hD0_ne, show (m_B0 : ℝ) ≠ 0 by intro h; rw [h, zero_mul] at hm0R; exact hDt_ne hm0R.symm]
+    exact rescale_fraction hm0R hDt_ne _
   have h1_eq : 63 * ((∑ s : Fin B1.M_sym, (B1.aCoeffZ oid.1 s.1 : ℝ) * (B1.Q_Z s.1 : ℝ)) / (B1.D_Q : ℝ)) =
       ((63 : ℝ) * (m_B1 : ℝ) * ∑ s : Fin B1.M_sym, (B1.aCoeffZ oid.1 s.1 : ℝ) * (B1.Q_Z s.1 : ℝ)) / (D_tot : ℝ) := by
-    rw [← hm1R]; field_simp [hD1_ne, show (m_B1 : ℝ) ≠ 0 by intro h; rw [h, zero_mul] at hm1R; exact hDt_ne hm1R.symm]
+    rw [rescale_fraction hm1R hDt_ne, ← mul_div_assoc, ← mul_assoc]
   have hh_eq : (∑ j : Fin 37, (hColCoeff j oid : ℝ) * (H_Z j.1 : ℝ)) / (D_H : ℝ) =
       ((m_H : ℝ) * ∑ j : Fin 37, (hColCoeff j oid : ℝ) * (H_Z j.1 : ℝ)) / (D_tot : ℝ) := by
-    rw [← hmhR]; field_simp [hDH_ne, show (m_H : ℝ) ≠ 0 by intro h; rw [h, zero_mul] at hmhR; exact hDt_ne hmhR.symm]
+    exact rescale_fraction hmhR hDt_ne _
   rw [h0_eq, h1_eq, hh_eq, ← add_div, ← add_div, heqR, mul_div_cancel_left₀ _ hDt_ne]
 
 theorem AvC3_P8_nonpos_on_sphere (x : Fin 63 → ℝ) (hx : ∑ a : Fin 63, (x a) ^ 2 = 15) :
@@ -208,7 +210,9 @@ theorem AvC3_P8_nonpos_on_sphere (x : Fin 63 → ℝ) (hx : ∑ a : Fin 63, (x a
     refine Finset.sum_congr rfl fun oid _ => ?_
     rw [← orbit_coeff_eq oid]; ring
   rw [hH_zero, add_zero] at hcomb
-  linarith
+  apply neg_nonneg.mp
+  rw [hcomb]
+  exact add_nonneg h0 (mul_nonneg (by norm_num) h1)
 
 /-- **MAIN THEOREM (Open Quantum Problem E29, 100% PROVED, 0 SORRY, 0 `native_decide`)**:
 Every three-qubit density matrix `ρ` with purity `Tr(ρ²) ≤ 2/15` lies in the convex hull
@@ -237,6 +241,6 @@ theorem stab3_purity_threshold_impl (ρ : Matrix (Fin 8) (Fin 8) ℂ)
   have hav_pos : 0 < AvC3 (fun y => P8 (∑ a : Fin 63, y a * stabVerts 0 a)) x := by
     rw [← avg_P8_eq_AvC3]; positivity
   have hav_nonpos := AvC3_P8_nonpos_on_sphere x hx_norm
-  linarith
+  exact (not_lt_of_ge hav_nonpos) hav_pos
 
 end Stab3Purity

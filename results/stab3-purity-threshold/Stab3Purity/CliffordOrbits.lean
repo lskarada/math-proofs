@@ -863,7 +863,8 @@ theorem negAvP8_eq_sum_orbits (x : Fin 63 → ℝ) :
     exact_mod_cast hint
   dsimp only [totP, totN] at hreal
   push_cast at hreal
-  linarith
+  rw [← hreal]
+  ring
 
 /-! ### Part 5: Pure-Nat Check of all 37 Sphere Multipliers `(∑ x_a² - 15) * AvC3[η_j]` -/
 
