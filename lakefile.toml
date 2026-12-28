@@ -1,0 +1,17 @@
+name = "marinescu_2305_3convex_parabola"
+version = "0.1.0"
+defaultTargets = ["Solution"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Marinescu2305ThreeConvex"
+
+[[lean_lib]]
+name = "Solution"

@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Marinescu2305ThreeConvex.marinescu_2305_deriv_convex",
+    "Marinescu2305ThreeConvex.marinescu_2305_tight_tangent_parabola_three_convex"
+  ],
+  "definition_names": [
+    "Marinescu2305ThreeConvex.dividedDiff3",
+    "Marinescu2305ThreeConvex.HasTightTangentParabolas"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
