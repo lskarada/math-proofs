@@ -1,0 +1,116 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Sharp 2/15 Purity Threshold for Three-Qubit Stabilizer States"
+  description: >-
+    Lean 4 formalization of the three-qubit purity threshold and sharpness. The OpenContext 5.14 Lean results and Mahmud's general claim in Open Quantum Problems issue 74 cover this threshold. Here a Clifford-symmetric certificate proves membership for all three-qubit density matrices with purity at most 2/15. For every positive epsilon, a density matrix outside the stabilizer polytope has purity at most 2/15 plus epsilon.
+  authors:
+    - "Lance Skarada"
+  responsible_maintainers:
+    - "Lance Skarada"
+  license: "MIT"
+classification:
+  arxiv:
+    - "quant-ph"
+    - "math.OC"
+    - "math.CO"
+    - "math.LO"
+  msc2020:
+    - "81P40"
+    - "90C22"
+    - "52B12"
+sources:
+  - title: "Mathematical Proof: Sharp 2/15 Purity Threshold for Three-Qubit Stabilizer States"
+    authors:
+      - "Lance Skarada"
+    type: "other"
+    relationship: "adapts"
+    id: "https://github.com/lskarada/math-proofs/blob/4a53e66212feefc057ff83d08800131592354c10/results/stab3-purity-threshold/PROOF.md"
+    note: "Earlier public manuscript of this result. The present revision follows the scope of the Lean declarations and updates the account of related work."
+  - title: "Triangle Criterion: a mixed-state magic criterion with applications in distillation and detection"
+    authors:
+      - "Zhenhuan Liu"
+      - "Tobias Haug"
+      - "Qi Ye"
+      - "Zi-Wen Liu"
+      - "Ingo Roth"
+    type: "paper"
+    relationship: "background"
+    id: "arXiv:2512.16777"
+  - title: "On the geometry, typicality, and detectability of quantum magic"
+    authors:
+      - "Zhenhuan Liu"
+      - "Zi-Wen Liu"
+    type: "paper"
+    relationship: "background"
+    id: "arXiv:2609.03944"
+  - title: "E29, independent concurrent proof of the stabilizer purity threshold"
+    authors:
+      - "Adib Mahmud"
+    type: "web discussion"
+    relationship: "background"
+    id: "https://github.com/jpbruneton/open_quantum_problems/issues/74"
+  - title: "Counterexample to Closed-and-Noncontextual Spectral Majorization for Multiqubit Stabilizer Witnesses"
+    authors:
+      - "Adib Mahmud"
+      - "Md Istiak Hossain Saikot"
+    type: "paper"
+    relationship: "background"
+    id: "https://zenodo.org/records/25581341"
+    note: "Corollary 2 of the December revision states the general claim, including the three-qubit case. This project uses a different certificate."
+  - title: "The multiqubit stabilizer inradius (project statement)"
+    authors:
+      - "Yujie Zhang"
+      - "Rafael Wagner"
+    type: "other"
+    relationship: "background"
+    id: "https://github.com/yujie4phy/stabilizer-inradius/blob/da02c9ce3e03784517149d9377bc06f1ccec8cd1/README.md"
+    note: "The joint account links the OpenContexts proofs and states the sharp multiqubit threshold."
+  - title: "Proofs for OpenContext 5.9: the sharp three-qubit threshold and a uniform bound of 0.496222"
+    authors:
+      - "Yujie Zhang"
+    type: "other"
+    relationship: "background"
+    id: "https://open-context.jan-bulling.com/contribution/5.10"
+    note: "Section 2 gives the same sharp threshold with polynomial witness certificates and interpolation."
+related_formalizations:
+  - id: "https://github.com/lskarada/math-proofs/tree/4a53e66212feefc057ff83d08800131592354c10/results/stab3-purity-threshold"
+    relationship: "builds-on"
+    note: "This revision retains the exported statements, reorganizes the certificate modules and simplifies the signed orbit calculation."
+  - id: "https://gist.github.com/MoistGavin/ecaf2ed74af7a8d21375385da448205b"
+    relationship: "other"
+    note: "Related containment statement for three qubits. The sharpness part is separate."
+  - id: "https://github.com/lefttosolve2/open-math-agents/pull/283011"
+    relationship: "other"
+    note: "Reports a degree-six certificate for containment. The present certificate uses degree eight."
+  - id: "https://github.com/lefttosolve2/open-math-agents/pull/245595"
+    relationship: "other"
+    note: "Includes the sharpness lemma Checks.F4_sharp. The claim about a separate containment proof is outside that lemma."
+  - id: "https://prove2.me/theorems/dfdfbf9d-ba1d-5d79-8fa1-7b9ee2bb8c6a"
+    relationship: "other"
+    note: "Statement by Iris Ye of the exterior bound. The solution is recorded separately."
+  - id: "https://openquantumproblems.com/p/E29"
+    relationship: "other"
+    note: "The catalogue describes partial Lean support for the general claim. Its review distinguishes scalar and abstract facts from matrix-level coverage."
+  - id: "https://github.com/prove2me/formalpedia/blob/919d330fa98a790175cff0dde487f3b2602b875f/envs/0df444a/Solutions/hex_df/hex_df/Sol_TriangleMagic_theorem_5.lean"
+    relationship: "other"
+    note: "Accepted Prove2Me solution by @wurtle for all positive qubit counts. Its absolute-error bound gives the three-qubit sharpness inequality. Source comparison only."
+  - id: "https://github.com/Chaossssssssss/lean_magic_witness/blob/1c302e2e41b8a54ffc2d98ecd80dd164654a10d8/src/Main.lean"
+    relationship: "other"
+    note: "Yixuan Wang’s Lean formalization of Rafael Wagner’s OpenContext 5.14 includes both containment and optimality for every positive number of qubits. The present implementation uses a separate three-qubit certificate."
+  - id: "https://github.com/yujie4phy/stabilizer-inradius/blob/da02c9ce3e03784517149d9377bc06f1ccec8cd1/StabilizerInradius/Theorem2.lean"
+    relationship: "other"
+    note: "The moment proof gives maximum witness purity two and the reciprocal inradius parameter. This comparison concerns the dual theorem."
+automation:
+  methods:
+    - method: "agent"
+      framework: "Google Antigravity"
+      models:
+        - "Gemini"
+    - method: "agent"
+      framework: "OpenAI Codex"
+      models:
+        - "GPT"
+      note: "Certificate refactoring, source comparison, release preparation and local verification."
+review:
+  status: "The original author reports local checks of the earlier version. For this revision, verify the exact statements and solution with the supplied comparator configuration on Lean v4.36.0."

@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Stab3Purity.stab3_purity_threshold",
+    "Stab3Purity.stab3_purity_threshold_sharp"
+  ],
+  "definition_names": [
+    "Stab3Purity.pauli1",
+    "Stab3Purity.pauli3",
+    "Stab3Purity.signedPauli3",
+    "Stab3Purity.StabilizerStates3"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
