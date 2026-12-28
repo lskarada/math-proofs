@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Lachescu2207StarConvex.lachescu_2207_problem1_disproof",
+    "Lachescu2207StarConvex.lachescu_2207_counterexample_m_obstruction",
+    "Lachescu2207StarConvex.lachescu_2207_counterexample_linear_modulus"
+  ],
+  "definition_names": [
+    "Lachescu2207StarConvex.IsDeltaOmegaMStarConvex"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
