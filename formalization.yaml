@@ -1,0 +1,94 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Projection DPP Mixtures and Strongly Rayleigh Mixing Laws"
+  description: >-
+    Lean results for projection mixtures over finite and countable sets, addressing Lyons ICM 2014 Section 2.5. Explicit mixtures can fail to have any complex determinantal output kernel. A Hermitian positive-contraction mixing kernel, or more generally strongly Rayleigh finite mixing marginals, gives existence, strongly Rayleigh finite-window marginals and negative correlations for disjoint inclusion events.
+  authors:
+    - "Lance Skarada"
+  responsible_maintainers:
+    - "Lance Skarada"
+  license: "MIT"
+classification:
+  arxiv:
+    - "math.PR"
+    - "math.CO"
+    - "math.FA"
+    - "math.LO"
+  msc2020:
+    - "60G55"
+    - "30C15"
+    - "46C05"
+sources:
+  - title: "Full Resolution of Lyons's ICM 2014 Question on Determinantal Mixtures of Projection DPPs"
+    authors:
+      - "Lance Skarada"
+    type: "other"
+    relationship: "adapts"
+    id: "https://github.com/lskarada/math-proofs/blob/4a53e66212feefc057ff83d08800131592354c10/results/lyons_1406_dpp_mixture_sr/PROOF.md"
+    note: "The title is quoted from the earlier manuscript. Preservation here assumes the specified mixing hypotheses. See the present statement for the restrictions."
+  - title: "Determinantal Probability: Basic Properties and Conjectures"
+    authors:
+      - "Russell Lyons"
+    id: "arXiv:1406.2707"
+    type: "paper"
+    relationship: "background"
+  - title: "The Lee-Yang and Pólya-Schur programs. I. Linear operators preserving stability"
+    authors:
+      - "Julius Borcea"
+      - "Petter Brändén"
+    id: "arXiv:0809.0401"
+    type: "paper"
+    relationship: "background"
+  - title: "Negative dependence and the geometry of polynomials"
+    authors:
+      - "Julius Borcea"
+      - "Petter Brändén"
+      - "Thomas M. Liggett"
+    id: "arXiv:0707.2340"
+    type: "paper"
+    relationship: "background"
+  - title: "Polynomials with the half-plane property and matroid theory"
+    authors:
+      - "Petter Brändén"
+    id: "arXiv:math/0605678"
+    type: "paper"
+    relationship: "background"
+  - title: "Determinantal probability measures"
+    authors:
+      - "Russell Lyons"
+    id: "arXiv:math/0204325"
+    type: "paper"
+    relationship: "background"
+  - title: "Determinantal random point fields"
+    authors:
+      - "Alexander Soshnikov"
+    id: "arXiv:math/0002099"
+    type: "paper"
+    relationship: "background"
+  - title: "The coincidence approach to stochastic point processes"
+    authors:
+      - "Odile Macchi"
+    id: "doi:10.2307/1425855"
+    type: "paper"
+    relationship: "background"
+related_formalizations:
+  - id: "https://github.com/lskarada/math-proofs/tree/4a53e66212feefc057ff83d08800131592354c10/results/lyons_1406_dpp_mixture_sr"
+    relationship: "builds-on"
+    note: "This revision retains the exported statements and proofs from the pinned project and clarifies their scope and attribution."
+  - id: "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/Probability/StrongRayleigh/Main.lean"
+    relationship: "other"
+    note: "Related Lean development of determinantal probability measures. The entry points address nonempty finite and countable types. The underlying finite and projective construction lemmas cover the full ranges of both existence helpers. The mixture assertions are separate."
+automation:
+  methods:
+    - method: "agent"
+      framework: "Google Antigravity"
+      models:
+        - "Gemini"
+    - method: "agent"
+      framework: "OpenAI Codex"
+      models:
+        - "GPT"
+      note: "Manuscript and source comparisons, release preparation and local verification."
+review:
+  status: "The original author reports local checks of the earlier version. For this revision, verify the exact statements and solution with the supplied comparator configuration on Lean v4.36.0."
