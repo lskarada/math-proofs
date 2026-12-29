@@ -1,0 +1,132 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Sharp Degree Thresholds and Counterexamples for the Recht-Re Noncommutative AM-GM Conjecture"
+  description: >-
+    Eight Lean results for real or complex positive semidefinite matrices with sum at most nI. The products have distinct indices. At degree four both bounds hold for n >= 4. At degree five the upper bound holds for n >= 5 and the lower for n >= 6. At degree six the upper bound holds for n >= 7 and the lower bound holds for n >= 8 using Bailian He's MIT-licensed certificates. Real witnesses violate the lower bound at (n,m) = (5,5) and (7,6), and the upper bound at (6,6).
+  authors:
+    - "Lance Skarada"
+  responsible_maintainers:
+    - "Lance Skarada"
+  license: "MIT"
+classification:
+  arxiv:
+    - "math.FA"
+    - "math.OC"
+    - "cs.LG"
+    - "math.LO"
+  msc2020:
+    - "15A45"
+    - "47A63"
+    - "90C22"
+sources:
+  - title: "Sharp Degree Thresholds and Machine-Checked Certificates for the Recht–Ré Noncommutative AM-GM Conjecture"
+    authors:
+      - "Lance Skarada"
+    type: "other"
+    relationship: "adapts"
+    id: "https://github.com/lskarada/math-proofs/blob/4a53e66212feefc057ff83d08800131592354c10/results/recht-re-amgm/PROOF.md"
+    note: "Earlier public manuscript of this result. The present revision follows the scope of the Lean declarations and updates the account of related work."
+  - title: "Toward a Noncommutative Arithmetic-Geometric Mean Inequality: Conjectures, Case-Studies, and Consequences"
+    authors:
+      - "Benjamin Recht"
+      - "Christopher Re"
+    type: "paper"
+    relationship: "background"
+    id: "https://proceedings.mlr.press/v23/recht12.html"
+  - title: "Recht-Re Noncommutative Arithmetic-Geometric Mean Conjecture is False"
+    authors:
+      - "Zehua Lai"
+      - "Lek-Heng Lim"
+    type: "paper"
+    relationship: "background"
+    id: "arXiv:2006.01510"
+  - title: "When the noncommutative AM-GM inequality holds"
+    authors:
+      - "Yimin Zhong"
+    type: "paper"
+    relationship: "background"
+    id: "arXiv:2610.04874"
+  - title: "Exact Low-Length Recht–Ré Inequalities and Metric-Aware Sampling Dynamics"
+    authors:
+      - "Anonymous"
+    type: "other"
+    relationship: "background"
+    id: "https://github.com/ipitchford/exact-low-length-recht-re-inequalities"
+  - title: "Complete Resolution of the Degree-4 Recht-Re Noncommutative Arithmetic-Geometric Mean Conjecture, Exact Phase Transition n_*(5) = 6, and Globally Sharp Lower Constants"
+    authors:
+      - "Lluis Eriksson"
+    type: "paper"
+    relationship: "background"
+    id: "https://airr.science/papers/ARR-2026-5YG0TT1H3V9EP97Z/"
+  - title: "Exact Phase Transitions n_*(6) = 8 and n_*(7) = 11, Exact Word-Wise 2x2 Transfer-Matrix Law, and Constructive Upper-Bound Refutations (m >= 20) for the Recht-Re Noncommutative AM-GM Conjecture"
+    authors:
+      - "Lluis Eriksson"
+    type: "paper"
+    relationship: "background"
+    id: "https://airr.science/papers/ARR-2026-361KBXV4HJ99VSD5/versions/v1/"
+  - title: "Upper threshold for degree six, Bargmann octahedral witness"
+    authors:
+      - "Lluis Eriksson"
+    type: "other"
+    relationship: "background"
+    id: "https://github.com/lluiseriksson/recht-re-upper-threshold-m6-bargmann-galois-fourier"
+  - title: "Exact thresholds in the Recht–Ré noncommutative arithmetic–geometric mean inequality for products of at most eight matrices, and failure of the symmetrized inequality"
+    authors:
+      - "Bailian He"
+    type: "paper"
+    relationship: "background"
+    id: "https://zenodo.org/records/25621995"
+  - title: "The Recht–Ré noncommutative AM–GM inequality for products of four matrices"
+    authors:
+      - "Dominic de Vries"
+    type: "paper"
+    relationship: "background"
+    id: "https://github.com/Horizonfocus/recht-re-m4/blob/4982457e69fa06d47fd0da4cc7278977f7316b86/paper/recht-re-m4.pdf"
+    note: "Theorem 2 and Corollary 3. The PDF lists Dominic. Reference 6 in Bailian He supplies the full name."
+  - title: "Sharp growth in the noncommutative arithmetic–geometric mean inequality of Recht and Ré"
+    authors:
+      - "Eren Ercan"
+    type: "paper"
+    relationship: "background"
+    id: "https://hexagonmath.org/pdf/2612.08401v1"
+    note: "Theorem 1.4 gives lower failures in dimension n. The local lower witness for seven matrices has dimension six."
+  - title: "Uniform degree-six certificates and signed positivity argument for the Recht–Ré inequality"
+    authors:
+      - "Bailian He"
+    type: "other"
+    relationship: "adapts"
+    id: "https://github.com/HABAI182/recht-re-m4/tree/36cd145e87dd2099d10a62d882464832fb299ac5/workspace"
+    note: "The upper and lower certificates m6_uniform_cert_U.json and m6_uniform_cert_L.json and the argument in m6_referee_r1_report.md. MIT license."
+related_formalizations:
+  - id: "https://github.com/lskarada/math-proofs/tree/b3d6efce0ddc09d79d05053c76ac756a2fc50308/results/recht-re-amgm"
+    relationship: "builds-on"
+    note: "Six earlier statements, including the three counterexamples. This revision adds the uniform degree-six bounds."
+  - id: "https://github.com/lskarada/math-proofs/tree/4a53e66212feefc057ff83d08800131592354c10/results/recht-re-amgm"
+    relationship: "builds-on"
+    note: "Earlier version of the low-degree bounds and three counterexamples."
+  - id: "https://github.com/JD-Jones-ASES/rr-exact/blob/141bddb9f263aa99c0c6a8be4af469389d2afca2/RRExact/Canonical.lean"
+    relationship: "other"
+    note: "Earlier signed diagonal lower counterexample at five matrices and length five. See README for the normalization."
+  - id: "https://github.com/lowrank/noncommutative-amgm-lean/blob/26ecfa508fd375e3d8fae87a4526d0be5efd8b3f/Challenge.lean"
+    relationship: "other"
+    note: "The stated sine bound includes an overlapping degree-four case. See README for the hypotheses."
+  - id: "https://github.com/HABAI182/recht-re-m4/tree/36cd145e87dd2099d10a62d882464832fb299ac5/AutoMath"
+    relationship: "builds-on"
+    note: "This project adapts Bailian He's MIT-licensed core and degree-six certificate data. It verifies the bounds using exact integer compression and transports both signs to the common ordered-word quadratic forms. The upstream lower failure at seven assumes dimension at least seven. Our real lower witness uses dimension six."
+  - id: "https://github.com/lluiseriksson/recht-re-upper-threshold-m6-bargmann-galois-fourier/blob/a1158dd9f8f29f12bc820f164b0fc48e5445b8b8/lean/RechtReUpperThreshold.lean"
+    relationship: "other"
+    note: "Integer witness identities and an exact ordered sum for the octahedral upper violation at length six."
+automation:
+  methods:
+    - method: "agent"
+      framework: "Google Antigravity"
+      models:
+        - "Gemini"
+    - method: "agent"
+      framework: "OpenAI Codex"
+      models:
+        - "GPT"
+      note: "Degree-six certificate adaptation and verification, Lean integration and manuscript preparation."
+review:
+  status: "All eight exported declarations and their proofs compiled locally with Lean v4.36.0. The comparator configuration lists the statements to check against the standalone specification."
