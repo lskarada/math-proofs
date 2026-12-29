@@ -1,0 +1,17 @@
+name = "mst_bipartite_knn_pnc"
+version = "0.1.0"
+defaultTargets = ["Solution"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "BipartiteMstPnc"
+
+[[lean_lib]]
+name = "Solution"

@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Pairwise Negative Correlation and Skewed-Imbalance Coalescent Identities for the Random MST of K_{n,n}"
+  description: >-
+    For all n >= 2 and i.i.d. atomless real weights on K_{n,n}, Lean proves almost sure
+    uniqueness of the minimum spanning tree, marginal probability (2n-1)/n^2 for every edge
+    and strict negative correlation for any two distinct edges. A cut exchange and symmetry
+    of unseen weights connect the minimizer to Kruskal’s algorithm in a uniform random order.
+    The finite coalescent gives the adjacent and disjoint joint probabilities. The disjoint
+    proof uses direct evaluation at n = 2, an exact triangular table for 3 <= n <= 16 and
+    a rational potential for n >= 17. Lean also proves the two-row sampling law for K_{2,n}
+    and the percolation identity for G(n,n,p) with P_LR - P_LL >= p(1-p)^(2n-2) for 0 < p < 1.
+    For rectangular graphs the weighted factorial degree moment equals the expression
+    in (2) with integrals of product-law expectations. Under rate-one exponential weights
+    these give expected length and expected integrated skewed imbalance. Lean proves
+    the fixed-vertex formula (3) and the integrated imbalance bound 4-2/n-n/(2n-1)
+    with equality 7/3 at n = 2.
+    Scott Schubr states the balanced result, degree identity, percolation comparison and
+    K_{2,n} formulas. His rectangular degree moments imply the skewed-imbalance identity.
+    For the uniform tree law on equal-length generalized theta graphs, see Babson et al.,
+    arXiv:2407.20226, Appendix C.1.
+  authors:
+    - "Lance Skarada"
+  responsible_maintainers:
+    - "Lance Skarada"
+  license: "MIT"
+classification:
+  arxiv:
+    - "math.PR"
+    - "math.CO"
+    - "math.LO"
+  msc2020:
+    - "60C05"
+    - "05C80"
+    - "60J27"
+sources:
+  - title: "All-$n$ Pairwise Negative Correlation for the Random Minimum Spanning Tree of $K_{n,n}$ and Exact Bipartite Coalescent Identities"
+    authors:
+      - "Lance Skarada"
+    type: "other"
+    relationship: "adapts"
+    id: "https://github.com/lskarada/math-proofs/blob/b3d6efce0ddc09d79d05053c76ac756a2fc50308/results/mst_bipartite_knn_pnc/PROOF.md"
+    note: "Earlier manuscript deriving the finite coalescent recurrence. Its C++ appendix independently verifies both small-size inequalities."
+  - title: "Pairwise edge correlations in random minimum spanning trees: a universal bound and complete-graph negative correlation"
+    authors:
+      - "Anish Gupta"
+    type: "paper"
+    relationship: "background"
+    id: "arXiv:2608.06816"
+  - title: "From second moments to pairwise negative correlation: applications to minimal and uniform spanning trees"
+    authors:
+      - "Pengfei Tang"
+      - "Zibo Zhang"
+    type: "paper"
+    relationship: "background"
+    id: "arXiv:2605.01444"
+  - title: "Cross-multiplicative coalescent processes and applications"
+    authors:
+      - "Yevgeniy Kovchegov"
+      - "Peter T. Otto"
+      - "Anatoly Yambartsev"
+    type: "paper"
+    relationship: "background"
+    id: "arXiv:1702.07764"
+  - title: "Joint inclusion bounds for random greedy matroid bases and pair correlations in random minimum spanning trees"
+    authors:
+      - "Scott Schubr"
+    type: "paper"
+    relationship: "background"
+    id: "https://research.luminaryoddities.org/LO-2026-0136/v/4"
+    note: "Edition 4, Theorem 9.1, states both strict balanced inequalities. Weighting the row and column formulas in Proposition 10.4 of editions 5 and 6 by m^2 and n^2 gives the rectangular skewed-imbalance identity."
+related_formalizations:
+  - id: "https://github.com/lskarada/math-proofs/tree/b3d6efce0ddc09d79d05053c76ac756a2fc50308/results/mst_bipartite_knn_pnc"
+    relationship: "builds-on"
+    note: "The pinned project provides the original recurrence and the two outer ranges for disjoint pairs. This revision adds the intermediate sizes, proves the inequalities for the minimizing tree under i.i.d. atomless weights and derives the two-row law, fixed-parameter graph identity and integrated bound."
+automation:
+  methods:
+    - method: "agent"
+      framework: "Google Antigravity"
+      models:
+        - "Gemini"
+    - method: "agent"
+      framework: "OpenAI Codex"
+      models:
+        - "GPT"
+      note: "Lean proofs for finite sizes, edge orders, product measures, two-row sampling, percolation, integration and vertex symmetry, source comparisons and preparation of the revised package."
+review:
+  status: "All sixteen targets compiled locally on Lean v4.36.0. The comparator configuration lists the exact statements. The C++ verification is independent of the Lean calculation."
