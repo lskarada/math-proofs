@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "DXZ Unitary Matrix Decomposition for n=6 with Three 2x2 Blocks"
+  description: >-
+    Lean proves that every unitary matrix of order six factors as D X Z with unitary factors, D and Z block diagonal with three blocks of size two, and every block row and column of X summing to the identity of order two. The normalized theorem fixes the leading block of Z to the identity as in De Vos, Idel and De Baerdemacker, Section 2, Conjecture 1. Both theorems concern three blocks of size two. Jaime Nistal’s December 2026 preprint claims the normalized factorization for every divisor using a different method.
+  authors:
+    - "Lance Skarada"
+  responsible_maintainers:
+    - "Lance Skarada"
+  license: "MIT"
+classification:
+  arxiv:
+    - "math.FA"
+    - "math.SG"
+    - "quant-ph"
+    - "math.LO"
+  msc2020:
+    - "15A23"
+    - "15B10"
+    - "58C25"
+sources:
+  - title: "DXZ Unitary Matrix Decomposition for $n = 6$ with Three $2 \\times 2$ Blocks"
+    authors:
+      - "Lance Skarada"
+    type: "other"
+    relationship: "adapts"
+    id: "https://github.com/lskarada/math-proofs/blob/b3d6efce0ddc09d79d05053c76ac756a2fc50308/results/dxz_unitary_decomp_6_3/PROOF.md"
+    note: "The earlier manuscript derives the normalization from the order-six factorization. This revision also proves the normalization in Lean."
+  - title: "The block DXZ conjecture for unitary matrices"
+    authors:
+      - "Jaime Nistal"
+    type: "paper"
+    relationship: "background"
+    id: "https://aixiv.online/abs/2612.05106"
+    note: "Theorem 1 of aiXiv 2612.05106v1, submitted December 15, 2026, claims a normalized result for every divisor via Lagrangian intersections. Taking m = 2 and q = 3 covers this package. The author reports no human specialist review."
+  - title: "Conjectured DXZ decompositions of a unitary matrix"
+    authors:
+      - "Alexis De Vos"
+      - "Martin Idel"
+      - "Stijn De Baerdemacker"
+    type: "paper"
+    relationship: "background"
+    id: "arXiv:2112.00226"
+  - title: "Sinkhorn normal form for unitary matrices"
+    authors:
+      - "Martin Idel"
+      - "Michael M. Wolf"
+    type: "paper"
+    relationship: "background"
+    id: "arXiv:1408.5728"
+  - title: "On biunimodular vectors for unitary matrices"
+    authors:
+      - "Hartmut Fuhr"
+      - "Ziemowit Rzeszotnik"
+    type: "paper"
+    relationship: "background"
+    id: "arXiv:1506.06738"
+related_formalizations:
+  - id: "https://github.com/lskarada/math-proofs/tree/b3d6efce0ddc09d79d05053c76ac756a2fc50308/results/dxz_unitary_decomp_6_3"
+    relationship: "builds-on"
+    note: "The pinned proof supplies the factorization with an unrestricted leading block of Z. This revision retains it and adds the normalized theorem."
+automation:
+  methods:
+    - method: "agent"
+      framework: "Google Antigravity"
+      models:
+        - "Gemini"
+    - method: "agent"
+      framework: "OpenAI Codex"
+      models:
+        - "GPT"
+      note: "Lean formalization of the normalization, source comparisons, and preparation of the revised package."
+review:
+  status: "The statements and solution compiled locally with Lean 4.36.0. The comparator configuration lists the exact declarations for independent verification."

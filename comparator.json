@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DxzUnitaryDecomp63.dxz_unitary_decomp_6_3",
+    "DxzUnitaryDecomp63.dxz_unitary_decomp_6_3_normalized"
+  ],
+  "definition_names": [
+    "DxzUnitaryDecomp63.blockIdx",
+    "DxzUnitaryDecomp63.IsBlockDiag2",
+    "DxzUnitaryDecomp63.IsBlockBistochastic2"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
