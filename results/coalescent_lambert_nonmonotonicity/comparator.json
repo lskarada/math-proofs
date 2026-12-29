@@ -13,7 +13,10 @@
     "LambertEuler.theorem2_regime1_critical",
     "LambertEuler.theorem2_regime2",
     "LambertEuler.theorem2_regime3",
-    "LambertEuler.theorem2_complete_phase_diagram"
+    "LambertEuler.theorem2_complete_phase_diagram",
+    "LambertEuler.lambert_critical_derivatives",
+    "LambertEuler.lambert_spectral_dichotomy",
+    "LambertEuler.lambert_region_unique"
   ],
   "definition_names": [
     "LambertEuler.bpMap",
@@ -36,7 +39,8 @@
     "LambertEuler.HParam",
     "LambertEuler.uCrit",
     "LambertEuler.gammaCrit",
-    "LambertEuler.tCrit"
+    "LambertEuler.tCrit",
+    "LambertEuler.criticalRoot"
   ],
   "permitted_axioms": [
     "propext",

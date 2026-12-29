@@ -109,4 +109,9 @@ noncomputable def gammaCrit : ℝ := gammaParam uCrit
 /-- Critical horizontal inflection point `t_c = t(u_c) ∈ (1/√γ_c, 1)`. -/
 noncomputable def tCrit : ℝ := tParam uCrit
 
+/-- The unique critical parameter in the interval (4,5). -/
+def criticalRoot (u : ℝ) : Prop :=
+  4 < u ∧ u < 5 ∧
+    u * (1 - Real.exp (-((u - 3) / (u - 2)))) = Real.log (u ^ 2 - 3 * u + 1)
+
 end LambertEuler

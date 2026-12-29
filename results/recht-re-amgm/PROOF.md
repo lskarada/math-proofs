@@ -1,18 +1,18 @@
 # Sharp Degree Thresholds and Machine-Checked Certificates for the Recht–Ré Noncommutative AM-GM Conjecture
 
-[Eriksson’s related paper, Theorems 1.1–1.4](https://airr.science/papers/ARR-2026-19FR723G7D8K9VWA/) also addresses degrees four and five. [A separate version](https://airr.science/papers/ARR-2026-45YXX5MHPT9RQB27/) was withdrawn in its favor. In the specification comment on Theorem 3b, “First Upper Failure” refers to the order of the product lengths compared here. It makes no claim about who obtained the example or when.
+[Eriksson’s related paper, Theorems 1.1–1.4](https://airr.science/papers/ARR-2026-19FR723G7D8K9VWA/) also addresses degrees four and five. [A separate version](https://airr.science/papers/ARR-2026-45YXX5MHPT9RQB27/) was withdrawn in its favor.
 
 Use $(n,m)$ for the number of matrices and the product length. The [anonymous exact-certificate package](https://github.com/ipitchford/exact-low-length-recht-re-inequalities#main-mathematical-results) reports both degree-four bounds for $n\ge4$, the degree-five upper bound for $n\ge5$ and the lower bound for $n\ge6$ with failure at five. Its normalization divides the ordered sum by the falling factorial. The [updated package](https://zenodo.org/records/22037371) also reports these overlapping bounds. Eriksson's [degree-four and five working paper](https://airr.science/papers/ARR-2026-5YG0TT1H3V9EP97Z/) reports related results and supporting Lean work. His [degree-six follow-up, Theorem 1 on the landing page and Theorem 1.1(a) in the PDF](https://airr.science/papers/ARR-2026-361KBXV4HJ99VSD5/versions/v1/) claims a two-sided threshold of eight and lower failures at six and seven. Its seven-matrix example uses dimension seven. This project gives a dimension-six lower witness at $(7,6)$ and an **upper** failure at $(6,6)$. The latter has the opposite sign from a lower failure. These references describe claims, without certifying their proofs or establishing priority.
 
 [JD Jones’s signed diagonal example](https://github.com/JD-Jones-ASES/rr-exact/blob/141bddb9f263aa99c0c6a8be4af469389d2afca2/RRExact/Canonical.lean) also gives a real dimension-three lower failure at $(5,5)$. In `RRExact.real_counterexample`, scaling each matrix by $1/20$ takes the sum from $100I$ to $5I$. The normalized average has entry $-3305280/20^5=-10329/10000$ in coordinate zero. That sign gives the lower violation. [Zhong’s sine criterion](https://arxiv.org/abs/2610.04874) already covers degree four at $n=7$, since $7\sin^2(\pi/8)>1$.
 
-Eriksson’s [separate octahedral construction](https://github.com/lluiseriksson/recht-re-upper-threshold-m6-bargmann-galois-fourier) also gives an **upper** violation for six matrices at length six. Its complex dimension-three witness has ratio $81/80$ and realifies to dimension six. Our real dimension-six example has a different ratio. [Bailian He, Theorems 1.2–1.4, Table 2 and §11](https://zenodo.org/records/25621995) reports the overlapping degree-four and degree-five results, degree-six lower failures at six and seven, upper failure at six, and supporting Lean work. His stated lower failure at seven applies in dimensions at least seven. Our witness for that sign uses dimension six. This comparison concerns the stated results, without an independent rebuild of those sources.
+Eriksson’s [separate octahedral construction](https://github.com/lluiseriksson/recht-re-upper-threshold-m6-bargmann-galois-fourier) also gives an **upper** violation for six matrices at length six. Its complex dimension-three witness has ratio $81/80$ and realifies to dimension six. Our real dimension-six example has a different ratio. [Bailian He, Theorems 1.2–1.4, Table 2 and §11](https://zenodo.org/records/25621995) reports the overlapping degree-four and degree-five results, degree-six lower failures at six and seven, upper failure at six, and supporting Lean work. His stated lower failure at seven applies in dimensions at least seven. Our witness for that sign uses dimension six. The degree-six proof here uses He's construction, as detailed below.
 
 [Dominic de Vries, Theorem 2 and Corollary 3](https://github.com/Horizonfocus/recht-re-m4/blob/4982457e69fa06d47fd0da4cc7278977f7316b86/paper/recht-re-m4.pdf) gives exact degree-four certificates at $n=4,5,6,7$ with sharper lower constants. The real result for all $n\ge4$ follows with [Zhong, Theorem 1.2](https://arxiv.org/pdf/2610.04874v1#page=3) for $n\ge8$. [Eriksson’s Theorem 1.1](https://airr.science/papers/ARR-2026-00KMYD0W1K9MWAVD/) gives both signs under the sufficient condition $n\ge\csc^2(\pi/(2m))$, including $(n,m)=(7,4)$ and $(11,5)$.
 
 [Eren Ercan, Theorem 1.4(ii) and §7](https://hexagonmath.org/pdf/2612.08401v1) gives real lower violations in dimension $n$, including $(n,m)=(5,5),(6,6),(7,6)$. At $(7,6)$ that construction uses dimension seven. The present lower witness uses six. At $(6,6)$ our witness violates the upper bound. In [Eriksson’s octahedral Lean source](https://github.com/lluiseriksson/recht-re-upper-threshold-m6-bargmann-galois-fourier/blob/a1158dd9f8f29f12bc820f164b0fc48e5445b8b8/lean/RechtReUpperThreshold.lean), `real_oct_witness_complete` checks integer matrix properties and `oct_dp_bridge_and_exact_720` checks the ordered sum over 720 tuples. Those checks are ingredients of the real upper counterexample. Our declaration quantifies over real matrices and a real vector.
 
-The [HABAI182 Lean project](https://github.com/HABAI182/recht-re-m4/tree/36cd145e87dd2099d10a62d882464832fb299ac5/AutoMath) includes `target_proof` declarations for `RechtRe4`, `RechtRe5`, `RechtRe5Upper` and `RechtRe6`. For positive dimensions these concern complex matrices. Under the sum bound here, the mean is a positive contraction. Reversing each word shows that the distinct-word average is Hermitian, so the operator norm bounds give both signs. The degree-five upper result at five matrices supplies the remaining upper endpoint. At length six the project gives upper failure at six matrices for complex dimension at least three and lower failure at seven for complex dimension at least seven. The latter statement leaves open the real dimension-six witness checked here. We inspected the source without independently rebuilding it.
+The [HABAI182 Lean project](https://github.com/HABAI182/recht-re-m4/tree/36cd145e87dd2099d10a62d882464832fb299ac5/AutoMath) includes `target_proof` declarations for `RechtRe4`, `RechtRe5`, `RechtRe5Upper` and `RechtRe6`. For positive dimensions these concern complex matrices. Under the sum bound here, the mean is a positive contraction. Reversing each word shows that the distinct-word average is Hermitian, so the operator norm bounds give both signs. The degree-five upper result at five matrices supplies the remaining upper endpoint. At length six the project gives upper failure at six matrices for complex dimension at least three and lower failure at seven for complex dimension at least seven. The latter statement does not imply the real dimension-six witness here. The degree-six proofs here adapt He's certificates and part of the Lean code. The links to other upstream theorems describe their stated scope.
 
 **Author:** Lance Skarada  
 **Formalization.** [Statement](Challenge.lean) and [Lean proof](Solution.lean). See the [verification notes](README.md) for version details.
@@ -24,7 +24,7 @@ The [HABAI182 Lean project](https://github.com/HABAI182/recht-re-m4/tree/36cd145
 Given integers $n \ge m \ge 1$, a dimension $d \ge 1$, and positive semidefinite (PSD) matrices $A_1, \dots, A_n \in \mathbb{k}^{d \times d}$ ($\mathbb{k} \in \{\mathbb{R}, \mathbb{C}\}$) with average $\bar{A} := \frac{1}{n} \sum_{i=1}^n A_i \preceq I_d$, define the without-replacement $m$-fold product sum and its normalized average:
 $$W_{n,m}(A) := \sum_{\substack{1 \le j_1, \dots, j_m \le n \\ \text{distinct}}} A_{j_1} \cdots A_{j_m}, \qquad S_{n,m}(A) := \frac{(n-m)!}{n!} W_{n,m}(A).$$
 
-Because reversing $(j_1, \dots, j_m) \mapsto (j_m, \dots, j_1)$ conjugates each product, $W_{n,m}(A)$ and $S_{n,m}(A)$ are Hermitian whenever every $A_i$ is Hermitian. Recht and Ré (COLT 2012) conjectured $\lVert S_{n,m}(A) \rVert_{\mathrm{op}} \le 1$, equivalently $-I_d \preceq S_{n,m}(A) \preceq I_d$.
+Because reversing $(j_1, \dots, j_m) \mapsto (j_m, \dots, j_1)$ takes the adjoint of each product, $W_{n,m}(A)$ and $S_{n,m}(A)$ are Hermitian whenever every $A_i$ is Hermitian. Recht and Ré (COLT 2012) conjectured $\lVert S_{n,m}(A) \rVert_{\mathrm{op}} \le 1$, equivalently $-I_d \preceq S_{n,m}(A) \preceq I_d$.
 
 Define the exact two-sided and upper-side validity thresholds at degree $m$:
 - $n^*(m)$: smallest $n_0 \ge m$ such that $-I_d \preceq S_{n,m}(A) \preceq I_d$ holds for all $n \ge n_0$, all $d \ge 1$, and all PSD $A_1, \dots, A_n$ with $\bar{A} \preceq I_d$.
@@ -32,7 +32,7 @@ Define the exact two-sided and upper-side validity thresholds at degree $m$:
 
 ### Scope of the formal results
 
-The comparison at the start describes overlapping claims. The first three degrees are outside this development. The formal statements below cover degrees four and five and two signed violations at degree six. Neither degree-six witness establishes a sufficient threshold.
+The Lean statements cover both signs at degrees four, five and six. The degree-six upper bound and lower bound use distinct starting values. Earlier and higher degrees are outside this development.
 
 ## 2. Main Theorems
 
@@ -52,7 +52,12 @@ For $M \in \mathbb{k}^{d \times d}$ and $v \in \mathbb{k}^d$, write $q(M, v) := 
    Hence $n^*(6) \ge 8$.
 6. **Theorem 3b (`recht_re_deg6_n6_upper_counterexample`):** There exist $6 \times 6$ real symmetric PSD matrices $A_1, \dots, A_6$ with $\sum_{i=1}^6 A_i \preceq 6 I_6$ and $v \in \mathbb{R}^6$ achieving
    $$\frac{q(W_{6,6}(A), v)}{6!\, q(I_6, v)} = \frac{183988692084568179504922242025351}{180255428014451040842367481528320} \approx 1.02071097 > 1.$$
-   Together with the degree-four and degree-five results, this separates the upper-side behavior at degree six from those two degrees.
+7. **Theorem 3c (`recht_re_m6_upper`).** Under the hypotheses of §1, at $m=6$ the upper bound holds for $n\ge7$.
+   $$q(W_{n,6}(A),v) \le (n)_6 q(I_d,v).$$
+8. **Theorem 3d (`recht_re_m6_lower`).** Under the same hypotheses at $m=6$ the lower bound holds for $n\ge8$.
+   $$-(n)_6 q(I_d,v) \le q(W_{n,6}(A),v).$$
+
+For the upper bound, Theorem 3b excludes every starting value at most six, and Theorem 3c supplies seven. For the lower bound, Theorem 3a excludes every starting value at most seven, and Theorem 3d supplies eight. Thus $n^*_+(6)=7$ and $n^*(6)=8$. The same real matrices and vectors give the same violations over the complex numbers. No lower failure at six is needed for this deduction.
 
 ---
 
@@ -149,8 +154,35 @@ X6 = [[ 1055,  2424,   3235], [ 2424, 18090,   5667], [  3235,   5667, 10199]]  
 
 ---
 
-## 5. Scope and provenance
+## 5. Degree-six certificates
 
-The six Lean statements do not settle the full degree-six threshold. The related working papers and the signs of the witnesses are discussed above.
-The project makes no claim about an asymptotic classification of thresholds.
-Lance Skarada directed problem selection, specification and review. Google Antigravity and Gemini assisted with numerical exploration, rational certificate extraction and Lean formalization. The [verification notes](README.md#verification) identify the snapshot covered by the historical checks.
+### Signed identity
+
+This proof adapts [Bailian He's Lean core](https://github.com/HABAI182/recht-re-m4/tree/36cd145e87dd2099d10a62d882464832fb299ac5/AutoMath/RechtReL7Core) and his [upper](https://github.com/HABAI182/recht-re-m4/blob/36cd145e87dd2099d10a62d882464832fb299ac5/workspace/m6_uniform_cert_U.json) and [lower](https://github.com/HABAI182/recht-re-m4/blob/36cd145e87dd2099d10a62d882464832fb299ac5/workspace/m6_uniform_cert_L.json) certificates. The adapted files carry the MIT notice, copyright 2026 Bailian He. See also [Eriksson's degree-six theorem](https://airr.science/papers/ARR-2026-361KBXV4HJ99VSD5/versions/v1/) and the [anonymous balanced-family argument](https://github.com/ipitchford/exact-low-length-recht-re-inequalities/tree/v1.0.0-candidate), which supplies the upper bound at multiples of seven and the lower bound at multiples of eight.
+
+Take $(n_0,\sigma)=(7,-1)$ for the upper bound and $(8,+1)$ for the lower. Let $s=n-n_0\ge0$, $N=(n)_6$, $B_i=A_i/n$ for $1\le i\le n$ and $B_0=I-\sum_{i=1}^n B_i$. The hypotheses imply that every $B_i$, including $B_0$, is positive semidefinite. For words $u,v$ of length at most three in the positive indices, write $u(B)$ and $v(B)$ for the corresponding ordered products. The empty product is $I$. The two signed data sets give polynomial kernels $K_i$ and polynomials $Q,R$ satisfying
+$$
+\sum_{i=0}^n \sum_{u,v} K_i(u,v)\,u(B)^* B_i v(B)
+ = QI + R W_{n,6}(B),\qquad Q>0,\qquad R N=\sigma Qn^6.
+$$
+Here $K_0$ uses the unmarked table and $K_i$ for $i>0$ uses the marked table with $i$ distinguished. Since $W_{n,6}(B)=W_{n,6}(A)/n^6$, the right side equals $Q(I+\sigma S_{n,6}(A))$.
+
+To verify the identity, substitute $B_0=I-\sum_i B_i$ in the unmarked term and use that adjoint reverses a word. A concrete output word fixes the letters on each side of a split, including the middle letter when present. Relabeling ordinary letters in order of first appearance reduces coefficient comparison to the 1,156 equality patterns of lengths zero through seven. The [word identity](RechtReAMGM/DegreeSix/Core/Identity.lean) converts these checks back to the sum over concrete words.
+
+### Positivity
+
+The [certificate theorem](RechtReAMGM/DegreeSix/Core/Certificate.lean) uses two feature decompositions, one for each kind of kernel. The decompositions express the weighted sesquilinear forms as sums of nonnegative forms divided by positive denominators. Each feature family contributes a Gram form with a positive semidefinite coefficient matrix. The proof checks the coefficient identities on 381 unmarked and 1,519 marked word pairs. The [slice lemmas](RechtReAMGM/DegreeSix/SlicesSound.lean) concatenate the checked portions of each list and check that its remaining tail is empty.
+
+Each sign has seven unmarked and seven marked families. In the ordinary case, the coefficient matrices of the family polynomial in $s$ are positive semidefinite. A triangular change of basis gives a symmetric diagonally dominant matrix with nonnegative diagonal, and the diagonal of the change of basis is positive. This certifies positivity before the change of basis. Nonnegative powers of $s$ then give positivity for all $n\ge n_0$.
+
+On the upper side, one marked family has a kernel vector with first coordinate $(s+7)^3>0$. Subtracting a multiple of this vector eliminates the first coordinate of any test vector without changing the quadratic form. The remaining principal minor has size 22. Its positivity is checked separately at $s=0$ and by the coefficients in $s-1$ at every integer $s\ge1$. On the lower side all fourteen families use direct coefficient checks.
+
+### Exact arithmetic and transfer
+
+The [polynomial evaluator](RechtReAMGM/DegreeSix/KroneckerSound.lean) carries both the value at $b=2^{128}$ and a bound on the sum of absolute coefficients. If two values agree and the bounds sum to less than $b$, the difference of the constant terms is a multiple of $b$ of absolute value less than $b$. It vanishes. Dividing the remaining polynomial by the variable and repeating proves coefficient equality up to trailing zeros. For matrix congruences the [balanced decoder](RechtReAMGM/DegreeSix/BalancedSound.lean) uses centered remainders modulo $b$ and the verified bound $b/2$ on entry magnitudes. The [dominance test](RechtReAMGM/DegreeSix/CompactSDDSound.lean) proves the required integer inequalities from these decoded rows.
+
+Thus $I+\sigma S_{n,6}(A)$ is positive semidefinite over the complex numbers. The [upper](RechtReAMGM/DegreeSix/Upper/Transfer.lean) and [lower](RechtReAMGM/DegreeSix/Lower/Transfer.lean) transfer lemmas apply the entrywise complex embedding to the inputs and the slack. This preserves Gram factorizations, ordered products and the real part of quadratic forms. Multiplying by $N>0$ gives precisely the two inequalities in §2, also in dimension zero. The [upper assembly](RechtReAMGM/DegreeSix/Upper/Proof.lean) and [lower assembly](RechtReAMGM/DegreeSix/Lower/Proof.lean) discharge the concrete certificate hypotheses inside Lean.
+
+## 6. Scope and provenance
+
+The exported results concern degrees four, five and six only. The [earlier package](https://github.com/lskarada/math-proofs/tree/b3d6efce0ddc09d79d05053c76ac756a2fc50308/results/recht-re-amgm) contains the first six statements. This revision integrates the two degree-six bounds using the same ordered sum and quadratic form. Lance Skarada directed problem selection, specification and review. Google Antigravity and Gemini assisted with the earlier exploration, certificate extraction and Lean formalization. OpenAI Codex assisted with the degree-six adaptation, verification code, integration and exposition.

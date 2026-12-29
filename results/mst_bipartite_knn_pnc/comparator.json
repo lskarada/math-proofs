@@ -10,7 +10,14 @@
     "BipartiteMST.theorem4_disjoint_pnc_n2",
     "BipartiteMST.theorem4_adjacent_pnc",
     "BipartiteMST.theorem4_disjoint_pnc_ge17",
-    "BipartiteMST.theorem4_pnc_ge17"
+    "BipartiteMST.theorem4_pnc_ge17",
+    "BipartiteMST.theorem4_disjoint_pnc_3_16",
+    "BipartiteMST.theorem4_pnc",
+    "BipartiteMST.theorem4_kruskal",
+    "BipartiteMST.theorem4_iid_mst",
+    "BipartiteMST.theorem2_iid_sampling",
+    "BipartiteMST.theorem3_conditioning",
+    "BipartiteMST.theorem1_iid_moments"
   ],
   "definition_names": [
     "BipartiteMST.BipState",
@@ -49,7 +56,17 @@
     "BipartiteMST.probK2n",
     "BipartiteMST.pi",
     "BipartiteMST.percSum",
-    "BipartiteMST.N1"
+    "BipartiteMST.N1",
+    "BipartiteMST.rankDraw",
+    "BipartiteMST.kruskalMarg",
+    "BipartiteMST.kruskalJoint",
+    "BipartiteMST.spanningTree",
+    "BipartiteMST.isMinimumTree",
+    "BipartiteMST.twoRowCell",
+    "BipartiteMST.linked",
+    "BipartiteMST.coreParts",
+    "BipartiteMST.edgeMass",
+    "BipartiteMST.rectParts"
   ],
   "permitted_axioms": [
     "propext",

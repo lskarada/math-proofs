@@ -235,4 +235,73 @@ theorem target_not_trivial :
   ⟨⟨neg_one_mem_unitaryGroup, neg_one_not_isBlockBistochastic2⟩,
     ⟨swap02, swap02_mem_unitaryGroup, swap02_not_isBlockDiag2⟩⟩
 
+theorem one_leading_block (r s : Fin 2) :
+    (1 : Matrix (Fin 6) (Fin 6) ℂ) (blockIdx 0 r) (blockIdx 0 s) =
+      (1 : Matrix (Fin 2) (Fin 2) ℂ) r s := by
+  simp [Matrix.one_apply, blockIdx_eq_iff]
+
+/-- Known positive case 1: `U = 1` admits the normalized DXZ decomposition `1 = 1 * 1 * 1`. -/
+theorem sanity_normalized_one :
+    ∃ D X Z : Matrix (Fin 6) (Fin 6) ℂ,
+      D ∈ Matrix.unitaryGroup (Fin 6) ℂ ∧
+      X ∈ Matrix.unitaryGroup (Fin 6) ℂ ∧
+      Z ∈ Matrix.unitaryGroup (Fin 6) ℂ ∧
+      IsBlockDiag2 D ∧
+      IsBlockDiag2 Z ∧
+      IsBlockBistochastic2 X ∧
+      (∀ r s : Fin 2,
+        Z (blockIdx 0 r) (blockIdx 0 s) = (1 : Matrix (Fin 2) (Fin 2) ℂ) r s) ∧
+      (1 : Matrix (Fin 6) (Fin 6) ℂ) = D * X * Z :=
+  ⟨1, 1, 1, one_mem _, one_mem _, one_mem _, isBlockDiag2_one, isBlockDiag2_one,
+    isBlockBistochastic2_one, one_leading_block, by simp⟩
+
+/-- Known positive case 2a: the non-block-diagonal block-cyclic shift `0 → 1 → 2 → 0`
+admits the normalized DXZ decomposition `blockShift = 1 * blockShift * 1`. -/
+theorem sanity_normalized_blockShift :
+    ∃ D X Z : Matrix (Fin 6) (Fin 6) ℂ,
+      D ∈ Matrix.unitaryGroup (Fin 6) ℂ ∧
+      X ∈ Matrix.unitaryGroup (Fin 6) ℂ ∧
+      Z ∈ Matrix.unitaryGroup (Fin 6) ℂ ∧
+      IsBlockDiag2 D ∧
+      IsBlockDiag2 Z ∧
+      IsBlockBistochastic2 X ∧
+      (∀ r s : Fin 2,
+        Z (blockIdx 0 r) (blockIdx 0 s) = (1 : Matrix (Fin 2) (Fin 2) ℂ) r s) ∧
+      blockShift = D * X * Z :=
+  ⟨1, blockShift, 1, one_mem _, blockShift_mem_unitaryGroup, one_mem _,
+    isBlockDiag2_one, isBlockDiag2_one, blockShift_isBlockBistochastic2, one_leading_block, by simp⟩
+
+/-- Known positive case 2b: the non-bistochastic unitary `-1` admits `-1 = (-1) * 1 * 1`. -/
+theorem sanity_normalized_neg_one :
+    ∃ D X Z : Matrix (Fin 6) (Fin 6) ℂ,
+      D ∈ Matrix.unitaryGroup (Fin 6) ℂ ∧
+      X ∈ Matrix.unitaryGroup (Fin 6) ℂ ∧
+      Z ∈ Matrix.unitaryGroup (Fin 6) ℂ ∧
+      IsBlockDiag2 D ∧
+      IsBlockDiag2 Z ∧
+      IsBlockBistochastic2 X ∧
+      (∀ r s : Fin 2,
+        Z (blockIdx 0 r) (blockIdx 0 s) = (1 : Matrix (Fin 2) (Fin 2) ℂ) r s) ∧
+      (-1 : Matrix (Fin 6) (Fin 6) ℂ) = D * X * Z :=
+  ⟨-1, 1, 1, neg_one_mem_unitaryGroup, one_mem _, one_mem _,
+    neg_one_isBlockDiag2, isBlockDiag2_one, isBlockBistochastic2_one, one_leading_block, by simp⟩
+
+/-- Dropping the input unitarity hypothesis fails already for the zero matrix. -/
+theorem normalized_target_not_trivial :
+    ¬ ∃ D X Z : Matrix (Fin 6) (Fin 6) ℂ,
+      D ∈ Matrix.unitaryGroup (Fin 6) ℂ ∧
+      X ∈ Matrix.unitaryGroup (Fin 6) ℂ ∧
+      Z ∈ Matrix.unitaryGroup (Fin 6) ℂ ∧
+      IsBlockDiag2 D ∧
+      IsBlockDiag2 Z ∧
+      IsBlockBistochastic2 X ∧
+      (∀ r s : Fin 2,
+        Z (blockIdx 0 r) (blockIdx 0 s) = (1 : Matrix (Fin 2) (Fin 2) ℂ) r s) ∧
+      (0 : Matrix (Fin 6) (Fin 6) ℂ) = D * X * Z := by
+  rintro ⟨D, X, Z, hD, hX, hZ, _, _, _, _, h⟩
+  have hU : D * X * Z ∈ Matrix.unitaryGroup (Fin 6) ℂ := mul_mem (mul_mem hD hX) hZ
+  rw [← h, Matrix.mem_unitaryGroup_iff] at hU
+  have h00 := congrFun (congrFun hU 0) 0
+  simp at h00
+
 end DxzUnitaryDecomp63

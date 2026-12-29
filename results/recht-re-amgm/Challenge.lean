@@ -69,12 +69,30 @@ theorem recht_re_deg6_n7_counterexample :
       qForm (distinctWordSum 6 A) v < -(Nat.descFactorial 7 6 : ℝ) * qForm 1 v := by
   sorry
 
-/-- Theorem 3b (Degree m = 6 First Upper Failure: Real Symmetric 6×6 (6, 6) Upper CE). -/
+/-- Theorem 3b (Degree m = 6 Upper Failure: Real Symmetric 6×6 (6, 6) Upper CE). -/
 theorem recht_re_deg6_n6_upper_counterexample :
     ∃ (A : Fin 6 → Matrix (Fin 6) (Fin 6) ℝ) (v : Fin 6 → ℝ),
       (∀ i, (A i).PosSemidef) ∧
       ((6 : ℝ) • (1 : Matrix (Fin 6) (Fin 6) ℝ) - ∑ i, A i).PosSemidef ∧
       (Nat.descFactorial 6 6 : ℝ) * qForm 1 v < qForm (distinctWordSum 6 A) v := by
+  sorry
+
+/-- Upper inequality for ordered products of length six when `n ≥ 7`. -/
+theorem recht_re_m6_upper {d n : ℕ} {𝕜 : Type*} [RCLike 𝕜] (hn : 7 ≤ n)
+    (A : Fin n → Matrix (Fin d) (Fin d) 𝕜)
+    (hA : ∀ i, (A i).PosSemidef)
+    (hsum : ((n : 𝕜) • (1 : Matrix (Fin d) (Fin d) 𝕜) - ∑ i, A i).PosSemidef) :
+    ∀ v : Fin d → 𝕜,
+      qForm (distinctWordSum 6 A) v ≤ (Nat.descFactorial n 6 : ℝ) * qForm 1 v := by
+  sorry
+
+/-- Degree-six lower bound for every family of size at least eight. -/
+theorem recht_re_m6_lower {d n : ℕ} {𝕜 : Type*} [RCLike 𝕜] (hn : 8 ≤ n)
+    (A : Fin n → Matrix (Fin d) (Fin d) 𝕜)
+    (hA : ∀ i, (A i).PosSemidef)
+    (hsum : ((n : 𝕜) • (1 : Matrix (Fin d) (Fin d) 𝕜) - ∑ i, A i).PosSemidef) :
+    ∀ v : Fin d → 𝕜,
+      -(Nat.descFactorial n 6 : ℝ) * qForm 1 v ≤ qForm (distinctWordSum 6 A) v := by
   sorry
 
 end RechtReAMGM

@@ -7,7 +7,9 @@
     "RechtReAMGM.recht_re_deg5_all_n_upper",
     "RechtReAMGM.recht_re_deg5_n5_counterexample",
     "RechtReAMGM.recht_re_deg6_n7_counterexample",
-    "RechtReAMGM.recht_re_deg6_n6_upper_counterexample"
+    "RechtReAMGM.recht_re_deg6_n6_upper_counterexample",
+    "RechtReAMGM.recht_re_m6_upper",
+    "RechtReAMGM.recht_re_m6_lower"
   ],
   "definition_names": [
     "RechtReAMGM.distinctWordSum",

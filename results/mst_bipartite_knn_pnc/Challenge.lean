@@ -5,6 +5,10 @@ public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 public import Mathlib.Data.Fintype.BigOperators
 
+public import Mathlib.MeasureTheory.Constructions.Pi
+public import Mathlib.MeasureTheory.Measure.Real
+public import Mathlib.MeasureTheory.Measure.Typeclasses.NoAtoms
+
 @[expose] public section
 
 open Real MeasureTheory Set
@@ -261,6 +265,32 @@ def percSum (q : ℝ) {m : ℕ} (S : BipState m m) : ℝ :=
 def N1 {m n : ℕ} (S : BipState m n) : ℕ :=
   (Finset.univ.filter (fun i : Fin S.k => s S i = 1)).card
 
+open scoped Classical
+
+/-- Expected terminal statistic after t uniform draws from the remaining edge pool. -/
+noncomputable def rankDraw (n : ℕ) (F : (Fin n × Fin n → ℝ) → ℝ) :
+    ℕ → Finset (Fin n × Fin n) → (Fin n ⊕ Fin n → Fin n ⊕ Fin n → Prop) →
+    (Fin n × Fin n → ℝ) → ℝ
+  | 0, _, _, x => F x
+  | t + 1, P, C, x =>
+    (1 / (P.card : ℝ)) * ∑ e ∈ P,
+      let a : Fin n ⊕ Fin n := .inl e.1
+      let b : Fin n ⊕ Fin n := .inr e.2
+      if C a b then rankDraw n F t (P.erase e) C x
+      else rankDraw n F t (P.erase e)
+        (fun u v => C u v ∨ C u a ∧ C v b ∨ C u b ∧ C v a)
+        (fun f => x f + if f = e then 1 else 0)
+
+/-- Expected indicator of a specified edge in random-order Kruskal. -/
+noncomputable def kruskalMarg (n : ℕ) (e : Fin n × Fin n) : ℝ :=
+  rankDraw n (fun x => x e) (Finset.univ : Finset (Fin n × Fin n)).card
+    Finset.univ Eq (fun _ => 0)
+
+/-- Expected product of the two indicators, using the very same draw sequence. -/
+noncomputable def kruskalJoint (n : ℕ) (e f : Fin n × Fin n) : ℝ :=
+  rankDraw n (fun x => x e * x f) (Finset.univ : Finset (Fin n × Fin n)).card
+    Finset.univ Eq (fun _ => 0)
+
 theorem theorem1 (m n : ℕ) (hm : 2 ≤ m) (hn : 2 ≤ n) :
     let hm1 : 1 ≤ m := Nat.le_of_succ_le hm
     let hn1 : 1 ≤ n := Nat.le_of_succ_le hn
@@ -328,6 +358,124 @@ theorem theorem4_disjoint_pnc_ge17 (n : ℕ) (hn : 17 ≤ n) :
 
 theorem theorem4_pnc_ge17 (n : ℕ) (hn : 17 ≤ n) :
     pAdj n < (p0 n n) ^ 2 ∧ pDisj n < (p0 n n) ^ 2 := by
+  sorry
+
+theorem theorem4_disjoint_pnc_3_16 (n : ℕ) (hl : 3 ≤ n) (hu : n ≤ 16) :
+    pDisj n < (p0 n n) ^ 2 := by
+  sorry
+
+theorem theorem4_pnc (n : ℕ) (hn : 2 ≤ n) :
+    pAdj n < (p0 n n) ^ 2 ∧ pDisj n < (p0 n n) ^ 2 := by
+  sorry
+
+theorem theorem4_kruskal (n : ℕ) (hn : 2 ≤ n) (e f : Fin n × Fin n) (h : e ≠ f) :
+    kruskalMarg n e = p0 n n ∧ kruskalMarg n f = p0 n n ∧
+    kruskalJoint n e f = (if e.1 = f.1 ∨ e.2 = f.2 then pAdj n else pDisj n) ∧
+    kruskalJoint n e f < kruskalMarg n e * kruskalMarg n f := by
+  sorry
+
+/-- A spanning tree has one fewer edge than vertices and connects every nontrivial cut. -/
+def spanningTree {A B : Type} [Fintype A] [Fintype B] (T : Finset (A × B)) : Prop :=
+  T.card + 1 = Fintype.card A + Fintype.card B ∧
+  ∀ c : A ⊕ B → Prop, (∀ e ∈ T, (c (.inl e.1) ↔ c (.inr e.2))) → ∀ a b, c a ↔ c b
+
+/-- Minimum total weight among all spanning trees, allowing ties. -/
+def isMinimumTree {A B : Type} [Fintype A] [Fintype B] (w : A × B → ℝ)
+    (T : Finset (A × B)) : Prop :=
+  spanningTree T ∧ ∀ S, spanningTree S → (∑ e ∈ T, w e) ≤ ∑ e ∈ S, w e
+
+/-- The random minimum spanning tree with independent atomless edge weights. -/
+theorem theorem4_iid_mst (n : ℕ) (hn : 2 ≤ n) (μ : Measure ℝ)
+    [IsProbabilityMeasure μ] [NoAtoms μ] (e f : Fin n × Fin n) (hne : e ≠ f) :
+    let law := Measure.pi (fun _ : Fin n × Fin n => μ)
+    let p := fun g => law.real {w | ∃ T, isMinimumTree w T ∧ g ∈ T}
+    (∀ᵐ w ∂law, ∃! T, isMinimumTree w T) ∧
+    p e = (2 * (n : ℝ) - 1) / (n : ℝ) ^ 2 ∧
+    p f = (2 * (n : ℝ) - 1) / (n : ℝ) ^ 2 ∧
+    law.real {w | ∃ T, isMinimumTree w T ∧ e ∈ T ∧ f ∈ T} < p e * p f := by
+  sorry
+
+/-- Strict ordering cell, including the cheaper side even in the doubled column. -/
+def twoRowCell {n : ℕ} (ω : Fin n × (Fin n → Bool)) (w : Bool × Fin n → ℝ) : Prop :=
+  Function.Injective w ∧
+  (∀ j, w (ω.2 j, j) < w (!ω.2 j, j)) ∧
+  ∀ k, k ≠ ω.1 → max (w (true, ω.1)) (w (false, ω.1)) < max (w (true, k)) (w (false, k))
+
+theorem theorem2_iid_sampling (n : ℕ) (hn : 2 ≤ n) (μ : Measure ℝ)
+    [IsProbabilityMeasure μ] [NoAtoms μ] :
+    let law := Measure.pi (fun _ : Bool × Fin n => μ)
+    (∀ ω : Fin n × (Fin n → Bool),
+      law.real {w | twoRowCell ω w} = 1 / ((n : ℝ) * 2 ^ n)) ∧
+    (∀ᵐ w ∂law, ∃! ω : Fin n × (Fin n → Bool), twoRowCell ω w) ∧
+    ∀ w ω, twoRowCell (n := n) ω w →
+      (∃! T, isMinimumTree w T) ∧
+      ∀ T, isMinimumTree w T → ∀ b j, (b, j) ∈ T ↔ ω.1 = j ∨ ω.2 j = b := by
+  sorry
+
+/-- Two vertices are connected exactly when no cut stable on the open edges separates them. -/
+def linked {A B : Type} (w : A × B → Bool) (x y : A ⊕ B) : Prop :=
+  ∀ c : A ⊕ B → Prop, (∀ i j, w (i, j) = true → (c (.inl i) ↔ c (.inr j))) → (c x ↔ c y)
+
+open scoped Classical
+
+/-- The distinct vertex sets of the connected components, including isolated vertices. -/
+noncomputable def coreParts {m : ℕ} (w : Fin m × Fin m → Bool) :
+    Finset (Finset (Fin m ⊕ Fin m)) :=
+  Finset.univ.image fun v => Finset.univ.filter (linked w v)
+
+/-- Product mass of a Boolean edge assignment. -/
+noncomputable def edgeMass {E : Type} [Fintype E] (p : ℝ) (w : E → Bool) : ℝ :=
+  ∏ e, if w e then p else 1 - p
+
+theorem theorem3_conditioning (m : ℕ) (hm : 1 ≤ m) (x : Fin m)
+    (p : ℝ) (hp : 0 < p) (hp' : p < 1) :
+    let q := 1 - p
+    let D := ∑ w : Option (Fin m) × Option (Fin m) → Bool, edgeMass p w *
+      ((if linked w (.inl none) (.inr none) then (1 : ℝ) else 0) -
+       (if linked w (.inl none) (.inl (some x)) then (1 : ℝ) else 0))
+    let a := fun C : Finset (Fin m ⊕ Fin m) =>
+      (Finset.univ.filter fun i : Fin m => Sum.inl i ∈ C).card
+    let b := fun C : Finset (Fin m ⊕ Fin m) =>
+      (Finset.univ.filter fun j : Fin m => Sum.inr j ∈ C).card
+    D = q / (2 * (m : ℝ)) * ∑ H : Fin m × Fin m → Bool, edgeMass p H *
+      ∑ C ∈ coreParts H, ((a C : ℝ) - b C) * (q ^ b C - q ^ a C) *
+        ∏ F ∈ (coreParts H).erase C, (q ^ a F + q ^ b F - q ^ (a F + b F)) ∧
+    p * q ^ (2 * m) ≤ D ∧ 0 < D := by
+  sorry
+
+/-- The vertex sets of all components of a rectangular bipartite graph. -/
+noncomputable def rectParts {A B : Type} [Fintype A] [Fintype B] (w : A × B → Bool) :
+    Finset (Finset (A ⊕ B)) :=
+  Finset.univ.image fun x => Finset.univ.filter fun y =>
+    ∀ c : A ⊕ B → Prop, (∀ i j, w (i, j) = true → (c (.inl i) ↔ c (.inr j))) → (c x ↔ c y)
+
+theorem theorem1_iid_moments (m n : ℕ) (hm : 1 ≤ m) (hn : 1 ≤ n)
+    (μ : Measure ℝ) [IsProbabilityMeasure μ] [NoAtoms μ] :
+    let A := Option (Fin m)
+    let B := Option (Fin n)
+    let r := (m : ℝ) + 1
+    let s := (n : ℝ) + 1
+    let law := Measure.pi (fun _ : A × B => μ)
+    let d := fun (T : Finset (A × B)) (v : A ⊕ B) =>
+      ((T.filter fun e => Sum.inl e.1 = v ∨ Sum.inr e.2 = v).card : ℝ)
+    let Φ := fun T => r^2 * ∑ i, d T (.inl i) * (d T (.inl i) - 1) +
+      s^2 * ∑ j, d T (.inr j) * (d T (.inr j) - 1)
+    let flow := fun (f : (A × B → Bool) → ℝ) (t : ℝ) =>
+      ∑ w, (∏ e, if w e then 1 - Real.exp (-t) else Real.exp (-t)) * f w
+    let K := fun w : A × B → Bool => ((rectParts w).card : ℝ) - 1
+    let W := fun w : A × B → Bool => ∑ C ∈ rectParts w,
+      (s * (Finset.univ.filter fun i : A => Sum.inl i ∈ C).card -
+       r * (Finset.univ.filter fun j : B => Sum.inr j ∈ C).card) ^ 2
+    let L := ∫ t in Set.Ioi (0 : ℝ), flow K t
+    let I := ∫ t in Set.Ioi (0 : ℝ), flow W t
+    (∀ᵐ w ∂law, ∃! T, isMinimumTree w T) ∧
+    IntegrableOn (flow K) (Set.Ioi 0) ∧ IntegrableOn (flow W) (Set.Ioi 0) ∧
+    (∑ T, law.real {w | isMinimumTree w T} * Φ T) =
+      2 * (r+s)^2 * (r+s-1) - 2*r*s*(r+s)*L - 2*I ∧
+    ((∀ t : ℝ, 0 ≤ t → μ.real (Set.Iic t) = 1 - Real.exp (-t)) →
+      (∫⁻ w, ∑ T, if isMinimumTree w T then ∑ e ∈ T, ENNReal.ofReal (w e)
+        else 0 ∂law) = ENNReal.ofReal L) ∧
+    (m = n → I / s^2 ≤ 4 - 2/s - s/(2*s-1) ∧ (n = 1 → I / s^2 = 7/3)) := by
   sorry
 
 end BipartiteMST

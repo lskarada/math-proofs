@@ -3,7 +3,7 @@ version: "v0.4"
 project:
   name: "Sharp Degree Thresholds and Counterexamples for the Recht-Re Noncommutative AM-GM Conjecture"
   description: >-
-    Six Lean results for positive semidefinite matrices summing to at most n times the identity. The ordered distinct-word average satisfies both degree-four bounds for n >= 4, the degree-five upper bound for n >= 5 and both degree-five bounds for n >= 6 over the reals and complexes. Real witnesses violate the lower bound at (n,m) = (5,5) and (7,6), and the upper bound at (6,6). The low-degree bounds overlap anonymous candidate 10.5281/zenodo.21709239 and working papers by Lluis Eriksson. No complete classification at degree six is formalized here.
+    Eight Lean results for real or complex positive semidefinite matrices with sum at most nI. The products have distinct indices. At degree four both bounds hold for n >= 4. At degree five the upper bound holds for n >= 5 and the lower for n >= 6. At degree six the upper bound holds for n >= 7 and the lower bound holds for n >= 8 using Bailian He's MIT-licensed certificates. Real witnesses violate the lower bound at (n,m) = (5,5) and (7,6), and the upper bound at (6,6).
   authors:
     - "Lance Skarada"
   responsible_maintainers:
@@ -91,10 +91,20 @@ sources:
     relationship: "background"
     id: "https://hexagonmath.org/pdf/2612.08401v1"
     note: "Theorem 1.4 gives lower failures in dimension n. The local lower witness for seven matrices has dimension six."
+  - title: "Uniform degree-six certificates and signed positivity argument for the Recht–Ré inequality"
+    authors:
+      - "Bailian He"
+    type: "other"
+    relationship: "adapts"
+    id: "https://github.com/HABAI182/recht-re-m4/tree/36cd145e87dd2099d10a62d882464832fb299ac5/workspace"
+    note: "The upper and lower certificates m6_uniform_cert_U.json and m6_uniform_cert_L.json and the argument in m6_referee_r1_report.md. MIT license."
 related_formalizations:
+  - id: "https://github.com/lskarada/math-proofs/tree/b3d6efce0ddc09d79d05053c76ac756a2fc50308/results/recht-re-amgm"
+    relationship: "builds-on"
+    note: "Six earlier statements, including the three counterexamples. This revision adds the uniform degree-six bounds."
   - id: "https://github.com/lskarada/math-proofs/tree/4a53e66212feefc057ff83d08800131592354c10/results/recht-re-amgm"
     relationship: "builds-on"
-    note: "This revision retains the exported statements and proofs from the pinned project and clarifies their scope and attribution."
+    note: "Earlier version of the low-degree bounds and three counterexamples."
   - id: "https://github.com/JD-Jones-ASES/rr-exact/blob/141bddb9f263aa99c0c6a8be4af469389d2afca2/RRExact/Canonical.lean"
     relationship: "other"
     note: "Earlier signed diagonal lower counterexample at five matrices and length five. See README for the normalization."
@@ -102,8 +112,8 @@ related_formalizations:
     relationship: "other"
     note: "The stated sine bound includes an overlapping degree-four case. See README for the hypotheses."
   - id: "https://github.com/HABAI182/recht-re-m4/tree/36cd145e87dd2099d10a62d882464832fb299ac5/AutoMath"
-    relationship: "other"
-    note: "Complex low-degree thresholds and sign-specific degree-six failures. The lower failure at seven matrices assumes dimension at least seven. Our lower witness is real of dimension six."
+    relationship: "builds-on"
+    note: "This project adapts Bailian He's MIT-licensed core and degree-six certificate data. It verifies the bounds using exact integer compression and transports both signs to the common ordered-word quadratic forms. The upstream lower failure at seven assumes dimension at least seven. Our real lower witness uses dimension six."
   - id: "https://github.com/lluiseriksson/recht-re-upper-threshold-m6-bargmann-galois-fourier/blob/a1158dd9f8f29f12bc820f164b0fc48e5445b8b8/lean/RechtReUpperThreshold.lean"
     relationship: "other"
     note: "Integer witness identities and an exact ordered sum for the octahedral upper violation at length six."
@@ -117,6 +127,6 @@ automation:
       framework: "OpenAI Codex"
       models:
         - "GPT"
-      note: "Manuscript and source comparisons, release preparation and local verification."
+      note: "Degree-six certificate adaptation and verification, Lean integration and manuscript preparation."
 review:
-  status: "The original author reports local checks of the earlier version. For this revision, verify the exact statements and solution with the supplied comparator configuration on Lean v4.36.0."
+  status: "All eight exported declarations and their proofs compiled locally with Lean v4.36.0. The comparator configuration lists the statements to check against the standalone specification."

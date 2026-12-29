@@ -1,18 +1,29 @@
 # All-$n$ Pairwise Negative Correlation for the Random Minimum Spanning Tree of $K_{n,n}$ and Exact Bipartite Coalescent Identities
 
 **Author:** Lance Skarada  
-[Lean specification](Challenge.lean) (333 lines) · [Solution](Solution.lean) · Lean 4.36.0
+[Lean specification](Challenge.lean) · [Solution](Solution.lean) · Lean 4.36.0
 
-This is a partial Lean formalization of strict pairwise negative correlation for the random minimum spanning tree of $K_{n,n}$ with i.i.d. atomless weights. The paper treats all $n\ge 2$. The proof in Lean works in the finite coalescent model. It covers all adjacent pairs and disjoint pairs for $n=2$ and $n\ge 17$. The bridge from Kruskal’s process, the random graph conditioning, the $K_{2,n}$ sampling law and the disjoint cases $3\le n\le 16$ are outside Lean. The appendix includes the integer interval verifier for the finite cases.
+Give the edges of $K_{n,n}$ independent real weights with a common atomless law. For all $n\ge 2$, Lean proves that the minimum spanning tree $T$ is almost surely unique and that any two distinct edges $e,f$ satisfy
+$$
+\mathbb P(e,f\in T)<\mathbb P(e\in T)\mathbb P(f\in T)
+=\left(\frac{2n-1}{n^2}\right)^2.
+$$
+Each marginal is $(2n-1)/n^2$. The weights induce a uniform random order. A cut exchange shows that Kruskal’s algorithm selects the minimizing tree. The proof computes the adjacent and disjoint joint probabilities from the finite coalescent.
 
-[Gupta, Problem 7.4](https://arxiv.org/pdf/2608.06816v1#page=18) asks several questions. This project addresses the balanced complete bipartite case of its opening question. [Tang and Zhang, Remark 1.2](https://arxiv.org/pdf/2605.01444v2#page=2) give the large-$n$ result for disjoint edges. [Scott Schubr, edition 4, §§9–10](https://research.luminaryoddities.org/LO-2026-0136/v/4) already states the all-$n$ balanced result in Theorem 9.1. Proposition 9.2 gives the balanced degree identity, the proof of Lemma 9.4 gives the conditional product formula used in (4) and Theorem 10.1(1) gives the $K_{2,n}$ covariances. Schubr credits the conditioning method of [van Hintum and Lammers](https://doi.org/10.1016/j.ejc.2018.10.002) in §9.3. In [edition 6, Proposition 10.4](https://research.luminaryoddities.org/LO-2026-0136/v/6), Schubr gives the row and column degree moments for $K_{m,n}$. Multiplying those formulas by $m^2$ and $n^2$, respectively, and adding them gives the rectangular skewed-imbalance identity used here. The large-$n$ disjoint argument uses a rational potential. No priority claim is made.
+The disjoint proof combines direct evaluation at $n=2$, an exact triangular table for $3\le n\le 16$ and a rational potential for $n\ge 17$. The C++ appendix checks the small cases independently of Lean.
 
-This revision documents [Lance Skarada’s existing Lean development](https://github.com/lskarada/math-proofs/tree/4a53e66212feefc057ff83d08800131592354c10/results/mst_bipartite_knn_pnc).
+Lean also proves the two-row sampling law for $K_{2,n}$ and the percolation identity (4) with its lower bound at each $0<p<1$. For rectangular graphs, Lean proves the degree identity (2) using integrals of independent percolation expectations. For rate-one exponential weights, these integrals give the expected tree length and expected integrated skewed imbalance. In the balanced case Lean proves the integrated imbalance bound $4-2/n-n/(2n-1)$ and equality $7/3$ at $n=2$.
+
+[Gupta, Problem 7.4](https://arxiv.org/pdf/2608.06816v1#page=18) asks several questions. This project addresses the balanced complete bipartite case of its opening question. [Tang and Zhang, Remark 1.2](https://arxiv.org/pdf/2605.01444v2#page=2) give the large-$n$ result for disjoint edges. [Scott Schubr, edition 4, §§9–10](https://research.luminaryoddities.org/LO-2026-0136/v/4) already states the all-$n$ balanced result in Theorem 9.1. Proposition 9.2 gives the balanced degree identity, the proof of Lemma 9.4 gives the conditional product formula used in (4) and Theorem 10.1(1) gives the $K_{2,n}$ covariances. Schubr credits the conditioning method of [van Hintum and Lammers](https://doi.org/10.1016/j.ejc.2018.10.002) in §9.3. In Proposition 10.4 of [edition 5](https://research.luminaryoddities.org/LO-2026-0136/v/5) and [edition 6](https://research.luminaryoddities.org/LO-2026-0136/v/6), Schubr gives the row and column degree moments for $K_{m,n}$. Multiplying those formulas by $m^2$ and $n^2$, respectively, and adding them gives the rectangular skewed-imbalance identity used here. No priority claim is made.
+
+[Babson et al., Appendix C.1](https://arxiv.org/pdf/2407.20226v1#page=35) give the uniform spanning tree law for generalized theta graphs with equal path lengths. Taking $n\ge 3$ paths of length two gives the uniform tree distribution on $K_{2,n}$. For $n=2$ the graph is a four-cycle and the same conclusion follows by symmetry. The sampling law here also records which edge is cheaper in the column where both are kept. The tree alone does not determine that bit.
+
+The [earlier Lean development by Lance Skarada](https://github.com/lskarada/math-proofs/tree/b3d6efce0ddc09d79d05053c76ac756a2fc50308/results/mst_bipartite_knn_pnc) gives the adjacent result and the two outer ranges for disjoint pairs. See also the [earlier standalone project](https://github.com/lskarada/bipartite-mst-pnc/tree/63238df4c2eb1aca33c3d9c502ce049c3cd8a08b). The weighted merges and degree increment also appear in Schubr’s §9.1. This revision proves the fourteen intervening cases and connects the coalescent calculation to the minimum spanning tree under the product law.
 
 
 ## Setup and Notation
 
-Let $K_{m,n} = (L \sqcup R, E)$ be the complete bipartite graph with parts $|L| = m \ge 2$ and $|R| = n \ge 2$, and assign i.i.d. continuous atomless edge weights $(W_e)_{e \in E}$. The common rank ordering is uniform, so the spanning tree law is independent of the weight distribution. All process times and length identities below use rate-one exponential weights. Let $T_{\min}$ denote the unique minimum spanning tree (MST) of $K_{m,n}$, and let $p_0 := \mathbb{P}(e \in T_{\min}) = \frac{m + n - 1}{mn}$ be the common edge inclusion probability.
+Let $K_{m,n} = (L \sqcup R, E)$ be the complete bipartite graph with parts $|L| = m \ge 2$ and $|R| = n \ge 2$, and assign i.i.d. real edge weights $(W_e)_{e \in E}$ with a common atomless law. The common rank ordering is uniform, so the spanning tree law is independent of the weight distribution. All process times and length identities below use rate-one exponential weights. Let $T_{\min}$ denote the almost surely unique minimum spanning tree (MST) of $K_{m,n}$, and let $p_0 := \mathbb{P}(e \in T_{\min}) = \frac{m + n - 1}{mn}$ be the common edge inclusion probability.
 
 Because the part-preserving group $S_m\times S_n$ acts transitively on edges and has three edge-pair orbits — adjacent pairs meeting at an $L$-vertex (probability $p_L$), adjacent pairs meeting at an $R$-vertex (probability $p_R$), and vertex-disjoint pairs (probability $p_{\mathrm{disj}}$) — pairwise negative correlation (p-NC) for $T_{\min}$ is the statement that $p_L < p_0^2$, $p_R < p_0^2$, and $p_{\mathrm{disj}} < p_0^2$. When $m = n$, $p_L = p_R =: p_{\mathrm{adj}}$ by part symmetry.
 
@@ -49,11 +60,13 @@ $$\mathbb{E}[\mathrm{Imb}_{n,n}^{\mathrm{bal}}] \le 4 - \frac{2}{n} - \frac{n}{2
 ### Theorem 4 (All-$n$ Strict Pairwise Negative Correlation for the Random MST of $K_{n,n}$)
 For every integer $n \ge 2$, the random minimum spanning tree of $K_{n,n}$ satisfies strict pairwise negative correlation:
 $$p_{\mathrm{adj}} < p_0^2 \qquad \text{and} \qquad p_{\mathrm{disj}} < p_0^2.$$
-The isolated-vertex estimate in Theorem 3 retains the additional subtraction $n/(2n-1)$ in the integrated imbalance bound. In Lean the pointwise estimate and scalar integral calculation are separate from the probability argument. In Schubr’s notation $\Sigma_n=2\mathbb{E}[L_{n,n}]+\mathbb{E}[\mathrm{Imb}_{n,n}^{\mathrm{bal}}]/n$, giving the second identity in (3).
+The isolated-vertex estimate in Theorem 3 retains the additional subtraction $n/(2n-1)$ in the integrated imbalance bound. Lean proves the fixed-parameter probability estimate and integrates it against the graph law in `theorem1_iid_moments`. In Schubr’s notation $\Sigma_n=2\mathbb{E}[L_{n,n}]+\mathbb{E}[\mathrm{Imb}_{n,n}^{\mathrm{bal}}]/n$, giving the second identity in (3).
 
 ---
 
 ## Proof of Theorem 1
+
+In Lean, `theorem1` and `theorem1_balanced` are identities of finite coalescent expectations. At each nonterminal state $S$ the rewards for length and integrated skewed imbalance are $(k-1)/Z$ and $\sum_i D_i^2/Z$. The exponential holding times below explain why these rewards represent the time integrals in (2).
 
 Condition on the current Kruskal forest $F$ with component partition $S = \{(a_1, b_1), \dots, (a_k, b_k)\}$ of $(m, n)$ ($k \ge 2$). Each component $C_i$ is a bipartite tree with $a_i + b_i - 1$ edges, and every edge has one endpoint in $L$ and one in $R$, so deterministically
 $$\sum_{u \in C_i \cap L} \deg_F(u) = \sum_{v \in C_i \cap R} \deg_F(v) = a_i + b_i - 1.$$
@@ -71,42 +84,76 @@ Because the holding time in state $S$ is $\mathrm{Exp}(Z)$ with mean $1/Z$, summ
 
 ---
 
+### A direct integral argument in Lean
+
+The formal proof of (2) uses the entire edge order. Let $S$ be the set of revealed edges, $K(S)$ its number of components minus one, $Z(S)$ the number of edges between components and $W(S)$ the sum of squared skewed imbalances. For any statistic $A$ vanishing at the full graph, define $v$ by backward recursion with $v(E)=0$ and
+
+$$\sum_{e\notin S}\big(v(S)-v(S\cup\{e\})\big)=A(S).$$
+
+For independent retention with probability $1-e^{-t}$, differentiate the finite product formula for $\mathbb E[v(G_t)]$. For each edge, pair every configuration omitting that edge with the one including it. Their differentiated edge factors have opposite signs. The missing-edge probability $e^{-t}$ is exactly the derivative of the retention probability. Thus the derivative of the expectation is $-\mathbb E[A(G_t)]$. Each nonzero summand in the expectation of $A$ contains a factor $e^{-t}$, so integration gives $v(\varnothing)=\int_0^\infty\mathbb E[A(G_t)]\,dt$. For $A=Z$ take $v=K$ to obtain $m+n-1$.
+
+Take $A=2(m+n)^2 Z-2mn(m+n) K-2W$. By the degree calculation above this equals the sum of the increments of the weighted factorial moment over all remaining choices. Each rejected edge has increment zero. The moment plus $v(S)$ therefore averages to its current value after the next draw. The formal induction in [RectDraw](BipartiteMstPnc/RectDraw.lean) multiplies by the probability of each order prefix, so even zero-probability prefixes cause no division problem.
+
+For exponential weights the number of final tree edges heavier than $t$ equals $K(G_t)$. Integrating these counts recovers total length. [RectLength](BipartiteMstPnc/RectLength.lean) applies Tonelli to this identity and to $W$ under the product law. [RectVertex](BipartiteMstPnc/RectVertex.lean) verifies vertex transitivity at the level of the minimizing-tree probabilities and derives the fixed-vertex identity in (3).
+
+---
+
 ## Proof of Theorem 2
 
-Let $L = \{u_1, u_2\}$ and $R = \{v_1, \dots, v_n\}$. For each $j \in \{1, \dots, n\}$, denote the two edges incident to $v_j$ by $e_{1,j} = (u_1, v_j)$ and $e_{2,j} = (u_2, v_j)$, and set $m_j := \min(W_{e_{1,j}}, W_{e_{2,j}})$ and $M_j := \max(W_{e_{1,j}}, W_{e_{2,j}})$, with choice bit $X_j := \mathbf{1}\{W_{e_{1,j}} < W_{e_{2,j}}\}$. By symmetry of i.i.d. atomless weights, $X_1, \dots, X_n$ are i.i.d. $\mathrm{Bernoulli}(1/2)$ and **independent** of the order-statistic pairs $((m_j, M_j))_{j=1}^n$.
+Write $W_{ij}$ for the edge weight from row $u_i$ to column $v_j$. On the probability-one event of distinct weights, let $X_j\in\{1,2\}$ be the row of the cheaper edge in column $j$. Put $M_j=\max(W_{1j},W_{2j})$ and $J=\arg\min_j M_j$.
 
-In Kruskal's algorithm on $K_{2,n}$, for every $j \in \{1, \dots, n\}$ the cheaper edge of $\{e_{1,j}, e_{2,j}\}$ (weight $m_j$) is always accepted, because $v_j$ has degree $0$ in the forest immediately prior to its arrival. Set $J^* := \arg\min_{1 \le j \le n} M_j$ (unique almost surely). Strictly prior to time $M_{J^*}$, every accepted edge is the cheaper edge of some $v_k \in R$, so every $v_k$ has degree at most $1$ and $u_1, u_2$ lie in distinct components (equivalently, contracting the $n$ mandatory cheaper edges reduces $K_{2,n}$ to $\{u_1, u_2\}$ joined by $n$ parallel edges of weights $M_1, \dots, M_n$). Thus the heavier edge of $v_{J^*}$ (weight $M_{J^*}$) merges the components of $u_1$ and $u_2$ and is accepted, while for every $j \ne J^*$ the remaining heavier edge of $v_j$ (weight $M_j > M_{J^*}$) connects $u_1$ and $u_2$ through $v_j$ after they are already in the same component (once $v_j$'s cheaper edge of weight $m_j < M_j$ has arrived) and is rejected. By exchangeability, $J^*$ is uniform on $\{1, \dots, n\}$ and independent of $(X_1, \dots, X_n)$.
+The cut isolating $v_j$ forces $(u_{X_j},v_j)$ into every minimum spanning tree. These $n$ edges form two stars, allowing an isolated row. Any one of the remaining edges joins the stars and completes a spanning tree. Its extra cost is the maximum in its column, so the unique minimizer uses both edges of column $J$ and just the cheaper edge in each other column.
 
-Consequently:
-- $p_0 = \mathbb{P}(J^* = 1) + \mathbb{P}(J^* \ne 1, X_1 = 1) = \frac{1}{n} + \frac{n - 1}{n}\cdot\frac{1}{2} = \frac{n + 1}{2n}$.
-- For $e_{1,1}, e_{2,1}$ meeting at $v_1 \in R$: $\{e_{1,1}, e_{2,1} \in T_{\min}\} = \{J^* = 1\}$, so $p_R = \frac{1}{n} = p_0^2 - \frac{(n - 1)^2}{4n^2} < p_0^2$.
-- For $e_{1,1}, e_{1,2}$ meeting at $u_1 \in L$: they both lie in $T_{\min}$ iff either $J^* = 1$ and $X_2 = 1$ (prob $\frac{1}{2n}$), or $J^* = 2$ and $X_1 = 1$ (prob $\frac{1}{2n}$), or $J^* \notin \{1, 2\}$ and $X_1 = X_2 = 1$ (prob $\frac{n - 2}{4n}$), giving $p_L = \frac{n + 2}{4n} = p_0^2 - \frac{1}{4n^2} < p_0^2$.
-- For disjoint $e_{1,1}, e_{2,2}$: identical conditioning on $J^*$ (using $X_1, 1 - X_2 \stackrel{\text{i.i.d.}}{\sim} \mathrm{Bernoulli}(1/2)$) gives $p_{\mathrm{disj}} = \frac{n + 2}{4n} = p_0^2 - \frac{1}{4n^2} < p_0^2$. $\square$
+The strict inequalities defining a label $(J,X)$ give a measurable cell. The $n2^n$ cells partition the event of distinct weights. Permutations of the columns can move $J$ to any column, and swapping the weights within any chosen columns changes exactly the corresponding bits of $X$ while preserving every maximum. All these permutations preserve the product law. Thus each cell has probability $1/(n2^n)$, as proved by `theorem2_iid_sampling`. The bit $X_J$ is still fair even though the tree includes both edges of that column.
+
+The [transfer lemma](BipartiteMstPnc/TwoRowLaw.lean) converts a tree event into a count of labels. In the finite model, `theorem2` computes the probabilities for one edge and representatives of the three pair types. For a given edge, its column is doubled with probability $1/n$ and otherwise its row is selected with probability $1/2$. Two edges in the same column are both kept exactly when that column is doubled. Hence
+$$p_0=\frac{1}{n}+\frac{n-1}{2n}=\frac{n+1}{2n},\qquad
+p_R=\frac{1}{n}=p_0^2-\frac{(n-1)^2}{4n^2}.$$
+For two specified edges in different columns, the probability of keeping both is $1/2$ if one of them is doubled and $1/4$ otherwise, regardless of the specified rows. Thus
+$$p_L=p_{\mathrm{disj}}=\frac{2}{n}\cdot\frac12+\frac{n-2}{n}\cdot\frac14
+=\frac{n+2}{4n}=p_0^2-\frac{1}{4n^2}.$$
+Both subtractions are strictly positive for $n\ge 2$. $\square$
 
 ---
 
 ## Proof of Theorem 3
 
-Fix $u_1 \in L$ and $v_1 \in R$ in $G \sim G(n, n; p)$, and condition on $H := G \setminus \{u_1, v_1\} \sim G(n - 1, n - 1; p)$ with components $\mathcal{C}(H)$, where component $C$ has $(a_C, b_C)$ vertices in $(L \setminus \{u_1\}, R \setminus \{v_1\})$.
+### Conditioning at fixed $p$
 
-First, $u_1 \not\leftrightarrow v_1$ in $G$ iff $(u_1, v_1) \notin G$ (probability $q$) and no component $C \in \mathcal{C}(H)$ is adjacent to both $u_1$ and $v_1$ (probability $\pi(a_C, b_C) = q^{a_C} + q^{b_C} - q^{a_C + b_C}$ independently across $C$). Since $\sum_{C \in \mathcal{C}(H)} a_C = n - 1$,
-$$1 - P_{LR}(p) = q\,\mathbb{E}_H\!\left[\prod_{C \in \mathcal{C}(H)} \pi(a_C, b_C)\right] = \frac{q}{n - 1}\,\mathbb{E}_H\!\left[\sum_{C \in \mathcal{C}(H)} a_C\,\pi(a_C, b_C) \prod_{C' \ne C} \pi(a_{C'}, b_{C'})\right].$$
+Mark $u\in L$ and $v\in R$ in $G(n,n;p)$ and write $m=n-1$. For a fixed $x\in L\setminus\{u\}$, set $D=P_{LR}(p)-P_{LL}(p)$. Write $I_{ab}$ for the indicator that $a$ and $b$ are connected. Then
+$$
+D=\mathbb E[I_{uv}(1-I_{ux})-(1-I_{uv})I_{xu}]
+=\mathbb E[(1-I_{uv})(I_{xv}-I_{xu})].
+$$
+For the second equality, exchange $u$ and $x$ in the first term. On $\{x\leftrightarrow v\}$, the events $u\leftrightarrow x$ and $u\leftrightarrow v$ agree. This [exchange](BipartiteMstPnc/PercExchange.lean) takes place under the full graph law, before fixing the graph left after deletion. Summing over the $m$ choices of $x$ and adding the transposed expression gives
+$$
+2mD=\mathbb E\!\left[(1-I_{uv})\left(
+\sum_{x\in L\setminus\{u\}}(I_{xv}-I_{xu})
++\sum_{y\in R\setminus\{v\}}(I_{yu}-I_{yv})\right)\right].
+$$
 
-Second, let $u_2$ be chosen uniformly from $L \setminus \{u_1\}$ independently of $G$, so $1 - P_{LL}(p) = \mathbb{P}(u_1 \not\leftrightarrow u_2)$ and $\mathbb{P}(u_2 \in C \mid H) = \frac{a_C}{n - 1}$. Decompose $\{u_1 \not\leftrightarrow u_2\}$ into the disjoint events $A := \{u_1 \not\leftrightarrow u_2,\; u_1 \not\leftrightarrow v_1\}$ and $B := \{u_1 \not\leftrightarrow u_2,\; u_1 \leftrightarrow v_1\}$. By $u_1 \leftrightarrow u_2$ symmetry of $G(n, n; p)$, $\mathbb{P}(B) = \mathbb{P}(B')$ where $B' := \{u_1 \not\leftrightarrow u_2,\; u_2 \leftrightarrow v_1\}$. Conditioned on $H$ and $u_2 \in C$:
-- $A$ occurs iff $(u_1, v_1) \notin G$, $u_1 \not\sim C$, and no $C' \ne C$ is adjacent to both $u_1$ and $v_1$, with exact conditional probability $q \cdot q^{b_C} \prod_{C' \ne C} \pi(a_{C'}, b_{C'})$.
-- $B'$ occurs iff $v_1 \sim C$ (necessary and sufficient for $u_2 \leftrightarrow v_1$ in $G \setminus \{u_1\}$), $(u_1, v_1) \notin G$, $u_1 \not\sim C$, and no $C' \ne C$ is adjacent to both $u_1$ and $v_1$, with exact conditional probability $q \cdot q^{b_C}(1 - q^{a_C}) \prod_{C' \ne C} \pi(a_{C'}, b_{C'})$.
+Now fix $H=G\setminus\{u,v\}$. In a component $C$ of $H$ with $a_C$ left and $b_C$ right vertices, let $U_C,V_C$ be the indicators of direct contact with $u,v$, respectively. The marks are disconnected exactly when the edge $uv$ is closed and no component has both contacts. Indeed any simple path between the marks other than the direct edge has its interior in a single component of $H$. On disconnection all vertices of $C$ have the same connectivity indicators $U_C,V_C$ to the marks. Their combined contribution to the two sums is $(a_C-b_C)(V_C-U_C)$.
 
-Adding $\mathbb{P}(A) + \mathbb{P}(B')$ gives
-$$1 - P_{LL}(p) = \frac{q}{n - 1}\,\mathbb{E}_H\!\left[\sum_{C \in \mathcal{C}(H)} a_C\big(2 q^{b_C} - q^{a_C + b_C}\big) \prod_{C' \ne C} \pi(a_{C'}, b_{C'})\right].$$
-Subtracting $1 - P_{LR}(p)$ yields
-$$P_{LR}(p) - P_{LL}(p) = \frac{q}{n - 1}\,\mathbb{E}_H\!\left[\sum_{C \in \mathcal{C}(H)} a_C\big(q^{b_C} - q^{a_C}\big) \prod_{C' \ne C} \pi(a_{C'}, b_{C'})\right].$$
-Since $H \sim G(n - 1, n - 1; p)$ is invariant in distribution under swapping the two parts $(a_C, b_C) \mapsto (b_C, a_C)$, averaging this expression with its part-swapped counterpart gives (4). Every summand in (4) satisfies $(a_C - b_C)(q^{b_C} - q^{a_C}) \ge 0$ since $x \mapsto q^x$ is strictly decreasing for $q \in (0, 1)$, and the empty graph $H$ (having positive probability $q^{(n-1)^2}$) contributes strictly positively, proving $P_{LR}(p) - P_{LL}(p) > 0$.
+The marked edge is closed with probability $q$. The two sets of incident edges for each $C$ are disjoint, and different components involve disjoint edges. The probability that a component $F$ misses at least one mark is
+$$
+\mathbb P(U_F V_F=0\mid H)=q^{a_F}+q^{b_F}-q^{a_F+b_F}=\pi(a_F,b_F).
+$$
+For the distinguished component $C$, the difference $V_C-U_C$ vanishes when both contacts occur, so
+$$
+\mathbb E[(V_C-U_C)(1-U_C V_C)\mid H]
+=\mathbb E[V_C-U_C\mid H]=q^{b_C}-q^{a_C}.
+$$
+Multiplying by $q$ and the factors for the other components, then averaging over $H$ and dividing by $2m$, gives (4). The [Lean calculation](BipartiteMstPnc/PercValue.lean) uses finite sums with independent Bernoulli edge masses.
 
-For the lower bound, drop all non-singleton components $C$ from the sum in (4). Each of the $2(n - 1)$ vertices $v$ of $H$ is isolated in $H$ with probability $q^{n - 1}$. On the event that $C = \{v\}$ is an isolated vertex in $L(H)$ (so $a_C = 1, b_C = 0$), we have $(a_C - b_C)(q^{b_C} - q^{a_C}) = 1 - q = p$, and every other component $C' \ne C$ satisfies $\pi(a_{C'}, b_{C'}) = q^{a_{C'}} + q^{b_{C'}}(1 - q^{a_{C'}}) \ge q^{a_{C'}}$, so $\prod_{C' \ne C} \pi(a_{C'}, b_{C'}) \ge q^{\sum_{C' \ne C} a_{C'}} = q^{n - 2}$; symmetrically, an isolated $v \in R(H)$ yields $\prod_{C' \ne C} \pi(a_{C'}, b_{C'}) \ge q^{\sum_{C' \ne C} b_{C'}} = q^{n - 2}$. Summing over all $2(n - 1)$ vertices yields
-$$P_{LR}(p) - P_{LL}(p) \ge \frac{q}{2(n - 1)} \cdot 2(n - 1) q^{n - 1} \cdot p \cdot q^{n - 2} = p\,q^{2n - 2}.$$
-Finally, writing $W(t) := \sum_{i=1}^{\kappa(t)} (a_i(t) - b_i(t))^2 = \sum_{x, y \in L} \mathbf{1}\{x \leftrightarrow_t y\} + \sum_{x, y \in R} \mathbf{1}\{x \leftrightarrow_t y\} - 2\sum_{x \in L, y \in R} \mathbf{1}\{x \leftrightarrow_t y\}$, taking expectations gives
+Each summand is nonnegative because $a\mapsto q^a$ is decreasing. An isolated left vertex contributes $p$ times the product over the other components. Each factor satisfies $\pi(a,b)\ge q^a$, and the other components together have $m-1$ left vertices. Thus this product is at least $q^{m-1}$. The same argument uses $\pi(a,b)\ge q^b$ for an isolated right vertex. Each of the $2m$ vertices of $H$ is isolated with probability $q^m$. Keeping just those terms yields
+$$D\ge\frac{q}{2m}\cdot 2m q^m\cdot p q^{m-1}=p q^{2m}>0.$$
+This proves the percolation identity and lower bound in `theorem3_conditioning`.
+
+### From the connection probabilities to the integrated imbalance
+
+Writing $W(t) := \sum_{i=1}^{\kappa(t)} (a_i(t) - b_i(t))^2 = \sum_{x, y \in L} \mathbf{1}\{x \leftrightarrow_t y\} + \sum_{x, y \in R} \mathbf{1}\{x \leftrightarrow_t y\} - 2\sum_{x \in L, y \in R} \mathbf{1}\{x \leftrightarrow_t y\}$, taking expectations gives
 $$\mathbb{E}[W(t)] = 2n + 2n(n - 1) P_{LL}(1 - e^{-t}) - 2n^2 P_{LR}(1 - e^{-t}) = 2n\big(1 - P_{LR}(1 - e^{-t})\big) - 2n(n - 1)\big(P_{LR}(1 - e^{-t}) - P_{LL}(1 - e^{-t})\big).$$
-Since $\int_0^\infty (1 - P_{LR}(1 - e^{-t}))\,dt = \int_0^\infty e^{-t}\mathbb{P}(u_1 \not\leftrightarrow v_1 \text{ in } G_t \setminus \{(u_1, v_1)\})\,dt = \mathbb{P}((u_1, v_1) \in T_{\min}) = p_0 = \frac{2n - 1}{n^2}$, integrating over $t \in (0, \infty)$ gives
+For a fixed edge $e=(u_1,v_1)$, its endpoints fail to connect at time $t$ exactly when $W_e>t$ and they fail to connect using the other edges. The first event has probability $e^{-t}$, which also equals the density of $W_e$ at $t$. Conditioning on the arrival time of $e$ therefore gives $\int_0^\infty (1 - P_{LR}(1 - e^{-t}))\,dt = \int_0^\infty e^{-t}\mathbb{P}(u_1 \not\leftrightarrow v_1 \text{ in } G_t \setminus \{(u_1, v_1)\})\,dt = \mathbb{P}((u_1, v_1) \in T_{\min}) = p_0 = \frac{2n - 1}{n^2}$. Integrating the expectation of the nonnegative $W(t)$ and using the scalar evaluation in `theorem3_integral_and_bound` gives
 $$\mathbb{E}[\mathrm{Imb}_{n,n}^{\mathrm{bal}}] = 2n p_0 - 2n(n - 1)\int_0^\infty \big(P_{LR}(1 - e^{-t}) - P_{LL}(1 - e^{-t})\big)\,dt \le 4 - \frac{2}{n} - 2n(n - 1)\int_0^\infty (1 - e^{-t}) e^{-(2n - 2)t}\,dt = 4 - \frac{2}{n} - \frac{n}{2n - 1}.$$
 At $n = 2$, $H \sim G(1, 1; p)$ has no unbalanced non-singletons and $\pi(1, 0) = \pi(0, 1) = 1 = q^{n - 2}$, so the lower bound $P_{LR}(p) - P_{LL}(p) = p q^2$ and hence $\mathbb{E}[\mathrm{Imb}_{2,2}^{\mathrm{bal}}] = 4 - 1 - \frac{2}{3} = \frac{7}{3}$ hold with equality. $\square$
 
@@ -116,6 +163,29 @@ At $n = 2$, $H \sim G(1, 1; p)$ has no unbalanced non-singletons and $\pi(1, 0) 
 
 Throughout, specialize to $m = n \ge 2$ so $p_0 = \frac{2n - 1}{n^2}$. By (1) with $\mathbb{E}[\Phi_L] = \mathbb{E}[\Phi_R] = \frac{1}{2}\mathbb{E}[\Phi]$,
 $$p_{\mathrm{adj}} < p_0^2 \iff \mathbb{E}[\Phi] < \frac{2(n - 1)(2n - 1)^2}{n^2}, \qquad p_{\mathrm{disj}} < p_0^2 \iff \mathbb{E}[\Phi] > \frac{(2n - 1)(n - 1)(3n - 1)}{n^2}. \tag{5}$$
+
+### From atomless weights to a uniform random order
+
+Let $E=[n]\times[n]$ and $N=n^2$. For independent edge weights with common atomless law $\mu$ on $\mathbb R$, the probability that two distinct edges tie is $\int\mu(\{t\})\,d\mu(t)=0$. There are only finitely many pairs. The events prescribing each of the $N!$ strict orders therefore partition a set of probability one. The product law is invariant under every permutation of the edge coordinates. These events consequently have common probability $1/N!$. The same law arises by drawing uniformly from the unseen edges without replacement.
+
+For a fixed strict order, begin with singleton components. On reading an edge, discard it if its endpoints are already connected. Otherwise retain it and join the two classes. Every retained edge is the least-weight edge crossing the cut of either of its two current components. Indeed, an earlier edge across that cut would have connected two of the current classes when it was read, which is impossible. If a minimum spanning tree omitted the retained edge, its path between the endpoints would contain a heavier edge across this cut. Replacing that heavier edge would improve the tree.
+
+The [Lean proof](BipartiteMstPnc/WeightHistory.lean) works with the event $H$ that a specified prefix occurs with all weights distinct. Exchanging two unseen coordinates preserves $H$ and the product measure. If the unseen pool $P$ is nonempty, the events that each of its edges comes next partition $H$ into pieces of mass $\mathbb P(H)/\lvert P\rvert$. This formula also applies to a null event.
+
+Lean encodes connectivity by cuts. To [prove the exchange](BipartiteMstPnc/WeightCut.lean), take a tree omitting the lightest crossing edge $e$ and try replacing a crossing edge $f$ of the tree by $e$. If the exchange disconnects the graph, choose a cut separating the resulting components. The only original tree edge crossing that cut is $f$. Taking its symmetric difference with the original cut preserves separation of the endpoints of $e$ and removes $f$ from the set of tree crossings. Induction on that set gives a successful exchange. Thus all accepted edges belong to every minimizer. When the pool empties, the $2n-1$ accepted edges exhaust any minimizing tree. [`RankMST.iid_draw`](BipartiteMstPnc/WeightDraw.lean) combines this uniqueness argument with the prefix masses to evaluate tree events by uniform draws.
+
+### The effect of skipped edges
+
+Let $P$ be the unseen pool, $x_e$ the current incidence of edge $e$, and $S$ the partition with component counts $(a_i,b_i)$. Each component is a tree, so its total left degree and total right degree both equal $a_i+b_i-1$. Every edge between two current components still belongs to $P$. Write $Z$ for the number of such edges. A merge of classes $i<j$ has $a_i b_j+b_i a_j$ choices, counting both orientations. If $e=(u,v)$ is accepted, the increase in the ordered adjacent count $\Phi$ is $2(d_u+d_v)$. Summing over the $Z$ crossing edges gives
+$$
+2\sum_i\big[(n-b_i)+(n-a_i)\big](a_i+b_i-1).
+$$
+The factor $n-b_i$ counts eligible neighbors of every left vertex in class $i$, and $n-a_i$ does the same on the right.
+
+Let $F(S)$ denote the remaining coalescent reward for this increment. Induct on $|P|$ to compute the conditional expected final adjacent count. Once the forest is connected all remaining edges are discarded and $F(S)=0$. Otherwise, summing the induction hypotheses over the internal edges gives $(|P|-Z)(\Phi+F(S))$. For the crossing edges, the current count contributes $Z\Phi$. The displayed sum of increases plus the sum of the continuation rewards is $ZF(S)$ by the coalescent recurrence. Dividing the total by $|P|$ gives $\Phi+F(S)$. This argument accounts for the rejected edges without making any independence assumption about the current component sizes.
+
+Starting from the empty forest gives expected ordered adjacent count $F(S_0)$. The total count of ordered distinct tree-edge pairs is $(2n-1)(2n-2)$. Permutations within the two sides and exchange of the sides preserve the order law. They act transitively on edges, ordered adjacent pairs and ordered disjoint pairs separately. There are $n^2$, $2n^2(n-1)$ and $n^2(n-1)^2$ elements of these three types. Dividing the respective expected counts by these numbers identifies the marginal with $p_0$ and the two joint probabilities with $p_{\mathrm{adj}}$ and $p_{\mathrm{disj}}$. These are the identifications used in `theorem4_kruskal`.
+
 
 ### Step 1: Exact Telescoping Reduction to $Q = Q_J + Q_{\mathrm{imb}}$
 For any bipartite-valid state $S = \{(a_1, b_1), \dots, (a_k, b_k)\}$ of $(n, n)$ ($k \ge 2$), recall $s_i = a_i + b_i$, $d_i = a_i - b_i$, $\sum_{i=1}^k s_i = 2n$, $\sum_{i=1}^k d_i = 0$, $W(S) := \sum_{i=1}^k d_i^2$, $S_{ds}(S) := \sum_{i=1}^k \frac{d_i^2}{s_i}$, and $w_{ij} = a_i b_j + b_i a_j = \frac{s_i s_j - d_i d_j}{2}$.
@@ -306,7 +376,48 @@ Write $a_0 = n - u_s$, $b_0 = n - v_s$ with integers $u_s, v_s \ge 0$, $u_s + v_
 
 ---
 
-### Step 5: Certified Pure-Integer Verification for $2 \le n \le 16$
+### Step 5. Exact disjoint comparisons for $2\le n\le 16$
+
+At $n=2$, both two-edge probabilities are $1/2<9/16$. For $3\le n\le 16$, the proof of `theorem4_disjoint_pnc_3_16` uses a single table indexed by two counts. The component recurrence is also used in [Schubr, edition 4, Section 9](https://research.luminaryoddities.org/LO-2026-0136/v/4). The following calculation derives a table for the specific coalescent definitions in this package.
+
+#### From merges to a sum over subsets
+
+Write $I$ for the current multiset of components, $s_i=a_i+b_i$ for a component size and $s(T)$ for the total size in a selected subfamily $T$. Selections distinguish occurrences, even when their counts agree. Let $I/ij$ merge the two indicated occurrences and put
+$$Jf(I)=\sum_{i<j}w_{ij} f(I/ij),\qquad Z(I)=\sum_{i<j}w_{ij},\qquad g(s)=2(2n-s)(s-1)\quad(s>0).$$
+Use $g(0)=0$. Adding the two one-step rewards gives $\sum_i g(s_i)/Z(I)$ whenever $I$ has at least two components. Thus the expected remaining reward $E$ satisfies
+$$Z(I)E(I)-JE(I)=\sum_i g(s_i),\qquad E(I)=0\ \text{when}\ |I|=1.$$
+A nonempty proper cut has positive weight because the underlying complete bipartite graph is connected. Each merge reduces the number of components by one, so the recurrence uniquely determines $E$. [`Correspondence.lean`](BipartiteMstPnc/Finite/Correspondence.lean) identifies this recursion with `coalescentExpectAux`. [`Counted.lean`](BipartiteMstPnc/Finite/Counted.lean) counts each ordered pair of distinct occurrences with rate $a_i b_j$. The two orientations give $w_{ij}$.
+
+For an integer offset $h>0$ define $U(I,h)$ recursively by
+$$(h+Z(I))U(I,h)-J[U(\cdot,h)]\,(I)=\mathbf 1_{\{|I|=1\}}.$$
+This gives $U(\varnothing,h)=0$ and all values are nonnegative. For a function $f$ of total size, write $c(T)$ for the weight of the cut from $T$ to its complement in $I$ and put
+$$V_f(I,h)=\sum_{T\subseteq I} f(s(T))\,U(T,h+c(T)).$$
+We omit summands of zero reward. We also use this sum at $h=0$ when every contributing selection has positive cut. The key identity in [`Resolvent.lean`](BipartiteMstPnc/Finite/Resolvent.lean) is
+$$(h+Z(I))V_f(I,h)-J[V_f(\cdot,h)]\,(I)=\sum_i f(s_i).$$
+Indeed, a selection after a merge corresponds to an original selection containing either both merged positions or neither. Merges in the complement leave the selected term unchanged and cancel its outside rate. The rates of merges across the cut remain in the offset $h+c(T)$. Merges within the selection preserve its mass and cut, producing the jump term for $U$. Applying its recursion leaves exactly the singleton selections.
+
+For $f=g$ and $h=0$, the empty and full selections have zero reward. The other cuts are positive. The identity and the terminal value therefore give $E(I)=V_g(I,0)$. For the additive reward $f(s)=s$ and $h>0$, the identity gives $V_f(I,h)=s(I)/h$ by induction, since a merge preserves total size.
+
+#### A triangular table with exact integer entries
+
+Let $I_{a,b}$ consist of $a$ left and $b$ right singletons. Selecting $i$ left and $j$ right vertices gives multiplicity $m_{ij}=\binom ai\binom bj$ and cut $c_{ij}=i(b-j)+j(a-i)$. Set $N=256$, $L=\operatorname{lcm}(1,\ldots,256)$ and $D=\operatorname{lcm}(1,\ldots,32)$. For $0\le a,b\le16$ and $0\le r<N-ab$, define
+$$A_{ab}(r)=L(a+b)U(I_{a,b},r+1).$$
+The additive identity at offset $r+1$ gives the recurrence
+$$A_{ab}(r)=(a+b)\frac{L}{r+1}
+-\sum_{\substack{0\le i\le a,\ 0\le j\le b\\(i,j)\ne(a,b)}}m_{ij}A_{ij}(r+c_{ij}).$$
+The full selection has coefficient one. Each shift is valid because $c_{ij}+ij=ab-(a-i)(b-j)\le ab$. The right-hand side is integral by induction on $a+b$, and the definition of $U$ proves nonnegativity. All entries are at most $32L$.
+
+Use radix $z=4^{184}>32L$ and store one integer $T_{ab}=\sum_{r<N-ab}A_{ab}(r)z^r$ per count pair. For $k=N-ab$, the shifted digits of a child are exactly $\lfloor T_{ij}/z^{c_{ij}}\rfloor\bmod z^k$. The sum being subtracted is bounded digit by digit by the corresponding minuend digit. Thus there is no carry or borrow across positions. [`Step.lean`](BipartiteMstPnc/Finite/Step.lean) proves this calculation, and [`TriangleSound.lean`](BipartiteMstPnc/Finite/TriangleSound.lean) proves that reflection recovers the square table from its $17\cdot18/2=153$ lower triangular cells.
+
+For a given $n$, take $a=b=n$ in $m_{ij}$ and $c_{ij}$. Applying $E=V_g(\cdot,0)$ to the initial state gives the [exact readout](BipartiteMstPnc/Finite/Readout.lean)
+$$LD\,E(I_{n,n})=\sum_{c_{ij}>0}m_{ij}\,g(i+j)\,\frac{D}{i+j}\,A_{ij}(c_{ij}-1).$$
+Here $1\le i+j\le 2n$ and $c_{ij}+ij\le n^2\le N$, so the division is exact and every digit exists. [`CompleteData.lean`](BipartiteMstPnc/Finite/CompleteData.lean) computes the shared table in Lean and checks
+$$n^2LD\,E(I_{n,n})>LD(2n-1)(n-1)(3n-1)$$
+for each of the fourteen sizes. [`Pinned.lean`](BipartiteMstPnc/Finite/Pinned.lean) transfers the inequality to `BipartiteMST.pDisj`. By (5) this settles the remaining disjoint cases. Combining Steps 2, 4 and 5 gives `theorem4_pnc` for all $n\ge 2$ in the coalescent. Applying `theorem4_kruskal` to these comparisons and transferring the one-edge and two-edge events through `RankMST.iid_draw` gives `theorem4_iid_mst`, the assertion of Theorem 4. $\square$
+
+---
+
+## Independent interval verification
 
 For $2\le n\le16$, the [integer verifier](#integer-verifier) evaluates the cross-multiplicative coalescent using **pure-integer 128-bit outward-rounded interval arithmetic** (zero floating-point operations in probability propagation: every probability $p \in [0, 1]$ is bracketed by $L \cdot 2^{-100} \le p \le U \cdot 2^{-100}$ via exact `__uint128_t` floor/ceiling division, with $U \cdot w < 2^{110}$, $U \cdot N_\Phi < 2^{113}$, and $n^2 E_{\mathrm{hi}} < 2^{119} \ll 2^{128}$ guaranteeing zero overflow and verifying $L_{\mathrm{final}} \le 2^{100} \le U_{\mathrm{final}}$). At every $n \in \{2, \dots, 16\}$, the certified interval $[E_{\mathrm{lo}}, E_{\mathrm{hi}}]$ for $\mathbb{E}[\Phi]$ has width $< 3.5 \times 10^{-22}$ and strictly satisfies both $n^2 E_{\mathrm{lo}} > (2n - 1)(n - 1)(3n - 1) 2^{100}$ (disjoint p-NC) and $n^2 E_{\mathrm{hi}} < 2(n - 1)(2n - 1)^2 2^{100}$ (adjacent p-NC):
 
@@ -328,7 +439,7 @@ For $2\le n\le16$, the [integer verifier](#integer-verifier) evaluates the cross
 | 15 | 372,162 | `83.7838514207` | `79.395556` | `+4.3883` |
 | 16 | 768,924 | `90.1112065550` | `85.371094` | `+4.7401` |
 
-Combining Steps 2, 4, and 5 completes the proof of Theorem 4 for every $n \ge 2$. $\square$
+The displayed decimals summarize the independent interval calculation. All decisions use integer bounds. The Lean proof above uses its own exact recurrence.
 
 ---
 

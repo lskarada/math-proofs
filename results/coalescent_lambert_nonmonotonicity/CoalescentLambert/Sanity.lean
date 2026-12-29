@@ -1,8 +1,8 @@
 module
 
-import CoalescentLambert.Defs
-import CoalescentLambert.Proof
-import Solution
+public import CoalescentLambert.Proof
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.Positivity
 
 @[expose] public section
 
@@ -94,15 +94,15 @@ theorem sanity_theorem1_explicit_bipartite_case :
         have h2 : -1 * (2 * Real.log 2) = (-Real.log 2) + (-Real.log 2) := by ring
         rw [h2, Real.exp_add, h1]
       rw [hexp]; ring
-  have hT1 := theorem1_irreducible bipartiteV (bipartiteAlpha 1) bipartiteV_irreducible
+  have hT1 := theorem1_irreducible bipartiteV (bipartiteAlpha 1) (s₁ := fun _ => 1 / 2)
+    bipartiteV_irreducible
     (fun i => by fin_cases i <;> simp [bipartiteAlpha])
     (by linarith : 0 < 2 * Real.log 2) ht1_lt2 (fun _ => by norm_num) (fun _ => by norm_num) hfp
   have hsum_val : ∑ i : Fin 2, bipartiteAlpha 1 i * (1 / 2 : ℝ) = 1 := by
     simp [Fin.sum_univ_two, bipartiteAlpha]; norm_num
   refine ⟨bipartiteV_irreducible, ht1_gt1, ht1_lt2, hfp, hLE_eq.1.symm, hLE_eq.2.symm,
     hT1.1, ?_, hT1.2.2.2⟩
-  have hsum_lt := hT1.2.2.1 (by norm_num)
-  linarith
+  exact (hT1.2.2.1 (by norm_num)).trans_eq hsum_val
 
 /-! ## 2. Concrete Instantiations Across All Three Regimes of Theorem 2 -/
 

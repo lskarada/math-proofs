@@ -1,8 +1,7 @@
 module
 
-import BipartiteMstPnc.Defs
-import BipartiteMstPnc.Proof
-import Solution
+public import BipartiteMstPnc.Defs
+public import BipartiteMstPnc.Proof
 
 @[expose] public section
 
@@ -195,7 +194,7 @@ theorem sanity_B_term_summand_tight_n7_n8 :
 
 /-- Explicit bipartite-valid `BipState 7 7` consisting of one `(2, 1)` component, one `(1, 1)`
 component, four `(1, 0)` singletons, and five `(0, 1)` singletons. -/
-private def witnessB7 : BipState 7 7 :=
+def witnessB7 : BipState 7 7 :=
   ⟨11, fun i => if i.1 = 0 then 2 else if i.1 < 6 then 1 else 0,
    ⟨fun i => if i.1 < 2 then 1 else if i.1 < 6 then 0 else 1,
     by omega,

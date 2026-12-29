@@ -2,6 +2,13 @@ module
 
 public import CoalescentLambert.Defs
 import CoalescentLambert.Proof
+import CoalescentLambert.Critical
+import CoalescentLambert.Spectral
+public import CoalescentLambert.Radius
+import CoalescentLambert.Region
+import CoalescentLambert.RegionSanity
+import CoalescentLambert.CriticalSanity
+import CoalescentLambert.SpectralSanity
 
 @[expose] public section
 
@@ -119,5 +126,50 @@ theorem theorem2_complete_phase_diagram :
         StrictAntiOn (fun t => y1 γ t) (Ici tMax) ∧
         ¬ AntitoneOn (fun t => y1 γ t) (Ioi (tGel γ))) :=
   LambertEulerProof.theorem2_complete_phase_diagram
+
+theorem lambert_critical_derivatives :
+    (∃! u, criticalRoot u) ∧
+    ∀ u, criticalRoot u →
+      let T := (u ^ 2 - 3 * u + 1) / (u * (u - 2))
+      let γ := u / T
+      0 < γ ∧ 1 / Real.sqrt γ < T ∧
+      (∀ t : ℝ, 1 / Real.sqrt γ < t →
+        DifferentiableAt ℝ (y1 γ) t ∧
+        DifferentiableAt ℝ (deriv (y1 γ)) t ∧
+        DifferentiableAt ℝ (deriv (deriv (y1 γ))) t) ∧
+      HasDerivAt (y1 γ) 0 T ∧ HasDerivAt (deriv (y1 γ)) 0 T ∧
+      ∃ d : ℝ, d < 0 ∧ HasDerivAt (deriv (deriv (y1 γ))) d T := by
+  exact LambertCritical.lambert_critical_derivatives_impl
+
+/-- The complex eigenvalues test the two sides of the spectral threshold, including equality. -/
+theorem lambert_spectral_dichotomy {k : ℕ}
+    (V : Matrix (Fin k) (Fin k) ℝ) (α : Fin k → ℝ)
+    (hV : ∀ i j, 0 ≤ V i j) (hne : ∃ a b, 0 < V a b)
+    (hirr : ∀ i j, Relation.ReflTransGen (fun u v => 0 < V u v) i j)
+    (hα : ∀ i, 0 < α i) {t : ℝ} (ht : 0 < t) :
+    let M : Matrix (Fin k) (Fin k) ℝ := fun i j => V i j * α j
+    let isEigen := fun z : ℂ => ∃ v : Fin k → ℂ, v ≠ 0 ∧
+      ∀ i, (∑ j, (M i j : ℂ) * v j) = z * v i
+    ((∀ z, isEigen z → t * ‖z‖ ≤ 1) → ∀ i, minimalFixedPoint M t i = 1) ∧
+    ((∃ z, isEigen z ∧ 1 < t * ‖z‖) →
+      ∀ i, 0 < minimalFixedPoint M t i ∧ minimalFixedPoint M t i < 1) := by
+  exact LambertSpectral.lambert_spectral_dichotomy_impl V α hV hne hirr hα ht
+
+/-- The Picard limit selects the unique positive solution in the closed spectral region. -/
+theorem lambert_region_unique {k : ℕ}
+    (V : Matrix (Fin k) (Fin k) ℝ) (α : Fin k → ℝ)
+    (hV : ∀ i j, 0 ≤ V i j) (hne : ∃ a b, 0 < V a b)
+    (hirr : ∀ i j, Relation.ReflTransGen (fun u v => 0 < V u v) i j)
+    (hα : ∀ i, 0 < α i) {t : ℝ} (ht : 0 < t) :
+    let A : (Fin k → ℝ) → Matrix (Fin k) (Fin k) ℝ := fun z i j => V i j * z j
+    let s := minimalFixedPoint (A α) t
+    let y := fun i => t * α i * s i
+    let good := fun z : Fin k → ℝ =>
+      (∀ i, 0 < z i) ∧
+      (∀ i, z i * Real.exp (-(∑ j, V i j * z j)) =
+        t * α i * Real.exp (-t * ∑ j, V i j * α j)) ∧
+      spectralRadius ℂ ((A z).map Complex.ofReal) ≤ 1
+    Tendsto (picardIter (A α) t) atTop (𝓝 s) ∧ good y ∧ ∀ z, good z → z = y := by
+  exact LambertRegion.lambert_region_unique_impl V α hV hne hirr hα ht
 
 end LambertEuler

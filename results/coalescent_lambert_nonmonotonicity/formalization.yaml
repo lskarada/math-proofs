@@ -3,7 +3,9 @@ version: "v0.4"
 project:
   name: "Exact Post-Gelation Monotonicity Phase Diagram for Multidimensional Lambert-Euler Inversion"
   description: >-
-    Lean comparison and decay results for branching extinction probabilities and weighted coordinates given an interior fixed point, with the non-gel mass interpretation for symmetric kernels. The bipartite formalization treats three regimes with thresholds gamma_c in (32/5, 75/11) and 9. The general existence argument and higher derivatives at the critical point are in the writeup.
+    For a finite nonnegative irreducible nonzero matrix V with positive weights α and t > 0, Lean proves the spectral threshold for the minimal fixed point s, including equality.
+    Lean also proves membership and uniqueness in the closed spectral region. The vector y with coordinates yᵢ = tαᵢsᵢ is the only positive Lambert–Euler solution z with ρ(V diag(z)) ≤ 1.
+    The proof rescales the Picard recursion at each positive solution. Above the threshold, s supplies the interior fixed point needed to compare extinction probabilities and weighted coordinates. The non-gel mass interpretation concerns symmetric kernels. The bipartite phase diagram has thresholds gamma_c in (32/5, 75/11) and 9. At the critical ratio and time the first two time derivatives of y1 vanish and the third derivative is strictly negative.
   authors:
     - "Lance Skarada"
   responsible_maintainers:
@@ -25,8 +27,17 @@ sources:
       - "Lance Skarada"
     type: "other"
     relationship: "adapts"
-    id: "https://github.com/lskarada/math-proofs/blob/4a53e66212feefc057ff83d08800131592354c10/results/coalescent_lambert_nonmonotonicity/PROOF.md"
-    note: "Earlier public manuscript of this result. The present revision follows the scope of the Lean declarations and updates the account of related work."
+    id: "https://github.com/lskarada/math-proofs/blob/b3d6efce0ddc09d79d05053c76ac756a2fc50308/results/coalescent_lambert_nonmonotonicity/PROOF.md"
+    note: "Lemma 0 already proves the spectral threshold and uniqueness in the closed spectral region for general irreducible V. Theorem 2 treats the critical derivatives."
+  - title: "The phase transition in inhomogeneous random graphs"
+    authors:
+      - "Béla Bollobás"
+      - "Svante Janson"
+      - "Oliver Riordan"
+    type: "paper"
+    relationship: "background"
+    id: "arXiv:math/0504589"
+    note: "Lemma 5.13 and Remark 5.14 give the supercritical comparison for survival in the symmetric kernel setting."
   - title: "Gelation in Vector Multiplicative Coalescence and Extinction in Multi-Type Poisson Branching Processes"
     authors:
       - "Heshan Aravinda"
@@ -51,13 +62,23 @@ sources:
     type: "paper"
     relationship: "background"
     id: "arXiv:2107.13162"
+    note: "Theorem 1.1 gives uniqueness in the spectral region for symmetric kernels."
 related_formalizations:
-  - id: "https://github.com/lskarada/math-proofs/tree/4a53e66212feefc057ff83d08800131592354c10/results/coalescent_lambert_nonmonotonicity"
+  - id: "https://github.com/google-deepmind/formal-papers-2024/blob/386f845dce130a8604f86e8df99303918c544a9f/arxiv/2411.02898/Papers/arxiv_2411_02898/Branching.lean"
+    relationship: "other"
+    note: "Google DeepMind’s formalization associated with Jung proves weak monotonicity of Poisson extinction probabilities and, under irreducibility, critical right continuity and supercritical survival."
+  - id: "https://github.com/google-deepmind/formal-papers-2024/blob/386f845dce130a8604f86e8df99303918c544a9f/arxiv/2401.12844/Papers/arxiv_2401_12844/GelationCorollaries.lean"
+    relationship: "other"
+    note: "Google DeepMind’s formalization of Hoogendijk, Kryven and Schenone proves the extinction threshold for weighted irreducible Poisson systems, including equality and componentwise strict inequality above criticality."
+  - id: "https://github.com/google-deepmind/formal-papers/blob/829bf655c57354b315b04986a4be2a6d4e7388a4/PaperLib/Probability/BranchingProcess/MultitypeProgeny.lean"
+    relationship: "other"
+    note: "Google DeepMind’s PaperLib proves the Poisson generating function and extinction threshold using the Perron root and finite-horizon iteration from zero."
+  - id: "https://github.com/lskarada/math-proofs/tree/b3d6efce0ddc09d79d05053c76ac756a2fc50308/results/coalescent_lambert_nonmonotonicity"
     relationship: "builds-on"
-    note: "This revision retains the exported statements and proofs from the pinned project and clarifies their scope and attribution."
+    note: "The pinned version proves comparison and the three regimes. This revision formalizes the spectral dichotomy, membership and uniqueness in the closed spectral region, and higher derivatives at criticality."
   - id: "https://github.com/lskarada/lambert-euler-monotonicity/blob/41fec4e85ecb1bec670cc7c1f267448ba20ce076/lean/Challenge.lean"
     relationship: "other"
-    note: "Earlier Lean comparison and decay results. The manuscript supplies general existence of the interior fixed point."
+    note: "This version formalizes comparison and decay. Its accompanying paper proves general membership and uniqueness in the closed spectral region."
 automation:
   methods:
     - method: "agent"
@@ -68,6 +89,6 @@ automation:
       framework: "OpenAI Codex"
       models:
         - "GPT"
-      note: "Manuscript and source comparisons, release preparation and local verification."
+      note: "Assisted with the Lean proofs of the spectral threshold, uniqueness in the closed spectral region and critical derivatives. Also assisted with source comparisons and package preparation."
 review:
-  status: "The original author reports local checks of the earlier version. For this revision, verify the exact statements and solution with the supplied comparator configuration on Lean v4.36.0."
+  status: "The statements and solution compiled locally with Lean 4.36.0. The comparator configuration lists the exact declarations for independent verification."
